@@ -23,8 +23,8 @@ print("除法赋值：", score)  # 10.0
 # 格式：变量 **= 指数、//= 除数、%= 除数 -> 分别做幂、整除、取模后写回
 quantity = 3
 quantity **= step  # 9
-quantity //= step  # 4
-quantity %= 3  # 1
+quantity //= step  # 4 `//`（向下取整除法）：`9 // 2 = 4`，直接丢掉小数部分
+quantity %= 3      #  4 % 3 = 1
 print("整除后取模：", quantity)  # 1
 
 
