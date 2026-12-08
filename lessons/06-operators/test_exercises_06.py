@@ -18,7 +18,7 @@ import exercises_06
         ("updated_score", 14),
         ("first_or_empty", []),
         ("first_or_filled", "Rain"),
-        ("fallback_name", "访客"),
+        ("name_with_fallback", "访客"),
         ("kept_zero", 0),
         ("kept_empty_label", ""),
         ("default_for_none", "默认"),

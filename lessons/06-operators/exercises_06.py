@@ -26,7 +26,8 @@ neg_remainder = neg_dividend % divisor
 # 3) 对 copied_tags 用 = ... + ... 拼接 extra_tag 重新绑定，再用 is not 判断它与 snapshot_tags 是否已不同。
 starting_score = 10
 bonus = 4
-updated_score = starting_score + bonus
+updated_score = starting_score
+updated_score += bonus
 
 extra_tag = ["python"]
 primary_tags = ["js"]
