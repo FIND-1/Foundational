@@ -16,8 +16,9 @@
 | 4 | [解释器](source/04-interpreter.html) | [解释器教程](lessons/04-interpreter/README.md) | Quick Review | 能进入并退出交互模式、运行脚本，并回答理解检查 |
 | 5 | [注释](source/05-comments.html) | [注释教程](lessons/05-comments/README.md) | Quick Review | 能区分行注释、三引号字符串与文档字符串，并完成理解检查 |
 | 6 | [运算符](source/06-operators.html) | [运算符教程](lessons/06-operators/README.md) | Core Learning | 能解释运算边界、短路与优先级，并独立完成基础练习 |
+| 7 | [数字](source/07-numbers.html) | [数字教程](lessons/07-numbers/README.md) | Delta Learning | 能解释取整、随机区间和角度单位，完成增量练习 |
 
-在本地浏览器中打开上表的 HTML 文件，即可按章节标题阅读正文和代码示例。后续第 07～15 章将在导入对应 `source/` 原文后再逐章编写，详见 [课程索引](lessons/README.md)。
+在本地浏览器中打开上表的 HTML 文件，即可按章节标题阅读正文和代码示例。后续第 08～15 章将在导入对应 `source/` 原文后再逐章编写，详见 [课程索引](lessons/README.md)。
 
 ## 环境准备与通用流程
 

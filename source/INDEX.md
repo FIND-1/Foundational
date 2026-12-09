@@ -8,3 +8,4 @@
 | 4 | [04-interpreter.html](04-interpreter.html) | [Python3 解释器](https://www.runoob.com/python3/python3-interpreter.html) | [解释器](../lessons/04-interpreter/README.md) |
 | 5 | [05-comments.html](05-comments.html) | [Python3 注释](https://www.runoob.com/python3/python3-comment.html) | [注释](../lessons/05-comments/README.md) |
 | 6 | [06-operators.html](06-operators.html) | [Python3 运算符](https://www.runoob.com/python3/python3-basic-operators.html) | [运算符](../lessons/06-operators/README.md) |
+| 7 | [07-numbers.html](07-numbers.html) | [Python3 数字](https://www.runoob.com/python3/python3-number.html) | [数字](../lessons/07-numbers/README.md) |
