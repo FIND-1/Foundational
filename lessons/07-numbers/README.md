@@ -7,8 +7,8 @@
 ## 学习步骤
 
 1. 先按原文读到数字运算，用下表定位前面学过的内容。关注删除名字、整除的类型和交互环境中的 `_`。
-2. 按数学函数、随机数、三角函数、常量的顺序查阅[本章速查](functions.md)。运行 Demo 前，先预测负数向上或向下取整的结果，以及哪些随机值可能出现。
-3. 独立完成基础题，按需挑战进阶题。通用环境和测试说明见[项目 README](../../README.md)。
+2. 依次运行[数字](01_number_demo.py)、[数学函数](02_math_demo.py)、[随机数](03_random_demo.py)、[三角函数与常量](04_trig_demo.py)。先预测每段输出，再运行验证。查参数、返回类型和异常时用[函数速查](functions.md)。
+3. 独立完成四组基础练习。学完平面距离后，可选做一道两点距离题。通用环境和测试说明见[项目 README](../../README.md)。
 
 ## 知识点比对
 
@@ -17,7 +17,7 @@
 | 已掌握 | 数值类型、进制与显式转换，参见[基本数据类型](../02-basic-data-types/README.md)和[类型转换](../03-type-conversion/README.md)。 |
 | 已接触待巩固 | 变量赋值和删除见[第 2 章数字 Demo 第 1、6 节](../02-basic-data-types/01_numbers_demo.py)，整除、取余和幂见[第 6 章算术 Demo 第 1、2 节](../06-operators/01_arith_compare_demo.py)。本章观察两个名字分别指向什么，以及浮点操作数对整除结果类型的影响。 |
 | 新增知识 | 在交互解释器中用 `_` 接着计算、数学函数的输入和返回值、随机抽样的范围、三角函数的角度单位与数学常量。 |
-| 拓展知识 | 浮点取偶与表示误差、随机种子、多维距离与逆三角函数，按需查表。 |
+| 拓展知识 | 二进制浮点近似对舍入的影响、随机种子、多维距离与逆三角函数。先运行短例观察结果，基础练习只要求掌握中点取偶等常用规则。 |
 
 ## 要点（按原文顺序）
 
@@ -25,7 +25,9 @@
 
 【补充】原教程把重新赋值描述为“重新分配内存空间”。Python 允许复用已有的数字对象，因此不能由一次赋值推断一定分配了新内存。
 
-**删除名字。** `del price` 删除 `price` 这个名字，`saved_price` 仍然可用。`del a, b` 一次删除两个名字。读取已经删除且没有其他可见绑定的名字会触发 `NameError`。
+原文的两条赋值语句可分别写为 `var1 = 1`、`var2 = 10`，执行后这两个名字分别指向整数 `1` 和 `10`。
+
+**删除名字。** `del price` 删除 `price` 这个名字，`saved_price` 仍然可用。多个名字用逗号隔开，例如 `del var1, var2` 会一次删除刚才的两个名字。读取已经删除且没有其他可见绑定的名字会触发 `NameError`。
 
 **三种数值类型怎么写。** 读下面的字面量表时，先看每列的写法。更多可运行示例见[第 2 章数字 Demo 第 4、5、8 节](../02-basic-data-types/01_numbers_demo.py)。
 
@@ -78,9 +80,15 @@
 
 ### 数学函数
 
-求绝对值可以直接用内置函数 `abs(-10)`。用数学模块的函数前先执行 `import math`。例如 `math.ceil(4.1)` 取大于等于输入的最小整数，得到 `5`；`math.floor(4.9)` 取小于等于输入的最大整数，得到 `4`。对负数，这两个方向依然成立。对数、最值、乘方、平方根等条目见[数学函数表](functions.md#数学函数)。
+求绝对值可以直接用内置函数 `abs(-10)`。用数学模块的函数前先执行 `import math`。例如 `math.ceil(4.1)` 取大于等于输入的最小整数，得到 `5`；`math.floor(4.9)` 取小于等于输入的最大整数，得到 `4`。对负数，这两个方向依然成立。取整回答“上下两边的整数是多少”，舍入回答“最近的是哪个”，拆分则保留原数的整数和小数两部分。可用同一个负数观察三者的区别。
 
-【补充】拆分带小数的数时，要留意原表没有写清的返回顺序：`math.modf(-3.5)` 得到 `(-0.5, -3.0)`，小数部分在前，两部分都保留符号。`round` 舍入到最近值，恰好居中时取偶数，所以 `round(2.5)` 得到 `2`，JS 的 `Math.round(2.5)` 得到 `3`。
+指数与对数是反向的问题。`exp` 用已知指数求值，`log` 用已知值找回指数，例如 10 的二次方是 100，所以 100 以 10 为底的对数是 2。`min`、`max` 从已有数据中选出极值，`sqrt` 则从平方值求非负平方根。对照[数学 Demo](02_math_demo.py) 运行各组输入，调用细节见[数学函数表](functions.md#数学函数)。
+
+【补充】原表的 `cmp` 是 Python 2 的历史用法，Python 3 已移除。通常直接比较两个数；需要负、零、正三种结果时，可查表中的等价表达式。
+
+拆分时可以复用第 3 章的知识：向零截断得到整数部分，原数减去整数部分就得到带符号的小数部分。基础题验收两部分的值、类型和顺序，拆分方式自选。
+
+【补充】`math.modf` 可以一次完成拆分。原表没有写清返回顺序：`math.modf(-3.5)` 得到 `(-0.5, -3.0)`，小数部分在前，两部分都保留符号。`round` 舍入到最近值，恰好居中时取偶数，所以 `round(2.5)` 得到 `2`，JS 的 `Math.round(2.5)` 得到 `3`。
 
 ### 随机数函数
 
@@ -90,7 +98,7 @@
 
 ### 三角函数
 
-正弦、余弦和正切都接收弧度。已知角度时先换单位：`math.radians(90)` 得到约 `1.5708` 弧度，再取正弦得到 `1.0`。反过来，`math.degrees(math.pi / 2)` 得到 `90.0` 度。反三角函数返回的角也是弧度。`math.hypot(3, 4)` 表示两条直角边为 3、4 时的斜边长度，得到 `5.0`。各函数的参数范围和调用顺序见[三角函数表](functions.md#三角函数)。
+角度把整圈分成 360 份。弧度用弧长与半径的比值表示同一个角，所以半圈是 180 度，也是 π 弧度。正弦、余弦和正切都接收弧度。已知角度时先换单位：`math.radians(90)` 得到约 `1.5708` 弧度，再取正弦得到 `1.0`。反过来，`math.degrees(math.pi / 2)` 得到 `90.0` 度。反三角函数返回的角也是弧度。`math.hypot(3, 4)` 表示两条直角边为 3、4 时的斜边长度，得到 `5.0`。各函数的参数范围和调用顺序见[三角函数表](functions.md#三角函数)。
 
 ### 数学常量
 
@@ -100,16 +108,22 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| [01_number_math_demo.py](01_number_math_demo.py) | 重新绑定、整除、取整和拆分小数 |
-| [02_random_trig_demo.py](02_random_trig_demo.py) | 随机步长、原地洗牌、弧度转换与距离 |
+| [01_number_demo.py](01_number_demo.py) | 跟踪两个名字，比较整除结果的类型 |
+| [02_math_demo.py](02_math_demo.py) | 从取绝对值到求平方根，比较负数取整、中点舍入和带符号拆分 |
+| [03_random_demo.py](03_random_demo.py) | 抽样区间、种子重放、原地洗牌 |
+| [04_trig_demo.py](04_trig_demo.py) | 角度与弧度、方向角、直线距离、数学常量 |
+| [functions.md](functions.md) | 数学、随机数、三角函数与常量的四张速查表 |
+| [notes.md](notes.md) | 个人理解、验证与疑问 |
 | [exercises_07.py](exercises_07.py) | 边界练习与选做函数题 |
 | [test_demos_07.py](test_demos_07.py)、[test_exercises_07.py](test_exercises_07.py) | Demo 自检和分层验收 |
 
 在仓库根目录运行：
 
 ```powershell
-.\.venv\Scripts\python.exe lessons/07-numbers/01_number_math_demo.py
-.\.venv\Scripts\python.exe lessons/07-numbers/02_random_trig_demo.py
+.\.venv\Scripts\python.exe lessons/07-numbers/01_number_demo.py
+.\.venv\Scripts\python.exe lessons/07-numbers/02_math_demo.py
+.\.venv\Scripts\python.exe lessons/07-numbers/03_random_demo.py
+.\.venv\Scripts\python.exe lessons/07-numbers/04_trig_demo.py
 .\.venv\Scripts\python.exe -m pytest lessons/07-numbers -m basic
 .\.venv\Scripts\python.exe -m pytest lessons/07-numbers -m advanced
 .\.venv\Scripts\python.exe -m pytest lessons/07-numbers
@@ -120,6 +134,6 @@
 - [ ] 未开始
 - [ ] 阅读完成
 - [ ] 示例理解完成，能预测负数的两种取整结果和随机步长的候选值。
-- [ ] 基础练习通过，能解释取整方向、拆分顺序、随机区间和角度单位。
-- [ ] 进阶练习通过（可选）
+- [ ] 基础练习通过，已独立完成取整与拆分、中点舍入、等步长抽样和角度转换，通过 `-m basic` 并能解释所用写法。
+- [ ] 进阶练习通过（可选），能由两点的坐标差求直线距离，并通过 `-m advanced`。
 - [ ] 本章完成

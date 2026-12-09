@@ -2,25 +2,25 @@
 
 `int()`、`float()`、`complex()` 的转换形式见[第 2 章速查](../02-basic-data-types/functions.md)和[第 3 章速查](../03-type-conversion/functions.md)。以下四张表接续 README 的数字字面量表，与原文章节顺序一致。
 
-示例中的 `math` 和 `random` 分别通过 `import math` 和 `import random` 导入。数学函数以实数为输入（`abs` 和 `pow` 也支持复数）。除标有默认值、可变参数或列出单独调用形式外，签名中的参数都必填。普通 `math` 函数传入不支持的类型、漏传必填参数或违反位置限制会抛 `TypeError`。随机模块除 `random.random()` 外表中具名形参都支持按名称传入。常量直接读取。
+示例中的 `math` 和 `random` 分别通过 `import math` 和 `import random` 导入。`math` 模块的下列数值函数接受实数，`abs` 和 `pow` 也支持复数，`min` 和 `max` 可以比较其他可排序对象。除标有默认值、可变参数或列出单独调用形式外，签名中的参数都必填。普通 `math` 函数传入不支持的类型、漏传必填参数或违反位置限制会抛 `TypeError`。随机模块除 `random.random()` 外表中具名形参都支持按名称传入。常量直接读取。
 
 ## 数学函数
 
 | Python 3.11 调用或名称 | 用途、参数和返回值 | 示例与结果 | 【补充】JS 对照与边界 |
 | --- | --- | --- | --- |
-| `abs(x, /)` | 【必会】数值 x 的绝对值。实数保留数值类型，复数返回模长 float。 | `abs(-10) → 10` | Math.abs；不支持取绝对值的对象触发 TypeError。 |
+| `abs(x, /)` | 【必会】数值 x 的绝对值。内置 int 和 float 保留各自类型，复数返回模长 float。 | `abs(-10) → 10` | Math.abs；不支持取绝对值的对象触发 TypeError。 |
 | `math.ceil(x, /)` | 【必会】向上取整，内置实数返回 int。 | `math.ceil(4.1) → 5`<br>`math.ceil(-4.1) → -4` | Math.ceil；NaN 触发 ValueError，无穷触发 OverflowError。 |
-| `cmp(x, y)（旧版）` | Python 3.11 已移除。对于具有全序关系的 x、y，用两次比较之差得到 -1、0、1。 | `(2 > 5) - (2 < 5) → -1` | JS 比较器可返回负数、零或正数。直接调用旧名触发 NameError。 |
+| `cmp(x, y)`（历史） | 【了解】Python 3.11 已移除。对于具有全序关系的 x、y，用两次比较之差得到 -1、0、1。 | `(2 > 5) - (2 < 5) → -1` | JS 比较器可返回负数、零或正数。直接调用旧名触发 NameError。 |
 | `math.exp(x, /)` | 【了解】返回 e 的 x 次方，结果为 float。 | `math.exp(1) → 2.718281828459045`<br>`math.exp(0) → 1.0` | Math.exp；结果过大触发 OverflowError。 |
 | `math.fabs(x, /)` | 【了解】实数的绝对值，返回 float。 | `math.fabs(-10) → 10.0` | Math.abs；复数触发 TypeError。日常优先用 abs。 |
 | `math.floor(x, /)` | 【必会】向下取整，内置实数返回 int。 | `math.floor(4.9) → 4`<br>`math.floor(-4.1) → -5` | Math.floor；NaN 触发 ValueError，无穷触发 OverflowError。 |
 | `math.log(x, /)`<br>`math.log(x, base, /)` | 【了解】x 为正实数，可选底数 base 默认为自然底 e，返回 float。 | `math.log(math.e) → 1.0`<br>`math.log(100, 10) → 2.0`<br>`math.log(8, 2) → 3.0` | Math.log；非正参数触发 ValueError，底为 1 触发 ZeroDivisionError。 |
 | `math.log10(x, /)` | 【了解】正实数 x 的常用对数，返回 float。 | `math.log10(100) → 2.0` | Math.log10；非正数触发 ValueError。 |
-| `max(iterable, /, *, key=None)`<br>`max(iterable, /, *, default, key=None)`<br>`max(arg1, arg2, /, *args, key=None)` | 【必会】从可迭代对象或至少两个位置实参中返回最大的原元素，并列取首个。key 是单参数比较键函数，None 表示直接比较。default 仅用于可迭代形式为空时，无隐式默认元素。 | `max([2, 5]) → 5` | Math.max；空输入且未给 default 触发 ValueError，元素不可比或多实参形式传 default 触发 TypeError。 |
-| `min(iterable, /, *, key=None)`<br>`min(iterable, /, *, default, key=None)`<br>`min(arg1, arg2, /, *args, key=None)` | 【必会】从可迭代对象或至少两个位置实参中返回最小的原元素，并列取首个。key 是单参数比较键函数，None 表示直接比较。default 仅用于可迭代形式为空时，无隐式默认元素。 | `min([2, 5]) → 2` | Math.min；空输入且未给 default 触发 ValueError，元素不可比或多实参形式传 default 触发 TypeError。 |
+| `max(iterable, /, *, key=None)`<br>`max(iterable, /, *, default, key=None)`<br>`max(arg1, arg2, /, *args, key=None)` | 【必会】从可迭代对象或至少两个位置实参中返回最大的原元素，并列取首个。【了解】key 是单参数比较键函数，None 表示直接比较。default 仅用于可迭代形式为空时，无隐式默认元素。 | `max([2, 5]) → 5` | Math.max；空输入且未给 default 触发 ValueError，元素不可比或多实参形式传 default 触发 TypeError。 |
+| `min(iterable, /, *, key=None)`<br>`min(iterable, /, *, default, key=None)`<br>`min(arg1, arg2, /, *args, key=None)` | 【必会】从可迭代对象或至少两个位置实参中返回最小的原元素，并列取首个。【了解】key 是单参数比较键函数，None 表示直接比较。default 仅用于可迭代形式为空时，无隐式默认元素。 | `min([2, 5]) → 2` | Math.min；空输入且未给 default 触发 ValueError，元素不可比或多实参形式传 default 触发 TypeError。 |
 | `math.modf(x, /)` | 【了解】将实数拆为 (小数部分, 整数部分)，均为 float，符号与 x 相同。 | `math.modf(-3.5) → (-0.5, -3.0)` | JS 可用 Math.trunc 取整数部分，再做减法。 |
-| `pow(base, exp, mod=None)` | 【必会】base 的 exp 次方，对应 **。两个参数必填。可选模数 mod 用于整型模幂。参数可按关键字传入。结果随操作数为 int、float 或 complex。 | `pow(2, 3) → 8`<br>`pow(2, 3, 5) → 3` | JS 用 **。模为 0 触发 ValueError，非整数模幂触发 TypeError。负整数指数配模时要求底数与模互素。 |
-| `round(number, ndigits=None)` | 【必会】number 必填，ndigits 为可选整数位数，可为负数。两参数均可用关键字。对内置 int/float，省略位数或传 None 得 int，指定整数位数返回输入的数值类型。恰好居中时取偶。 | `round(2.5) → 2`<br>`round(3.5) → 4` | Math.round 在中点朝正无穷舍入。非法位数触发 TypeError；二进制浮点近似会影响十进制舍入。 |
+| `pow(base, exp, mod=None)` | 【必会】base 的 exp 次方，对应 **。两个参数必填。【了解】可选模数 mod 用于整型模幂。参数可按关键字传入。结果随操作数为 int、float 或 complex。 | `pow(2, 3) → 8`<br>`pow(2, 3, 5) → 3` | JS 用 **。零的负整数次幂触发 ZeroDivisionError。模为 0 触发 ValueError，非整数模幂触发 TypeError。负整数指数配模时要求底数与模互素。 |
+| `round(number, ndigits=None)` | 【必会】number 必填，ndigits 为可选整数位数，可为负数。两参数均可用关键字。对内置 int/float，省略位数或传 None 得 int，指定整数位数返回输入的数值类型。恰好居中时取偶。 | `round(2.5) → 2`<br>`round(3.5) → 4` | Math.round 在中点朝正无穷舍入。非法位数触发 TypeError；省略位数时，NaN 触发 ValueError，无穷触发 OverflowError；二进制浮点近似会影响十进制舍入。 |
 | `math.sqrt(x, /)` | 【必会】非负实数的平方根，返回 float。 | `math.sqrt(9) → 3.0` | Math.sqrt；负实数触发 ValueError。 |
 
 ## 随机数函数
@@ -38,8 +38,8 @@
 
 | Python 3.11 调用或名称 | 用途、参数和返回值 | 示例与结果 | 【补充】JS 对照与边界 |
 | --- | --- | --- | --- |
-| `math.acos(x, /)` | 【了解】反余弦，x 在 [-1, 1] 内，结果为弧度，返回 float。 | `math.acos(1) → 0.0` | Math.acos；越界触发 ValueError。 |
-| `math.asin(x, /)` | 【了解】反正弦，x 在 [-1, 1] 内，结果为弧度，返回 float。 | `math.asin(0) → 0.0` | Math.asin；越界触发 ValueError。 |
+| `math.acos(x, /)` | 【了解】反余弦，x 在 [-1, 1] 内，结果在 [0, π] 弧度内，返回 float。 | `math.acos(1) → 0.0` | Math.acos；越界触发 ValueError。 |
+| `math.asin(x, /)` | 【了解】反正弦，x 在 [-1, 1] 内，结果在 [-π/2, π/2] 弧度内，返回 float。 | `math.asin(0) → 0.0` | Math.asin；越界触发 ValueError。 |
 | `math.atan(x, /)` | 【了解】反正切，x 为斜率，结果为弧度，返回 float。 | `math.atan(0) → 0.0` | Math.atan。 |
 | `math.atan2(y, x, /)` | 【了解】按纵坐标 y、横坐标 x 确定象限并返回方向角（弧度），返回 float。 | `math.atan2(1, 0) → 约 1.5708` | Math.atan2。 |
 | `math.cos(x, /)` | 【了解】求弧度 x 的余弦，返回 float。 | `math.cos(0) → 1.0` | Math.cos；无穷输入触发 ValueError。 |
@@ -47,7 +47,7 @@
 | `math.sin(x, /)` | 【了解】求弧度 x 的正弦，返回 float。 | `math.sin(0) → 0.0` | Math.sin；无穷输入触发 ValueError。 |
 | `math.tan(x, /)` | 【了解】求弧度 x 的正切，返回 float。 | `math.tan(0) → 0.0` | Math.tan；无穷输入触发 ValueError。 |
 | `math.degrees(x, /)` | 【了解】将弧度 x 转成角度，返回 float。 | `math.degrees(math.pi / 2) → 90.0`<br>`math.degrees(math.pi) → 180.0` | JS 可用 x * 180 / Math.PI。 |
-| `math.radians(x, /)` | 【了解】将角度 x 转成弧度，返回 float。 | `math.radians(180) → 约 3.14159` | JS 可用 x * Math.PI / 180。 |
+| `math.radians(x, /)` | 【必会】将角度 x 转成弧度，返回 float。 | `math.radians(180) → 约 3.14159` | JS 可用 x * Math.PI / 180。 |
 
 ## 数学常量
 
