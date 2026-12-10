@@ -17,6 +17,7 @@ print("加分：", score)  # 12
 score -= step
 score *= step
 print("减分后翻倍：", score)  # 20
+
 score /= step
 print("除法赋值：", score)  # 10.0
 

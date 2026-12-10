@@ -40,7 +40,7 @@
 | --- | --- | --- | --- |
 | `math.acos(x, /)` | 【了解】反余弦，x 在 [-1, 1] 内，结果在 [0, π] 弧度内，返回 float。 | `math.acos(1) → 0.0` | Math.acos；越界触发 ValueError。 |
 | `math.asin(x, /)` | 【了解】反正弦，x 在 [-1, 1] 内，结果在 [-π/2, π/2] 弧度内，返回 float。 | `math.asin(0) → 0.0` | Math.asin；越界触发 ValueError。 |
-| `math.atan(x, /)` | 【了解】反正切，x 为斜率，结果为弧度，返回 float。 | `math.atan(0) → 0.0` | Math.atan。 |
+| `math.atan(x, /)` | 【了解】反正切，有限斜率 x 对应的主值角在 (-π/2, π/2) 弧度内，返回 float。 | `math.atan(0) → 0.0` | Math.atan。 |
 | `math.atan2(y, x, /)` | 【了解】按纵坐标 y、横坐标 x 确定象限并返回方向角（弧度），返回 float。 | `math.atan2(1, 0) → 约 1.5708` | Math.atan2。 |
 | `math.cos(x, /)` | 【了解】求弧度 x 的余弦，返回 float。 | `math.cos(0) → 1.0` | Math.cos；无穷输入触发 ValueError。 |
 | `math.hypot(*coordinates)` | 【了解】坐标到原点的欧氏距离，可传任意个实坐标，零个时返回 0.0，返回 float。 | `math.hypot(3, 4) → 5.0` | Math.hypot。 |

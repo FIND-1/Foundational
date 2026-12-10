@@ -11,7 +11,6 @@ left = 60
 right = 13
 print("按位与：", left & right)  # 12 不是「算出来的数」，而是「两个数二进制里共有的 1 那几位的权值之和」
 
-
 # 格式：整数 | 整数 -> 按位或（任一为 1 即置 1）；整数 ^ 整数 -> 按位异或（不同才置 1）
 print("按位或和异或：", left | right, left ^ right)  # 61 49
 
@@ -40,6 +39,7 @@ print("拓展 - 去掉写权限：", flags & ~write_flag)  # 1
 # 空列表是假值，names[0] 因短路未求值，避免 IndexError；非空列表则返回首项本身
 names = []
 print("空列表短路：", names and names[0])  # []
+
 names = ["Rain"]
 print("非空列表取首项：", names and names[0])  # Rain
 
