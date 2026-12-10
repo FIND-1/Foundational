@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="580" viewBox="0 0 1040 580"
+     role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">单位圆上的 30° 与三角函数</title>
+  <desc id="desc">从正 x 轴逆时针转 30°，即 π/6 弧度。半径 OP 为 1。P 在 x 轴上的投影为 H。
+    OH 为余弦，HP 为正弦。射线 OP 与过 A 的切线相交于 T，AT 为正切。
+    沿这一方向移动 10 个单位，水平位移约为 8.66，竖直位移为 5。</desc>
+  <style>
+    text { font-family: "Segoe UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #182c44; font-size: 19px; }
+    .axis { stroke: #8494a8; stroke-width: 1.8; fill: none; }
+    .muted { fill: #52657a; font-size: 17px; }
+    .point { font-weight: 700; font-size: 20px; }
+    .cos { fill: #2858bd; }
+    .sin { fill: #007967; }
+    .tan { fill: #b24b0c; }
+    .angle { fill: #7541bb; }
+    .label { font-size: 20px; font-weight: 600; }
+    .formula { font-size: 23px; font-weight: 600; }
+  </style>
+
+  <rect width="1040" height="580" fill="#fff" rx="16"/>
+  <path d="M592 38V542" stroke="#dde4ee" stroke-width="2"/>
+
+  <!-- 以 O 为原点，每单位 210 像素。SVG 的 y 轴向下，数学坐标的纵分量取负。 -->
+  <circle cx="288" cy="292" r="210" fill="#f7fafd" stroke="#9eafc4" stroke-width="2.4"/>
+  <path class="axis" d="M30 292H564 M288 550V30"/>
+  <path fill="#8494a8" d="M565 292l-13 -6v12z M288 28l-6 13h12z"/>
+  <text x="557" y="278" font-style="italic">x</text>
+  <text x="304" y="40" font-style="italic">y</text>
+  <text x="115" y="321" text-anchor="middle" class="muted">(-1, 0)</text>
+  <text x="304" y="524" class="muted">(0, -1)</text>
+  <text x="304" y="72" class="point">B (0, 1)</text>
+  <text x="304" y="122" class="muted">90° = π/2</text>
+  <circle cx="288" cy="82" r="5" fill="#263e57"/>
+
+  <!-- P = (cos θ, sin θ)，H = (cos θ, 0)，T = (1, tan θ)。 -->
+  <path d="M288 292L469.865 187V292Z" fill="#e4edf9"/>
+  <path d="M469.865 187L498 170.756V292H469.865Z" fill="#fff3e9"/>
+  <path id="arc-ap" d="M498 292A210 210 0 0 0 469.865 187" fill="none" stroke="#7541bb" stroke-width="2.6"/>
+  <path d="M498 111V371" stroke="#c97741" stroke-width="1.8" stroke-dasharray="6 6"/>
+  <text x="498" y="97" class="muted" text-anchor="middle">切线 x = 1</text>
+  <path d="M288 292L469.865 187" fill="none" stroke="#263e57" stroke-width="3.5"/>
+  <path d="M469.865 187L498 170.756" fill="none" stroke="#263e57" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <text transform="translate(369 228) rotate(-30)" text-anchor="middle" class="label">半径 OP = 1</text>
+
+  <path d="M288 292H346A58 58 0 0 0 338.229 263Z" fill="#e6dafa"/>
+  <path d="M346 292A58 58 0 0 0 338.229 263" fill="none" stroke="#7541bb" stroke-width="3"/>
+  <text x="355" y="280" class="angle label">θ = 30°</text>
+  <path d="M456 292V278H469.865" fill="none" stroke="#8295aa" stroke-width="1.6"/>
+  <g fill="none" stroke-width="6" stroke-linecap="round">
+    <path id="cosine" d="M288 292H469.865" stroke="#2858bd"/>
+    <path id="sine" d="M469.865 292V187" stroke="#007967"/>
+    <path id="tangent" d="M498 292V170.756" stroke="#b24b0c"/>
+  </g>
+  <g fill="#263e57" stroke="#fff" stroke-width="1.7">
+    <circle cx="288" cy="292" r="6"/>
+    <circle cx="469.865" cy="187" r="6"/>
+    <circle cx="469.865" cy="292" r="5"/>
+    <circle cx="498" cy="292" r="5"/>
+    <circle cx="498" cy="170.756" r="5"/>
+  </g>
+  <text x="263" y="317" class="point">O</text>
+  <text x="437" y="182" class="point">P</text>
+  <text x="459" y="319" class="point">H</text>
+  <text x="508" y="317" class="point">A</text>
+  <text x="508" y="341" class="muted">(1, 0)</text>
+  <text x="511" y="167" class="point">T</text>
+  <text x="376" y="321" class="cos label" text-anchor="middle">cos θ</text>
+  <text x="455" y="257" class="sin label" text-anchor="end">sin θ</text>
+  <text x="512" y="239" class="tan label">tan θ</text>
+
+  <g transform="translate(628 0)">
+    <text y="68" style="font-size:29px;font-weight:700">单位圆上的 30°</text>
+    <text y="109" class="angle formula">θ = 30° = π/6 弧度</text>
+
+    <text y="171" class="cos formula">余弦  cos θ ≈ 0.866</text>
+    <text y="202">OH · 点 P 的横坐标</text>
+    <text y="259" class="sin formula">正弦  sin θ = 0.5</text>
+    <text y="290">HP · 点 P 的纵坐标</text>
+    <text y="347" class="tan formula">正切  tan θ ≈ 0.577</text>
+    <text y="378">AT · 水平走 1 时上升的距离</text>
+
+    <path d="M0 407H372" stroke="#dde4ee" stroke-width="2"/>
+    <text y="445" class="label">沿 30° 方向移动 10 个单位</text>
+    <text y="483" class="cos label">dx = 10 × cos θ ≈ 8.66</text>
+    <text y="517" class="sin label">dy = 10 × sin θ = 5</text>
+  </g>
+</svg>
