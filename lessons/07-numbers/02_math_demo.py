@@ -8,35 +8,37 @@ import math
 
 
 # ── 1. 绝对值和向上取整 ────────────────────────────────────
-# 格式：abs(数) -> 到零的距离。给整数返回整数，给复数返回模长。
-# 模长通用计算公式：|a + bi| = √(a² + b²)。例如 3 + 4i 的模长是 5。
+# 格式：abs(数) -> 绝对值。整数和浮点数各自保留类型，复数返回浮点数形式的模长。
+# 原理：实数的绝对值是数轴上到零的距离。复数 a + bj 的模长为 √(a² + b²)，即实部与虚部平方和的非负平方根。
 change = -10
 print('abs：', abs(change), abs(3 + 4j))  # abs： 10 5.0
 
-# 格式：math.ceil(实数) -> 大于等于它的最小整数。在数轴上向右找整数。
+# 格式：math.ceil(实数) -> int，向上取整，返回大于等于输入的最小整数。
 value = -3.5
 print('math.ceil：', math.ceil(4.1), math.ceil(value))  # math.ceil： 5 -3
 
 
 # ── 2. 自然指数、浮点绝对值和向下取整 ───────────────────────
-# 格式：math.exp(指数) -> e的 指数次 次幂(ex)。自然常数 e 约为 2.71828。
+# 原理：指数表示幂运算中底数要升到的次数。自然常数 e 约为 2.71828，写作 math.e。
+# 格式：math.exp(指数) -> float，返回 e 的指定次幂。
 print('math.exp：', math.exp(1))  # math.exp： 2.718281828459045
-# 等价于 math.e ** 1，下面的结果是一样的。
+
+# 注意：指数为 1 时，也可以直接用 ** 计算 e 的一次方。
 print('math.e 的幂：', math.e ** 1)  # math.e 的幂： 2.718281828459045
 
-# 格式：math.fabs(实数) -> 以浮点数形式返回数字的绝对值，如math.fabs(-10) 返回10.0 。
+# 格式：math.fabs(实数) -> float，返回实数的绝对值。
 print('abs 与 math.fabs：', abs(change), math.fabs(change))  # abs 与 math.fabs： 10 10.0
 
-# 格式：math.floor(实数) -> 小于等于它的最大整数。在数轴上向左找整数。
+# 格式：math.floor(实数) -> int，向下取整，返回小于等于输入的最大整数。
 print('math.floor：', math.floor(4.9), math.floor(value))  # math.floor： 4 -4
 
 
 # ── 3. 用对数找回指数 ──────────────────────────────────────
-# 格式：math.log(正数, 底数) -> 底数要升到几次方才能得到这个数。省略底数时用 e。
-# 注意：math.e 是常数 e。因为 e 的一次方是 e，10 的二次方是 100，下面得到两个不同的指数。
+# 格式：math.log(正数, 底数) -> float，返回该数以指定底数为底的对数。省略底数时用 e。
+# 原理：对数回答“底数升到几次方能得到这个数”。例如 10 的二次方是 100。
 print('math.log：', math.log(math.e), math.log(100, 10))  # math.log： 1.0 2.0
 
-# 格式：math.log10(正数) -> 以 10 为底的对数。
+# 格式：math.log10(正数) -> float，返回以 10 为底的对数。
 print('math.log10：', math.log10(100))  # math.log10： 2.0
 
 
@@ -44,16 +46,19 @@ print('math.log10：', math.log10(100))  # math.log10： 2.0
 # 格式：max(序列)、min(序列) -> 原序列中最大、最小的元素。也可以直接给两个或更多数。
 readings = [-3, 2, -1]
 print('序列最值：', max(readings), min(readings))  # 序列最值： 2 -3
-print('参数最值：', max(-3, 2), min(-3, 2),)  # 参数最值： 2 -3
-print('多个值参与比较:', max(-3, 2, -1), min(-3, 2, -1))  # 多个值参与比较: 2 -3
+
+print('参数最值：', max(-3, 2), min(-3, 2))  # 参数最值： 2 -3
+
+print('多个值参与比较：', max(-3, 2, -1), min(-3, 2, -1))  # 多个值参与比较： 2 -3
 
 # 拓展：空序列没有最值，直接求会触发 ValueError。default 指定此时返回的备用值。
 print('空序列默认值：', max([], default=None), min([], default=None))  # 空序列默认值： None None
 
 
 # ── 5. 按符号拆分，再计算乘方 ──────────────────────────────
-# 格式：math.modf(实数) ->  实数 的整数部分与小数部分，两部分的数值符号与 实数 相同，整数部分以浮点型表示。
+# 格式：math.modf(实数) -> (小数部分, 整数部分)。两项都是 float，符号与输入相同。
 print('math.modf 负数：', math.modf(value))  # math.modf 负数： (-0.5, -3.0)
+
 print('math.modf 整数：', math.modf(3))  # math.modf 整数： (0.0, 3.0)
 
 # 格式：pow(底数, 指数) -> 幂。底数非零时，负整数指数表示对应正整数次幂的倒数。
@@ -76,11 +81,11 @@ print('round 小数：', round(113.0625, 2))  # round 小数： 113.06
 # 略小于十进制中点 2.675，所以按实际存储值舍入为 2.67（而非 2.68）。
 print('round 浮点边界：', round(2.675, 2))  # round 浮点边界： 2.67
 
-# 格式：math.sqrt(非负实数) -> 非负浮点平方根。例如 9 的平方根是 3。
+# 格式：math.sqrt(非负实数) -> float，返回非负平方根。3 和 -3 的平方都是 9，函数取非负的那个。
 print('math.sqrt：', math.sqrt(9), math.sqrt(0))  # math.sqrt： 3.0 0.0
 
 # 注意：负数没有实数平方根，math.sqrt 会抛 ValueError。
-# 需要复数平方根请用 cmath.sqrt。
+# 拓展：cmath.sqrt(数值) -> complex，返回复数主平方根。1j 的平方是 -1。
 try:
     math.sqrt(-1)
 except ValueError:

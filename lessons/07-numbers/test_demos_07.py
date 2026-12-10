@@ -40,10 +40,11 @@ def test_numbers(capsys):
 def test_math(capsys):
     load_demo("02_math_demo.py")
     captured = capsys.readouterr().out.splitlines()
+    assert captured.pop() == "复数平方根： 1j"
     assert captured.pop() == "负数没有实数平方根"
     lines = labelled_values(captured, [
         "abs", "math.ceil", "math.exp", "math.e 的幂", "abs 与 math.fabs", "math.floor",
-        "math.log", "math.log10", "序列最值", "参数最值", "空序列默认值",
+        "math.log", "math.log10", "序列最值", "参数最值", "多个值参与比较", "空序列默认值",
         "math.modf 负数", "math.modf 整数", "pow", "pow 模幂", "round 整数",
         "round 小数", "round 浮点边界", "math.sqrt",
     ])
@@ -52,7 +53,7 @@ def test_math(capsys):
     assert float(lines[3]) == pytest.approx(math.e)
     assert lines[4:] == [
         "10 10.0", "4 -4", "1.0 2.0", "2.0",
-        "2 -3", "2 -3", "None None",
+        "2 -3", "2 -3", "2 -3", "None None",
         "(-0.5, -3.0)", "(0.0, 3.0)", "8 0.125", "3",
         "2 4", "113.06", "2.67", "3.0 0.0",
     ]
@@ -79,13 +80,19 @@ def test_random(capsys):
 def test_trig(capsys):
     load_demo("04_trig_demo.py")
     lines = output_values(capsys, [
-        "角度转弧度", "acos(0) 与 asin(1)", "acos(-1) 与 asin(-1)",
-        "math.atan 与 math.atan2", "math.cos", "math.hypot", "math.sin",
-        "math.tan", "弧度转角度", "math.pi 与 math.e",
+        "角度转弧度", "弧度转角度", "单位圆最右点和最高点",
+        "math.cos", "math.sin", "math.tan", "水平和竖直位移",
+        "acos(0) 与 asin(1)", "acos(-1) 与 asin(-1)",
+        "atan 同斜率（度）", "atan2 两个方向（度）", "水平和竖直方向（弧度）",
+        "math.hypot", "math.pi 与 math.e",
     ])
+    assert lines.pop(2) == "(1, 0) (0, 1)"
     expected = [
-        [math.pi / 2], [math.pi / 2, math.pi / 2], [math.pi, -math.pi / 2],
-        [0, math.pi / 2], [1], [5], [1], [0], [90], [math.pi, math.e],
+        [math.pi / 2], [90],
+        [1], [1], [0], [8.66, 5.0],
+        [math.pi / 2, math.pi / 2], [math.pi, -math.pi / 2],
+        [53.13, 53.13], [53.13, -126.87], [0, math.pi / 2],
+        [5], [math.pi, math.e],
     ]
     for line, values in zip(lines, expected, strict=True):
         assert [float(value) for value in line.split()] == pytest.approx(values)

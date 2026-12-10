@@ -21,7 +21,9 @@
 | `math.modf(x, /)` | 【了解】将实数拆为 (小数部分, 整数部分)，均为 float，符号与 x 相同。 | `math.modf(-3.5) → (-0.5, -3.0)` | JS 可用 Math.trunc 取整数部分，再做减法。 |
 | `pow(base, exp, mod=None)` | 【必会】base 的 exp 次方，对应 **。两个参数必填。【了解】可选模数 mod 用于整型模幂。参数可按关键字传入。结果随操作数为 int、float 或 complex。 | `pow(2, 3) → 8`<br>`pow(2, 3, 5) → 3` | JS 用 **。零的负整数次幂触发 ZeroDivisionError。模为 0 触发 ValueError，非整数模幂触发 TypeError。负整数指数配模时要求底数与模互素。 |
 | `round(number, ndigits=None)` | 【必会】number 必填，ndigits 为可选整数位数，可为负数。两参数均可用关键字。对内置 int/float，省略位数或传 None 得 int，指定整数位数返回输入的数值类型。恰好居中时取偶。 | `round(2.5) → 2`<br>`round(3.5) → 4` | Math.round 在中点朝正无穷舍入。非法位数触发 TypeError；省略位数时，NaN 触发 ValueError，无穷触发 OverflowError；二进制浮点近似会影响十进制舍入。 |
-| `math.sqrt(x, /)` | 【必会】非负实数的平方根，返回 float。 | `math.sqrt(9) → 3.0` | Math.sqrt；负实数触发 ValueError。 |
+| `math.sqrt(x, /)` | 【必会】非负实数的非负平方根，返回 float。 | `math.sqrt(9) → 3.0` | Math.sqrt；负实数触发 ValueError。 |
+
+【补充】复数平方根示例先执行 `import cmath`。 【了解】`cmath.sqrt(z, /)` 接收一个必填的位置参数 `z`（实数或复数），返回主平方根，类型为 `complex`。例如 `cmath.sqrt(-1)` 得到 `1j`。传入字符串会触发 `TypeError`。JS 的 `Math.sqrt(-1)` 返回 `NaN`，内置 `Math` 只处理实数平方根。
 
 ## 随机数函数
 
@@ -32,22 +34,22 @@
 | `random.random()` | 【必会】无参数，返回 [0.0, 1.0) 内的 float。 | `0 <= random.random() < 1 → True` | Math.random；传参触发 TypeError。 |
 | `random.seed(a=None, version=2)` | 【了解】设置生成器状态，返回 None。a 可取 None、int、float、str、bytes 或 bytearray；默认使用系统随机源（不可用时用时间）。version=2 使用字符串种子的全部位，1 兼容旧式字符串种子。 | `random.seed(7) → None` | Math.random 无标准设种接口。无效种子类型触发 TypeError。同环境同种子可重放相同调用序列。 |
 | `random.shuffle(x)` | 【必会】原地打乱可变序列 x，返回 None。 | `items = [1, 2]`<br>`random.shuffle(items) → None` | JS 可实现原地洗牌。给多元素元组洗牌会触发 TypeError。 |
-| `random.uniform(a, b)` | 【了解】给定两个实数端点，返回 float，端点可逆序。由于舍入，结果可能包含 b。 | `random.uniform(3, 3) → 3.0` | JS 可用 a + (b-a)*Math.random()。非数值输入可能触发 TypeError。 |
+| `random.uniform(a, b)` | 【了解】在实数端点 a 和 b 之间均匀抽取一个浮点数，返回 float，端点可逆序。由于舍入，结果可能包含 b。 | `random.uniform(3, 3) → 3.0` | JS 可用 a + (b-a)*Math.random()。非数值输入可能触发 TypeError。 |
 
 ## 三角函数
 
 | Python 3.11 调用或名称 | 用途、参数和返回值 | 示例与结果 | 【补充】JS 对照与边界 |
 | --- | --- | --- | --- |
-| `math.acos(x, /)` | 【了解】反余弦，x 在 [-1, 1] 内，结果在 [0, π] 弧度内，返回 float。 | `math.acos(1) → 0.0` | Math.acos；越界触发 ValueError。 |
-| `math.asin(x, /)` | 【了解】反正弦，x 在 [-1, 1] 内，结果在 [-π/2, π/2] 弧度内，返回 float。 | `math.asin(0) → 0.0` | Math.asin；越界触发 ValueError。 |
-| `math.atan(x, /)` | 【了解】反正切，有限斜率 x 对应的主值角在 (-π/2, π/2) 弧度内，返回 float。 | `math.atan(0) → 0.0` | Math.atan。 |
-| `math.atan2(y, x, /)` | 【了解】按纵坐标 y、横坐标 x 确定象限并返回方向角（弧度），返回 float。 | `math.atan2(1, 0) → 约 1.5708` | Math.atan2。 |
+| `math.acos(x, /)` | 【了解】返回余弦值 x 的反余弦（弧度），类型为 float。输入范围 [-1, 1]，主值范围 [0, π]。 | `math.acos(1) → 0.0` | Math.acos；越界触发 ValueError。 |
+| `math.asin(x, /)` | 【了解】返回正弦值 x 的反正弦（弧度），类型为 float。输入范围 [-1, 1]，主值范围 [-π/2, π/2]。 | `math.asin(0) → 0.0` | Math.asin；越界触发 ValueError。 |
+| `math.atan(x, /)` | 【了解】返回正切值 x 的反正切（弧度），类型为 float。有限输入的主值范围为 (-π/2, π/2)。 | `math.atan(0) → 0.0` | Math.atan。 |
+| `math.atan2(y, x, /)` | 【了解】先传纵坐标 y，再传横坐标 x。根据两者的符号确定象限，返回从正 x 轴转向点 (x, y) 的方向角（弧度），范围 [-π, π]，类型为 float。 | `math.atan2(1, 0) → 约 1.5708` | Math.atan2 同样先传 y。x 为零且 y 非零时方向竖直，无需求商。 |
 | `math.cos(x, /)` | 【了解】求弧度 x 的余弦，返回 float。 | `math.cos(0) → 1.0` | Math.cos；无穷输入触发 ValueError。 |
-| `math.hypot(*coordinates)` | 【了解】坐标到原点的欧氏距离，可传任意个实坐标，零个时返回 0.0，返回 float。 | `math.hypot(3, 4) → 5.0` | Math.hypot。 |
+| `math.hypot(*coordinates)` | 【了解】返回各坐标的欧氏范数，即点到原点的欧氏距离，类型为 float。可按位置传任意个实数坐标，零个时返回 0.0。二维时等于 √(x² + y²)。 | `math.hypot(3, 4) → 5.0` | Math.hypot。 |
 | `math.sin(x, /)` | 【了解】求弧度 x 的正弦，返回 float。 | `math.sin(0) → 0.0` | Math.sin；无穷输入触发 ValueError。 |
 | `math.tan(x, /)` | 【了解】求弧度 x 的正切，返回 float。 | `math.tan(0) → 0.0` | Math.tan；无穷输入触发 ValueError。 |
 | `math.degrees(x, /)` | 【了解】将弧度 x 转成角度，返回 float。 | `math.degrees(math.pi / 2) → 90.0`<br>`math.degrees(math.pi) → 180.0` | JS 可用 x * 180 / Math.PI。 |
-| `math.radians(x, /)` | 【必会】将角度 x 转成弧度，返回 float。 | `math.radians(180) → 约 3.14159` | JS 可用 x * Math.PI / 180。 |
+| `math.radians(x, /)` | 【了解】将角度 x 转成弧度，返回 float。基础题可查表使用。 | `math.radians(180) → 约 3.14159` | JS 可用 x * Math.PI / 180。 |
 
 ## 数学常量
 
