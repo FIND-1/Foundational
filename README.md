@@ -17,8 +17,9 @@
 | 5 | [注释](source/05-comments.html) | [注释教程](lessons/05-comments/README.md) | Quick Review | 能区分行注释、三引号字符串与文档字符串，并完成理解检查 |
 | 6 | [运算符](source/06-operators.html) | [运算符教程](lessons/06-operators/README.md) | Core Learning | 能解释运算边界、短路与优先级，并独立完成基础练习 |
 | 7 | [数字](source/07-numbers.html) | [数字教程](lessons/07-numbers/README.md) | Delta Learning | 能解释取整、随机区间和角度单位，完成增量练习 |
+| 8 | [字符串](source/08-strings.html) | [字符串教程](lessons/08-strings/README.md) | Delta Learning | 能格式化输出、查找和清洗文本，解释分隔符对结果的影响 |
 
-在本地浏览器中打开上表的 HTML 文件，即可按章节标题阅读正文和代码示例。后续第 08～15 章将在导入对应 `source/` 原文后再逐章编写，详见 [课程索引](lessons/README.md)。
+在本地浏览器中打开上表的 HTML 文件，即可按章节标题阅读正文和代码示例。后续第 09～15 章将在导入对应 `source/` 原文后再逐章编写，详见 [课程索引](lessons/README.md)。
 
 ## 环境准备与通用流程
 

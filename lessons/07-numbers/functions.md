@@ -20,6 +20,7 @@
 | `min(iterable, /, *, key=None)`<br>`min(iterable, /, *, default, key=None)`<br>`min(arg1, arg2, /, *args, key=None)` | 【必会】从可迭代对象或至少两个位置实参中返回最小的原元素，并列取首个。【了解】key 是单参数比较键函数，None 表示直接比较。default 仅用于可迭代形式为空时，无隐式默认元素。 | `min([2, 5]) → 2` | Math.min；空输入且未给 default 触发 ValueError，元素不可比或多实参形式传 default 触发 TypeError。 |
 | `math.modf(x, /)` | 【了解】将实数拆为 (小数部分, 整数部分)，均为 float，符号与 x 相同。 | `math.modf(-3.5) → (-0.5, -3.0)` | JS 可用 Math.trunc 取整数部分，再做减法。 |
 | `pow(base, exp, mod=None)` | 【必会】base 的 exp 次方，对应 **。两个参数必填。【了解】可选模数 mod 用于整型模幂。参数可按关键字传入。结果随操作数为 int、float 或 complex。 | `pow(2, 3) → 8`<br>`pow(2, 3, 5) → 3` | JS 用 **。零的负整数次幂触发 ZeroDivisionError。模为 0 触发 ValueError，非整数模幂触发 TypeError。负整数指数配模时要求底数与模互素。 |
+| `math.pow(x, y, /)` | 【必会】【补充】原文表格未收录，只列了内置 `pow`。求实数 x 的 y 次方，**结果恒为 float**。两个参数都必填且只能按位置传入。 | `math.pow(2, 3) → 8.0`<br>`math.pow(2, 0.5) → 约 1.41421` | Math.pow 同样恒返回 number；按关键字传参或传三个参数触发 TypeError，底数为 0 且指数为负触发 ValueError（内置 `pow(0, -1)` 是 ZeroDivisionError），结果过大触发 OverflowError。日常优先用 `**` 或内置 `pow`。 |
 | `round(number, ndigits=None)` | 【必会】number 必填，ndigits 为可选整数位数，可为负数。两参数均可用关键字。对内置 int/float，省略位数或传 None 得 int，指定整数位数返回输入的数值类型。恰好居中时取偶。 | `round(2.5) → 2`<br>`round(3.5) → 4` | Math.round 在中点朝正无穷舍入。非法位数触发 TypeError；省略位数时，NaN 触发 ValueError，无穷触发 OverflowError；二进制浮点近似会影响十进制舍入。 |
 | `math.sqrt(x, /)` | 【必会】非负实数的非负平方根，返回 float。 | `math.sqrt(9) → 3.0` | Math.sqrt；负实数触发 ValueError。 |
 
@@ -31,6 +32,7 @@
 | --- | --- | --- | --- |
 | `random.choice(seq)` | 【必会】从非空可索引序列 seq 取一个原元素。 | `random.choice(range(10)) → 0～9 中的一个整数`<br>`random.choice(['雨']) → '雨'` | JS 通常生成随机索引。空序列触发 IndexError。 |
 | `random.randrange(start, stop=None, step=1)` | 【必会】单位置参数作上界，起点为 0。双参数从 start 到 stop（不含），按非零整数 step 取样，返回 int。支持负步长。 | `random.randrange(2, 8, 2) → 2、4 或 6` | JS 需自行构造整数区间。空范围或步长为 0 触发 ValueError。推荐按位置传参，使用整数。 |
+| `random.randint(a, b)` | 【必会】【补充】原文表格未收录。从闭区间 [a, b] 取一个整数，**两个端点都可能取到**，等价于 `randrange(a, b + 1)`。a、b 需为整数且 b ≥ a。 | `random.randint(1, 5) → 1、2、3、4 或 5` | JS 需 `Math.floor(Math.random() * (b - a + 1)) + a`；b < a 触发 ValueError（empty range），传入非整数触发 ValueError。 |
 | `random.random()` | 【必会】无参数，返回 [0.0, 1.0) 内的 float。 | `0 <= random.random() < 1 → True` | Math.random；传参触发 TypeError。 |
 | `random.seed(a=None, version=2)` | 【了解】设置生成器状态，返回 None。a 可取 None、int、float、str、bytes 或 bytearray；默认使用系统随机源（不可用时用时间）。version=2 使用字符串种子的全部位，1 兼容旧式字符串种子。 | `random.seed(7) → None` | Math.random 无标准设种接口。无效种子类型触发 TypeError。同环境同种子可重放相同调用序列。 |
 | `random.shuffle(x)` | 【必会】原地打乱可变序列 x，返回 None。 | `items = [1, 2]`<br>`random.shuffle(items) → None` | JS 可实现原地洗牌。给多元素元组洗牌会触发 TypeError。 |

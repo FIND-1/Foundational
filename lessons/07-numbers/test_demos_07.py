@@ -84,7 +84,7 @@ def test_trig(capsys):
         "math.cos", "math.sin", "math.tan", "水平和竖直位移",
         "acos(0) 与 asin(1)", "acos(-1) 与 asin(-1)",
         "atan 同斜率（度）", "atan2 两个方向（度）", "水平和竖直方向（弧度）",
-        "math.hypot", "math.pi 与 math.e",
+        "math.hypot", "两点距离", "四个分量", "math.pi 与 math.e",
     ])
     assert lines.pop(2) == "(1, 0) (0, 1)"
     expected = [
@@ -92,7 +92,7 @@ def test_trig(capsys):
         [1], [1], [0], [8.66, 5.0],
         [math.pi / 2, math.pi / 2], [math.pi, -math.pi / 2],
         [53.13, 53.13], [53.13, -126.87], [0, math.pi / 2],
-        [5], [math.pi, math.e],
+        [5], [5], [6.5574], [math.pi, math.e],
     ]
     for line, values in zip(lines, expected, strict=True):
         assert [float(value) for value in line.split()] == pytest.approx(values)

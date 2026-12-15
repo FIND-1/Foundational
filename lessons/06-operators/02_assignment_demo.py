@@ -10,6 +10,7 @@ score = 10
 step = 2
 
 # 格式：变量 += 增量 -> 加上增量后写回变量
+# 注意：JS 用 let score = 10 声明可重新赋值的变量后，也能写 score += step。
 score += step
 print("加分：", score)  # 12
 
@@ -35,6 +36,7 @@ print("整除后取模：", quantity)  # 1
 # 注意：列表的 += 会原地扩展当前对象，alias 与 names 引用同一个列表，因此 alias 同步看到新增元素
 names = ["Rain"]
 alias = names
+# 注意：这里类似 JS 的 names.push("Ada")。JS 对数组用 += 会拼接成字符串。
 names += ["Ada"]
 print("列表别名：", alias)  # ['Rain', 'Ada']
 print("+= 原地修改身份不变：", names is alias, id(names) == id(alias))  # True True
@@ -43,6 +45,7 @@ print("+= 原地修改身份不变：", names is alias, id(names) == id(alias)) 
 #       原别名 old_alias 仍指向旧列表，不会受到影响
 rebound = ["Rain"]
 old_alias = rebound
+# 注意：JS 对应 rebound = [...rebound, "Ada"]，旧引用仍能读到原数组。
 rebound = rebound + ["Ada"]
 print("重新绑定后的列表与原别名：", rebound, old_alias)  # ['Rain', 'Ada'] ['Rain']
 print("+ 重新绑定身份改变：", rebound is old_alias, id(rebound) == id(old_alias))  # False False
@@ -57,5 +60,6 @@ if count > 2:
 
 # 拓展：格式：(变量 := 表达式) -> 赋值并返回该值
 # 括号用于明确分组，使赋值结果直接参与外层比较；日常逻辑简单时保持上面的两行写法即可
+# 注意：JS 可写 if ((count = names.length) > 2)。Python 在表达式中给名字赋值用 :=。
 if (count := len(names)) > 2:
     print("表达式内赋值：", count)  # 3
