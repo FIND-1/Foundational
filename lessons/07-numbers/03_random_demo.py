@@ -3,6 +3,7 @@
 运行：./.venv/Scripts/python.exe lessons/07-numbers/03_random_demo.py
 """
 
+# 说明：random 用于随机抽取和洗牌。
 import random
 
 

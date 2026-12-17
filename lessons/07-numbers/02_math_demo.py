@@ -3,6 +3,7 @@
 运行：./.venv/Scripts/python.exe lessons/07-numbers/02_math_demo.py
 """
 
+# 说明：math.sqrt() 求实数平方根，cmath.sqrt() 也能处理负数和复数。
 import cmath
 import math
 

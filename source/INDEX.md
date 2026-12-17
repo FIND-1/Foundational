@@ -10,3 +10,4 @@
 | 6 | [06-operators.html](06-operators.html) | [Python3 运算符](https://www.runoob.com/python3/python3-basic-operators.html) | [运算符](../lessons/06-operators/README.md) |
 | 7 | [07-numbers.html](07-numbers.html) | [Python3 数字](https://www.runoob.com/python3/python3-number.html) | [数字](../lessons/07-numbers/README.md) |
 | 8 | [08-strings.html](08-strings.html) | [Python3 字符串](https://www.runoob.com/python3/python3-string.html) | [字符串](../lessons/08-strings/README.md) |
+| 9 | [09-lists.html](09-lists.html) | [Python3 列表](https://www.runoob.com/python3/python3-list.html) | [列表](../lessons/09-lists/README.md) |

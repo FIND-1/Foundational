@@ -18,8 +18,9 @@
 | 6 | [运算符](source/06-operators.html) | [运算符教程](lessons/06-operators/README.md) | Core Learning | 能解释运算边界、短路与优先级，并独立完成基础练习 |
 | 7 | [数字](source/07-numbers.html) | [数字教程](lessons/07-numbers/README.md) | Delta Learning | 能解释取整、随机区间和角度单位，完成增量练习 |
 | 8 | [字符串](source/08-strings.html) | [字符串教程](lessons/08-strings/README.md) | Delta Learning | 能格式化输出、查找和清洗文本，解释分隔符对结果的影响 |
+| 9 | [列表](source/09-lists.html) | [列表教程](lessons/09-lists/README.md) | Delta Learning | 能按值或位置编辑列表，判断原地操作与浅拷贝的影响 |
 
-在本地浏览器中打开上表的 HTML 文件，即可按章节标题阅读正文和代码示例。后续第 09～15 章将在导入对应 `source/` 原文后再逐章编写，详见 [课程索引](lessons/README.md)。
+在本地浏览器中打开上表的 HTML 文件，即可按章节标题阅读正文和代码示例。后续第 10～15 章将在导入对应 `source/` 原文后再逐章编写，详见 [课程索引](lessons/README.md)。
 
 ## 环境准备与通用流程
 
@@ -59,7 +60,7 @@ py -3.11 -m venv .venv
 各章 `functions.md` 均遵循以下约定，不再在每章顶部重复书写：
 
 - **分级标签**：【必会】用于本章基础练习与高频日常操作；【了解】可在读到示例或拓展内容时再查。
-- **签名核对**：所有签名、默认值与传参限制均已用 Python 3.11.9 的 `inspect.signature()` 与实际调用核实。
+- **签名核对**：以 Python 3.11 官方文档和目标解释器中的实际调用核实签名、默认值与传参限制。`inspect.signature()` 可辅助核对部分 API，例如 `len()`；`min()` 和 `max()` 的重载可查官方文档，并用实际调用验证。
 - **符号含义**：`/` 之前的参数只能按位置传入；`*` 之后的参数只能按关键字传入；方括号 `[ ]` 表示可省略的可选参数；无默认值的参数为必填参数。
 
 ## 笔记与验收约定
