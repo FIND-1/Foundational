@@ -3,8 +3,9 @@
 运行：./.venv/Scripts/python.exe lessons/07-numbers/02_math_demo.py
 """
 
-# 说明：math.sqrt() 求实数平方根，cmath.sqrt() 也能处理负数和复数。
+# 说明：cmath 用于计算复数平方根 ,math 用于取整、求实数平方根等数学运算。
 import cmath
+
 import math
 
 
