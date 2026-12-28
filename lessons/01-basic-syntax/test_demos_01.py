@@ -13,6 +13,8 @@ _DIR = Path(__file__).parent
 def _load_demo(filename):
     path = _DIR / filename
     spec = importlib.util.spec_from_file_location(path.stem, path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"无法加载 Demo：{path}")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -37,6 +39,7 @@ def test_names_and_keywords():
 
 
 def test_blocks_and_continuations():
+    assert syntax.__doc__ is not None
     assert syntax.__doc__.startswith("第 1 章")
     assert syntax.size == "big"
     assert syntax.total_slash == syntax.total_paren == 6
@@ -78,9 +81,13 @@ def test_indexing_and_slicing():
     assert type(strings.first_char) is str and len(strings.first_char) == 1
 
 
-def test_string_errors():
+@pytest.mark.parametrize("left, right", [("a", 1), (1, "a")])
+def test_mixed_addition(left, right):
     with pytest.raises(TypeError):
-        _ = "a" + 1
+        _ = left + right
+
+
+def test_string_errors():
     with pytest.raises(IndexError):
         _ = strings.s[100]
     with pytest.raises(TypeError):
@@ -118,3 +125,12 @@ def test_print_and_stdout_write(capsys):
 
     written = sys.stdout.write("runoob\n")
     assert written == 7 and capsys.readouterr().out == "runoob\n"
+
+
+@pytest.mark.parametrize(("filename", "expected"), [
+    ("02_strings_demo.py", "拓展 - 字符串与整数相加抛出 TypeError"),
+    ("02_strings_demo.py", "拓展 - 修改字符串字符抛出 TypeError"),
+])
+def test_error_examples(filename, expected, capsys):
+    _load_demo(filename)
+    assert expected in capsys.readouterr().out

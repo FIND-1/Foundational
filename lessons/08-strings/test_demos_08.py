@@ -9,6 +9,8 @@ import pytest
 def load_demo(filename):
     path = Path(__file__).with_name(filename)
     spec = importlib.util.spec_from_file_location(path.stem, path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"无法加载 Demo：{path}")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -37,7 +39,7 @@ def test_format(capsys):
     assert "调试： x+1=2\n" in output
     assert "超过宽度： 1234\n" in output
     with pytest.raises(ValueError):
-        "%p" % 1
+        _ = "%p" % 1
 
 
 def test_methods(capsys):
@@ -57,5 +59,9 @@ def test_methods(capsys):
     assert "汉字： False False True" in output
     with pytest.raises(ValueError):
         demo.filename.index("/")
+
+
+@pytest.mark.parametrize("fields", [["web", 1], [None, "api"]])
+def test_join_rejects_non_strings(fields):
     with pytest.raises(TypeError):
-        "-".join(["web", 1])
+        "-".join(fields)

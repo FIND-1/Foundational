@@ -48,7 +48,8 @@ print("先转换再拼接：", "123" + str(1))    # 1231
 num_str = "456"
 print("num_int、num_str 类型：", type(num_int), type(num_str))  # <class 'int'> <class 'str'>
 
+# 拓展：exec 仅运行这里的固定反例，见第 1 章 02_strings_demo.py 第 5 节。
 try:
-    _ = num_int + num_str
+    exec('num_int + num_str')
 except TypeError as error:
     print("拓展 - 整数与字符串直接相加：", error)  # unsupported operand type(s) for +: 'int' and 'str'

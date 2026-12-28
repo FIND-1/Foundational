@@ -131,8 +131,9 @@ print("复数写法：", 3.14j, 45.j, -.6545 + 0J)            # 3.14j 45j (-0.65
 
 # ── 9. 拓展：观察两种报错 ─────────────────────────────────────────────
 # 注意：访问被 del 删除的变量抛 NameError（JS 抛 ReferenceError）；try / except 见第 1 章 01_syntax_demo.py 第 7 节
+# 拓展：exec 仅运行这里的固定反例，见第 1 章 02_strings_demo.py 第 5 节。
 try:
-    print(var1)  # 未定义，触发 NameError
+    exec('print(var1)')  # 未定义，触发 NameError
 except NameError as error:
     print("拓展 - 删除后再访问：", error)  # name 'var1' is not defined
 

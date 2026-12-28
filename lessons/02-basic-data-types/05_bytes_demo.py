@@ -63,7 +63,8 @@ print("原 bytes 不变：", ascii_data)                # b'hello'
 
 # ── 7. 拓展：观察修改 bytes 元素的报错 ────────────────────────────────
 # 注意：bytes 不可变，给下标赋值会抛 TypeError（try / except 见第 1 章 01_syntax_demo.py 第 7 节）
+# 拓展：exec 仅运行这里的固定反例，见第 1 章 02_strings_demo.py 第 5 节。
 try:
-    ascii_data[0] = 72
+    exec('ascii_data[0] = 72')
 except TypeError as error:
     print("拓展 - 修改 bytes 元素：", error)  # 'bytes' object does not support item assignment

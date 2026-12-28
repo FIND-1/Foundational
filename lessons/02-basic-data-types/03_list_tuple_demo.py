@@ -114,7 +114,8 @@ print("元组的索引、切片与拼接：", point[0], point[:1], point + (5,))
 
 # ── 7. 拓展：观察修改元组元素的报错 ───────────────────────────────────
 # 注意：给元组下标赋值会抛 TypeError（try / except 见第 1 章 01_syntax_demo.py 第 7 节）
+# 拓展：exec 仅运行这里的固定反例，见第 1 章 02_strings_demo.py 第 5 节。
 try:
-    tup[0] = 11
+    exec('tup[0] = 11')
 except TypeError as error:
     print("拓展 - 修改元组元素：", error)  # 'tuple' object does not support item assignment

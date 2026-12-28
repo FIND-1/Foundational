@@ -16,8 +16,8 @@ language =  profile.setdefault("lang", default_lang)  # 写入 "lang"
 options: dict[str, int | str] = {"size": 12}
 patch = {"size": 16, "mode": "dark"}
 original = options
-live_keys = ...
-old_keys = ...
+live_keys = 
+old_keys =  
 update_result = ...
 
 # 4. 先取走 "token" 的值，再取走最后插入的键值对。观察已有键更新后的顺序。

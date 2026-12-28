@@ -78,7 +78,8 @@ print("元组作为集合元素：", set([(1, 2)]))           # {(1, 2)}
 
 # 注意：dict() 接收的每个键值对必须恰好有两项。长度为 3 时抛出 ValueError
 print("合法键值对转字典：", dict([("a", 1), ("b", 2)]))  # {'a': 1, 'b': 2}
+# 拓展：exec 仅运行这里的固定反例，见第 1 章 02_strings_demo.py 第 5 节。
 try:
-    _ = dict([("a", 1, 2)])
+    exec('dict([("a", 1, 2)])')
 except ValueError as error:
     print("键值对长度错误：", error)  # dictionary update sequence element #0 has length 3; 2 is required

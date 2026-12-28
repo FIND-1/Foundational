@@ -12,6 +12,8 @@ _DIR = Path(__file__).parent
 def _load_demo(filename):
     path = _DIR / filename
     spec = importlib.util.spec_from_file_location(path.stem, path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"无法加载 Demo：{path}")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -60,8 +62,6 @@ def test_containers_conversion():
     assert list(containers.person.items()) == [("name", "Rain"), ("age", 18)]
     with pytest.raises(TypeError):
         _ = set([[1, 2]])
-    with pytest.raises(ValueError):
-        _ = dict([("a", 1, 2)])
 
 
 def test_chars_bytes_and_memoryview():
@@ -73,8 +73,6 @@ def test_chars_bytes_and_memoryview():
     assert chars_bytes.mutable == bytearray(b"DC")
     with pytest.raises(ValueError):
         _ = bytes([256])
-    with pytest.raises(TypeError):
-        _ = memoryview("AB")
 
 
 def test_errors_and_literal_eval():
@@ -83,7 +81,26 @@ def test_errors_and_literal_eval():
     assert errors_parse.values == [1, 2, 3]
     with pytest.raises(ValueError):
         _ = int("3.5")
-    with pytest.raises(TypeError):
-        _ = int(None)
     with pytest.raises(ValueError):
         _ = literal_eval("1 + 2")
+
+
+@pytest.mark.parametrize(("convert", "value", "error"), [
+    (dict, [("a", 1, 2)], ValueError),
+    (memoryview, "AB", TypeError),
+    (int, None, TypeError),
+])
+def test_invalid_conversions(convert, value, error):
+    with pytest.raises(error):
+        convert(value)
+
+
+@pytest.mark.parametrize(("filename", "expected"), [
+    ("01_implicit_demo.py", "整数与字符串直接相加： unsupported operand type(s) for +"),
+    ("03_containers_demo.py", "键值对长度错误： dictionary update sequence element #0 has length 3"),
+    ("04_chars_bytes_demo.py", "字符串不支持 memoryview： memoryview: a bytes-like object is required"),
+    ("05_errors_parse_demo.py", "None 的类型不能直接转成整数（TypeError）"),
+])
+def test_error_examples(filename, expected, capsys):
+    _load_demo(filename)
+    assert expected in capsys.readouterr().out

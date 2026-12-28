@@ -49,7 +49,8 @@ try:
 except ValueError as error:
     print("拓展 - 字节超出 0～255：", error)  # bytes must be in range(0, 256)
 
+# 拓展：exec 仅运行这里的固定反例，见第 1 章 02_strings_demo.py 第 5 节。
 try:
-    _ = memoryview("AB")
+    exec('memoryview("AB")')
 except TypeError as error:
     print("拓展 - 字符串不支持 memoryview：", error)  # memoryview: a bytes-like object is required, not 'str'

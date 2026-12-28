@@ -59,6 +59,8 @@ import pytest
 def test_demo_outputs(filename, expected_lines, capsys):
     path = Path(__file__).with_name(filename)
     spec = importlib.util.spec_from_file_location(path.stem, path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"无法加载 Demo：{path}")
     module = importlib.util.module_from_spec(spec)
 
     spec.loader.exec_module(module)

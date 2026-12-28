@@ -196,6 +196,14 @@
 - **实际项目 / 惯用建议**：极低频（多见于模板引擎、框架或测试工具内部），业务和 AI 应用开发基本用不到，认得即可。
 - **官方文档**：[compile](https://docs.python.org/zh-cn/3.11/library/functions.html#compile)
 
+## 【补充】【了解】`exec()`
+
+- `exec(source, globals=None, locals=None, /, *, closure=None)` 执行 Python 语句，返回 `None`。`compile()` 只编译，直接执行才会触发类型不匹配等运行时错误。
+- `source` 必填，可传源码字符串或代码对象。`globals` 是全局名称字典，`locals` 是局部名称映射。省略两者时使用当前作用域，只提供全局字典时两者共用该字典。前三项只能按位置传入。
+- `closure` 只能按关键字传入，默认 `None`。仅执行含自由变量的代码对象时需要提供元组，每个自由变量对应一个闭包单元，顺序和数量必须匹配。初学阶段无需构造它。
+- `exec("print(1 + 2)")` 打印 `3`。源码语法错误抛 `SyntaxError`，参数类型不合法抛 `TypeError`，语句执行中的异常也会传出。例如 `exec('"a" + 1')` 抛 `TypeError`。
+- 和 JS 的 `eval` 一样会运行代码。这里只用固定反例演示异常，切勿拼接用户输入或外部数据。[Python 3.11 官方文档](https://docs.python.org/3.11/library/functions.html#exec)
+
 ## 【补充】【了解】字符串方法
 
 下表使用绑定方法签名。`s` 是必需的字符串实例，调用时已隐式传入。省略的 `start`、`end` 分别表示从头、到末尾，索引范围左闭右开。

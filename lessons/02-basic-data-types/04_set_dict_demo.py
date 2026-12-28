@@ -112,7 +112,8 @@ except KeyError as error:
     print("拓展 - 缺少的键：", error)  # 'job'
 
 # 注意：字典的键必须可哈希（不可变）；列表可变，作键会抛 TypeError
+# 拓展：exec 仅运行这里的固定反例，见第 1 章 02_strings_demo.py 第 5 节。
 try:
-    _ = {[1, 2]: "列表作键"}
+    exec('_ = {[1, 2]: "列表作键"}')
 except TypeError as error:
     print("拓展 - 列表作键：", error)  # unhashable type: 'list'

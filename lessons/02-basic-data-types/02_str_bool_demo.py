@@ -100,7 +100,8 @@ print("bool(x) 保存的结果：", x_is_truthy)  # True
 
 # ── 8. 拓展：观察字符串不可变的报错 ───────────────────────────────────
 # 注意：给字符串下标赋值会抛 TypeError（try / except 见第 1 章 01_syntax_demo.py 第 7 节）
+# 拓展：exec 仅运行这里的固定反例，见第 1 章 02_strings_demo.py 第 5 节。
 try:
-    word[0] = 'm'
+    exec("word[0] = 'm'")
 except TypeError as error:
     print("拓展 - 修改字符串字符：", error)  # 'str' object does not support item assignment

@@ -11,6 +11,8 @@ _DIR = Path(__file__).parent
 def _load_demo(filename):
     path = _DIR / filename
     spec = importlib.util.spec_from_file_location(path.stem, path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"无法加载 Demo：{path}")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -99,5 +101,21 @@ def test_bytes():
     assert bytes_demo.x[0] == ord("h") == 104
     assert (len(bytes_demo.message), len(bytes_demo.data)) == (2, 6)
     assert bytes_demo.mutable == bytearray(b"Hello") and bytes_demo.ascii_data == b"hello"
+
+
+@pytest.mark.parametrize("data", [bytes_demo.ascii_data, bytes_demo.data])
+def test_bytes_are_immutable(data):
     with pytest.raises(TypeError):
-        bytes_demo.ascii_data[0] = 72
+        data[0] = 72
+
+
+@pytest.mark.parametrize(("filename", "expected"), [
+    ("01_numbers_demo.py", "删除后再访问： name 'var1' is not defined"),
+    ("02_str_bool_demo.py", "修改字符串字符： 'str' object does not support item assignment"),
+    ("03_list_tuple_demo.py", "修改元组元素： 'tuple' object does not support item assignment"),
+    ("04_set_dict_demo.py", "列表作键： unhashable type: 'list'"),
+    ("05_bytes_demo.py", "修改 bytes 元素： 'bytes' object does not support item assignment"),
+])
+def test_error_examples(filename, expected, capsys):
+    _load_demo(filename)
+    assert expected in capsys.readouterr().out

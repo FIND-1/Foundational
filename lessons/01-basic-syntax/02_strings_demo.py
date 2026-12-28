@@ -101,8 +101,10 @@ print("原始字符串：", raw_str, "长度：", len(raw_str))
 # ── 5. 拓展：观察字符串操作的三种报错 ─────────────────────────────────
 # 注意：TypeError 表示类型不符，IndexError 表示下标越界；_ 惯例表示忽略返回值
 # 拓展：try / except 读法见 01_syntax_demo.py 第 7 节
+# 拓展：compile 只检查能否编译，exec(固定源码) 会执行其中的语句，便于观察运行时错误。
+# 注意：这里只运行写在教材中的反例，切勿传入外部输入。JS 的 "a" + 1 得到 "a1"。
 try:
-    _ = "a" + 1                        # JS 中会得到 "a1"，Python 直接报 TypeError
+    exec('"a" + 1')
 except TypeError:
     print("拓展 - 字符串与整数相加抛出 TypeError")
 
@@ -112,6 +114,6 @@ except IndexError:
     print("拓展 - 索引越界抛出 IndexError")
 
 try:
-    s[0] = "X"                         # 字符串不可变；JS 非严格模式静默失败，Python 抛 TypeError
+    exec('s[0] = "X"')  # 字符串不可变，JS 非严格模式静默失败，Python 抛 TypeError
 except TypeError:
     print("拓展 - 修改字符串字符抛出 TypeError")

@@ -22,8 +22,9 @@ for value in ("12", "3.5", "abc"):
         parsed_values.append(converted)
         print(f"{value!r} 转成整数：{converted}")              # '12' 转成整数：12
 
+# 拓展：exec 仅运行这里的固定反例，见第 1 章 02_strings_demo.py 第 5 节。
 try:
-    _ = int(None)
+    exec('int(None)')
 except TypeError as error:
     print("None 的类型不能直接转成整数（TypeError）：", error)  # int() argument must be a string, ... not 'NoneType'
 

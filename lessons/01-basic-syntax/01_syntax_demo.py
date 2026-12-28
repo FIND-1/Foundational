@@ -56,7 +56,9 @@ print("软关键字：", keyword.softkwlist)
 # 格式：# 单行注释；三引号 '''...''' 或 """...""" 放文件/函数/类首行作文档说明（docstring，类似 JSDoc）
 # 注意：Python 没有 // 和 /* */
 # 拓展：__doc__ 保存文件开头 docstring；字符串.splitlines()[0] 按行拆分后取第一行
-print("本文件 docstring 开头：", __doc__.splitlines()[0])
+# 格式：if __doc__: 仅在文档字符串有内容时执行缩进的代码。没有文档字符串时它为 None。
+if __doc__:
+    print("本文件 docstring 开头：", __doc__.splitlines()[0])
 
 
 # ── 5. 行与缩进 ───────────────────────────────────────────────────────
@@ -95,7 +97,8 @@ print("多行求和：", total_slash, total_paren, "列表长度：", len(items)
 
 # 拓展：in / not in 检查成员；字符串.startswith(前缀) 类似 JS 的 startsWith；set <= set 检查子集
 print("只有首字母大写的 True 是关键字：", "True" in keyword.kwlist and "true" not in keyword.kwlist)
-print("文档说明以「第 1 章」开头：", __doc__.startswith("第 1 章"))
+if __doc__:
+    print("文档说明以「第 1 章」开头：", __doc__.startswith("第 1 章"))
 print("这四个关键字都在列表中：", {"and", "or", "not", "elif"} <= set(keyword.kwlist))
 
 
