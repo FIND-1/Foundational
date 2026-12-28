@@ -1,4 +1,4 @@
-"""第 11 章字典基础练习验收。"""
+"""第 11 章字典练习验收。"""
 
 import pytest
 
@@ -57,3 +57,95 @@ def test_buckets():
     assert type(work.buckets) is dict
     assert work.buckets == {"ui": [], "api": []}
     assert work.buckets["ui"] is not work.buckets["api"]
+
+
+@pytest.mark.advanced
+@pytest.mark.parametrize(("defaults", "overrides", "expected"), [
+    ({}, {}, {}),
+    ({"lang": "zh"}, {}, {"lang": "zh"}),
+    ({}, {"size": 12}, {"size": 12}),
+    (
+        {"theme": "dark", "size": 12, "lang": "zh"},
+        {"debug": False, "size": 0, "theme": None, "label": ""},
+        {"theme": None, "size": 0, "lang": "zh", "debug": False, "label": ""},
+    ),
+    (
+        {"enabled": True, "name": "user"},
+        {"enabled": False, "name": ""},
+        {"enabled": False, "name": ""},
+    ),
+])
+def test_merge_settings(defaults, overrides, expected):
+    before = list(defaults.items()), list(overrides.items())
+    result = work.merge_settings(defaults, overrides)
+    assert type(result) is dict
+    assert result is not defaults and result is not overrides
+    assert list(result.items()) == list(expected.items())
+    assert all(type(result[key]) is type(value) for key, value in expected.items())
+    assert (list(defaults.items()), list(overrides.items())) == before
+
+
+@pytest.mark.advanced
+def test_merge_nested_values():
+    defaults = {"tags": ["ui"], "layout": {"width": 8}}
+    overrides = {"layout": {"height": 4}}
+    result = work.merge_settings(defaults, overrides)
+    assert result["tags"] is defaults["tags"]
+    assert result["layout"] is overrides["layout"]
+    assert defaults == {"tags": ["ui"], "layout": {"width": 8}}
+    assert overrides == {"layout": {"height": 4}}
+
+
+@pytest.mark.advanced
+@pytest.mark.parametrize(("records", "expected"), [
+    ([], {}),
+    ([("GET", "/", 304)], {("GET", "/"): [304]}),
+    (
+        [
+            ("POST", "/cart", 201),
+            ("GET", "/cart", 200),
+            ("POST", "/cart", 400),
+            ("GET", "/", 404),
+            ("POST", "/cart", 201),
+        ],
+        {("POST", "/cart"): [201, 400, 201], ("GET", "/cart"): [200], ("GET", "/"): [404]},
+    ),
+])
+def test_group_requests(records, expected):
+    before = records.copy()
+    result = work.group_requests(records)
+    assert type(result) is dict
+    assert list(result.items()) == list(expected.items())
+    assert records == before
+
+
+@pytest.mark.advanced
+@pytest.mark.parametrize(("events", "expected"), [
+    ([], {}),
+    ([("home", "click")], {"home": {"click": 1}}),
+    (
+        [("home", "view"), ("cart", "view"), ("home", "click"), ("home", "view")],
+        {"home": {"view": 2, "click": 1}, "cart": {"view": 1}},
+    ),
+])
+def test_count_events(events, expected):
+    before = events.copy()
+    result = work.count_events(events)
+    assert type(result) is dict
+    assert result == expected
+    for counts in result.values():
+        assert type(counts) is dict
+        assert all(type(value) is int for value in counts.values())
+    assert events == before
+
+
+@pytest.mark.advanced
+def test_independent_groups():
+    groups = work.group_requests([("GET", "/", 200), ("GET", "/app", 200)])
+    assert groups[("GET", "/")] is not groups[("GET", "/app")]
+
+
+@pytest.mark.advanced
+def test_independent_pages():
+    pages = work.count_events([("home", "click"), ("app", "click")])
+    assert pages["home"] is not pages["app"]

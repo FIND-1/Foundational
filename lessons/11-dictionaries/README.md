@@ -9,6 +9,7 @@
 1. 先比较两种空字典的写法，再读到「字典键的特性」，运行 [Demo 01](01_dict_edit_demo.py)。先判断每次删除后，另一个变量还能看到什么。
 2. 对照原文两张表读[函数速查](functions.md)，运行 [Demo 02](02_dict_methods_demo.py)。在每次调用前分别预测返回值和字典内容。
 3. 独立完成[基础练习](exercises_11.py)，用测试核对。
+4. 选做[进阶练习](exercises_11.py)，用函数合并配置、按复合键分组、统计各页面的事件次数。
 
 ## 知识点比对
 
@@ -24,6 +25,7 @@
 - [ ] 阅读完成
 - [ ] 理解检查完成：预测两个 Demo 的输出，解释如何区分缺键和已有空值、为什么已有的 `None` 不会被默认值替换，更新旧键后 `popitem()` 会取走哪一项。
 - [ ] 基础练习通过：能解释每次操作是否改变原字典，通过 `-m basic` 验证。
+- [ ] 进阶练习通过（选做）：能解释边界输入的处理方式，并通过 `-m advanced` 验证。
 - [ ] 本章完成
 
 ## 文件
@@ -33,7 +35,7 @@
 | [01_dict_edit_demo.py](01_dict_edit_demo.py) | 删除、别名与等值键 |
 | [02_dict_methods_demo.py](02_dict_methods_demo.py) | 初始值、视图、更新与取出 |
 | [functions.md](functions.md) | 方法签名与异常 |
-| [exercises_11.py](exercises_11.py) | 6 组基础练习 |
+| [exercises_11.py](exercises_11.py) | 6 组基础练习、3 道进阶函数题（选做） |
 | [test_demos_11.py](test_demos_11.py) / [test_exercises_11.py](test_exercises_11.py) | 示例与练习验收 |
 | [notes.md](notes.md) | 个人复盘 |
 
@@ -45,6 +47,7 @@
 .\.venv\Scripts\python.exe lessons/11-dictionaries/01_dict_edit_demo.py
 .\.venv\Scripts\python.exe lessons/11-dictionaries/02_dict_methods_demo.py
 .\.venv\Scripts\python.exe -m pytest lessons/11-dictionaries -m basic -v
+.\.venv\Scripts\python.exe -m pytest lessons/11-dictionaries -m advanced -v
 .\.venv\Scripts\python.exe -m pytest lessons/11-dictionaries
 ```
 

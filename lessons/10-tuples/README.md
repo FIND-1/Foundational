@@ -9,6 +9,7 @@
 1. 读「创建元组」到「遍历元组」，运行 [Demo 01](01_tuple_ops_demo.py)。结合第 9 章的列表行为，预测 `+=` 后两个变量各自引用的内容。
 2. 读「元组打包与解包」和「嵌套元组」，运行 [Demo 02](02_tuple_unpack_demo.py)。先观察赋值两边的星号，再看函数定义和调用中的星号。
 3. 读剩余章节并运行 [Demo 03](03_tuple_usage_demo.py)。区分索引查找失败、内层列表修改和复合字典键这三个边界，再做[基础练习](exercises_10.py)。
+4. 选做[进阶练习](exercises_10.py)，用函数解析变长路由、统计指定范围内的匹配项。
 
 ## 知识点比对
 
@@ -24,6 +25,7 @@
 - [ ] 阅读完成
 - [ ] 理解检查完成：解释 `first, *rest, last = (1, 2)` 中 `rest` 的类型和值，比较列表和元组执行 `+=` 后别名所见的内容，再判断 `(1, [2])` 能否作字典键。
 - [ ] 基础练习通过：独立解包、追加并查找元组元素，通过 `-m basic` 验证并说明选择的写法。
+- [ ] 进阶练习通过（选做）：能解释边界输入的处理方式，并通过 `-m advanced` 验证。
 - [ ] 本章完成
 
 ## 文件
@@ -34,7 +36,7 @@
 | [02_tuple_unpack_demo.py](02_tuple_unpack_demo.py) | 解包、展开及函数参数 |
 | [03_tuple_usage_demo.py](03_tuple_usage_demo.py) | 内置函数、查找、复合键及成组返回 |
 | [functions.md](functions.md) | API 签名与调用边界 |
-| [exercises_10.py](exercises_10.py) | 针对新增语义的基础填空 |
+| [exercises_10.py](exercises_10.py) | 3 组基础练习、2 道进阶函数题（选做） |
 | [test_demos_10.py](test_demos_10.py) / [test_exercises_10.py](test_exercises_10.py) | Demo 自检与练习验收 |
 | [notes.md](notes.md) | 个人复盘 |
 
@@ -47,6 +49,7 @@
 .\.venv\Scripts\python.exe lessons/10-tuples/02_tuple_unpack_demo.py
 .\.venv\Scripts\python.exe lessons/10-tuples/03_tuple_usage_demo.py
 .\.venv\Scripts\python.exe -m pytest lessons/10-tuples -m basic -v
+.\.venv\Scripts\python.exe -m pytest lessons/10-tuples -m advanced -v
 .\.venv\Scripts\python.exe -m pytest lessons/10-tuples
 ```
 
