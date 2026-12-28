@@ -12,3 +12,4 @@
 | 8 | [08-strings.html](08-strings.html) | [Python3 字符串](https://www.runoob.com/python3/python3-string.html) | [字符串](../lessons/08-strings/README.md) |
 | 9 | [09-lists.html](09-lists.html) | [Python3 列表](https://www.runoob.com/python3/python3-list.html) | [列表](../lessons/09-lists/README.md) |
 | 10 | [10-tuples.html](10-tuples.html) | [Python3 元组](https://www.runoob.com/python3/python3-tuple.html) | [元组](../lessons/10-tuples/README.md) |
+| 11 | [11-dictionaries.html](11-dictionaries.html) | [Python3 字典](https://www.runoob.com/python3/python3-dictionary.html) | [字典](../lessons/11-dictionaries/README.md) |

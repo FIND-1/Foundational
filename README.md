@@ -20,8 +20,9 @@
 | 8 | [字符串](source/08-strings.html) | [字符串教程](lessons/08-strings/README.md) | Delta Learning | 能格式化输出、查找和清洗文本，解释分隔符对结果的影响 |
 | 9 | [列表](source/09-lists.html) | [列表教程](lessons/09-lists/README.md) | Delta Learning | 能按值或位置编辑列表，判断原地操作与浅拷贝的影响 |
 | 10 | [元组](source/10-tuples.html) | [元组教程](lessons/10-tuples/README.md) | Delta Learning | 能解包固定和剩余字段，解释连接赋值与复合键的边界 |
+| 11 | [Python3 字典](source/11-dictionaries.html) | [字典教程](lessons/11-dictionaries/README.md) | Delta Learning | 能区分缺键和空值，预测视图、更新与删除的结果 |
 
-在本地浏览器中打开上表的 HTML 文件，即可按章节标题阅读正文和代码示例。后续第 11～15 章将在导入对应 `source/` 原文后再逐章编写，详见 [课程索引](lessons/README.md)。
+在本地浏览器中打开上表的 HTML 文件，即可按章节标题阅读正文和代码示例。后续第 12～15 章将在导入对应 `source/` 原文后再逐章编写，详见 [课程索引](lessons/README.md)。
 
 ## 环境准备与通用流程
 
@@ -55,6 +56,16 @@ py -3.11 -m venv .venv
 | `SKIPPED` | 该项仍保留待填占位（`...` 或模板 `NotImplementedError`）；基础项须完成，进阶项可选。 |
 | `deselected` | 使用 `-m basic` / `-m advanced` 筛选时，本次未选中的其他层级用例。 |
 | `ERROR` | 通常是语法或缩进错误阻止了测试导入练习文件，先按报错定位文件和行号修复。 |
+
+## 章节静态类型检查
+
+编写或调整课程时，在仓库根目录用 Pyright 检查整章。以下命令需要 Node.js 和 npm，首次运行可能需要下载指定版本。将末尾路径换成要检查的章节。
+
+```powershell
+npm exec --yes --package=pyright@1.1.414 -- pyright --pythonversion 3.11 --pythonpath .venv/Scripts/python.exe lessons/11-dictionaries
+```
+
+该版本默认使用 `standard` 模式。检查范围包括示例、练习和测试。`0 errors` 表示静态类型检查通过，实际输出和练习结果仍需运行 Demo 和 pytest 验证。
 
 ## 函数速查约定（`functions.md`）
 

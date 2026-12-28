@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src https: data:; base-uri 'none'">
+<title>Python3 字典 - 教程原文</title>
+<style>
+body { font-family: system-ui, sans-serif; line-height: 1.7; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+table { border-collapse: collapse; width: 100%; }
+td, th { border: 1px solid #ccc; padding: .5rem; text-align: left; vertical-align: top; }
+th { background: #edf2e8; }
+pre, .hl-main { overflow: auto; padding: 1rem; background: #f2f3f4; }
+pre { white-space: pre-wrap; }
+code, pre, .example_code { font-family: Consolas, "Microsoft YaHei", monospace; }
+.example { background: #f2f5ec; padding: 1rem; margin: 1rem 0; }
+h2.example { padding: 0; margin: 0 0 .5rem; }
+.hl-main { white-space: pre; }
+.hl-comment { color: #75530b; }
+.hl-reserved { color: #006a2e; font-weight: bold; }
+.hl-string, .hl-quotes { color: #9d2020; }
+.hl-number { color: #164da0; }
+.marked { background: #f5edc9; }
+img { max-width: 100%; }
+td pre { margin: 0; }
+td { overflow-wrap: anywhere; }
+.example_code { overflow-x: auto; }
+.reference { margin: 1rem 0; }
+</style>
+</head>
+<body>
+<div class="article-intro" id="content">
+<h1>Python3  <span class="color_h1">字典</span></h1>
+<p>字典是另一种可变容器模型，且可存储任意类型对象。</p>
+<p>字典的每个键值 <span class="marked">key=&gt;value</span>  对用冒号 <span class="marked">:</span>  分割，每个对之间用逗号(<b>,</b>)分割，整个字典包括在花括号 <span class="marked">{}</span> 中 ,格式如下所示：
+</p>
+<pre>
+d = {key1 : value1, key2 : value2, key3 : value3 }
+</pre>
+<p><strong>注意：</strong><span class="marked">dict</span> 作为 Python 的关键字和内置函数，变量名不建议命名为 <strong>dict</strong>。</p>
+<p><img decoding="async" src="https://www.runoob.com/wp-content/uploads/2016/04/py-dict-3.png"></p>
+<p>键必须是唯一的，但值则不必。</p>
+<p>值可以取任何数据类型，但键必须是不可变的，如字符串，数字。</p>
+<p>一个简单的字典实例：</p>
+<pre>
+tinydict = {'name': 'runoob', 'likes': 123, 'url': 'www.runoob.com'}
+</pre>
+<p><img decoding="async" src="https://www.runoob.com/wp-content/uploads/2016/04/py-dict-2.png"></p>
+<p>也可如此创建字典：</p>
+<pre>
+tinydict1 = { 'abc': 456 }
+tinydict2 = { 'abc': 123, 98.6: 37 }
+</pre>
+<hr>
+<h2>创建空字典</h2>
+<p>使用大括号 <span class="marked">{ }</span> 创建空字典：</p>
+<div class="example"><h2 class="example">实例</h2> <div class="example_code">
+<span style="color: #a50"># 使用大括号 {} 来创建空字典</span><br />
+emptyDict <span style="color: Gray;">=</span> <span style="color: Olive;">&#123;</span><span style="color: Olive;">&#125;</span><br />
+&nbsp;<br />
+<span style="color: #a50"># 打印字典</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>emptyDict<span style="color: Olive;">&#41;</span><br />
+&nbsp;<br />
+<span style="color: #a50"># 查看字典的数量</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;Length:&quot;</span><span style="color: Gray;">,</span> <span style="color: Teal;">len</span><span style="color: Olive;">&#40;</span>emptyDict<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+&nbsp;<br />
+<span style="color: #a50"># 查看类型</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">type</span><span style="color: Olive;">&#40;</span>emptyDict<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+</div></div>
+
+
+<p>以上实例输出结果：</p>
+<pre>{}
+Length: 0
+&lt;class 'dict'&gt;</pre>
+
+<p>使用内建函数 <span class="marked">dict()</span> 创建字典：</p>
+
+<div class="example"><h2 class="example">实例</h2> <div class="example_code">
+emptyDict <span style="color: Gray;">=</span> <span style="color: Teal;">dict</span><span style="color: Olive;">&#40;</span><span style="color: Olive;">&#41;</span><br />
+&nbsp;<br />
+<span style="color: #a50"># 打印字典</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>emptyDict<span style="color: Olive;">&#41;</span><br />
+&nbsp;<br />
+<span style="color: #a50"># 查看字典的数量</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;Length:&quot;</span><span style="color: Gray;">,</span><span style="color: Teal;">len</span><span style="color: Olive;">&#40;</span>emptyDict<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+&nbsp;<br />
+<span style="color: #a50"># 查看类型</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">type</span><span style="color: Olive;">&#40;</span>emptyDict<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+</div></div>
+<p>以上实例输出结果：</p>
+<pre>{}
+Length: 0
+&lt;class 'dict'&gt;</pre>
+<hr>
+<h2>访问字典里的值</h2>
+<p>把相应的键放入到方括号中，如下实例:</p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+<div class="hl-main"><span class="hl-comment">#!/usr/bin/python3</span><span class="hl-code">
+ 
+</span><span class="hl-identifier">tinydict</span><span class="hl-code"> = {</span><span class="hl-quotes">&#039;</span><span class="hl-string">Name</span><span class="hl-quotes">&#039;</span><span class="hl-code">: </span><span class="hl-quotes">&#039;</span><span class="hl-string">Runoob</span><span class="hl-quotes">&#039;</span><span class="hl-code">, </span><span class="hl-quotes">&#039;</span><span class="hl-string">Age</span><span class="hl-quotes">&#039;</span><span class="hl-code">: </span><span class="hl-number">7</span><span class="hl-code">, </span><span class="hl-quotes">&#039;</span><span class="hl-string">Class</span><span class="hl-quotes">&#039;</span><span class="hl-code">: </span><span class="hl-quotes">&#039;</span><span class="hl-string">First</span><span class="hl-quotes">&#039;</span><span class="hl-code">}
+ 
+</span><span class="hl-identifier">print</span><span class="hl-code"> </span><span class="hl-brackets">(</span><span class="hl-quotes">&quot;</span><span class="hl-string">tinydict[&#039;Name&#039;]: </span><span class="hl-quotes">&quot;</span><span class="hl-code">, </span><span class="hl-identifier">tinydict</span><span class="hl-brackets">[</span><span class="hl-quotes">&#039;</span><span class="hl-string">Name</span><span class="hl-quotes">&#039;</span><span class="hl-brackets">]</span><span class="hl-brackets">)</span><span class="hl-code">
+</span><span class="hl-identifier">print</span><span class="hl-code"> </span><span class="hl-brackets">(</span><span class="hl-quotes">&quot;</span><span class="hl-string">tinydict[&#039;Age&#039;]: </span><span class="hl-quotes">&quot;</span><span class="hl-code">, </span><span class="hl-identifier">tinydict</span><span class="hl-brackets">[</span><span class="hl-quotes">&#039;</span><span class="hl-string">Age</span><span class="hl-quotes">&#039;</span><span class="hl-brackets">]</span><span class="hl-brackets">)</span></div>
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+<pre>
+tinydict['Name']:  Runoob
+tinydict['Age']:  7</pre>
+<p>如果用字典里没有的键访问数据，会输出错误如下：</p>
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+<div class="hl-main"><span class="hl-comment">#!/usr/bin/python3</span><span class="hl-code">
+ 
+</span><span class="hl-identifier">tinydict</span><span class="hl-code"> = {</span><span class="hl-quotes">&#039;</span><span class="hl-string">Name</span><span class="hl-quotes">&#039;</span><span class="hl-code">: </span><span class="hl-quotes">&#039;</span><span class="hl-string">Runoob</span><span class="hl-quotes">&#039;</span><span class="hl-code">, </span><span class="hl-quotes">&#039;</span><span class="hl-string">Age</span><span class="hl-quotes">&#039;</span><span class="hl-code">: </span><span class="hl-number">7</span><span class="hl-code">, </span><span class="hl-quotes">&#039;</span><span class="hl-string">Class</span><span class="hl-quotes">&#039;</span><span class="hl-code">: </span><span class="hl-quotes">&#039;</span><span class="hl-string">First</span><span class="hl-quotes">&#039;</span><span class="hl-code">}
+ 
+</span><span class="hl-identifier">print</span><span class="hl-code"> </span><span class="hl-brackets">(</span><span class="hl-quotes">&quot;</span><span class="hl-string">tinydict[&#039;Alice&#039;]: </span><span class="hl-quotes">&quot;</span><span class="hl-code">, </span><span class="hl-identifier">tinydict</span><span class="hl-brackets">[</span><span class="hl-quotes">&#039;</span><span class="hl-string">Alice</span><span class="hl-quotes">&#039;</span><span class="hl-brackets">]</span><span class="hl-brackets">)</span></div>
+</div>
+</div>
+<p>以上实例输出结果：</p>
+<pre>
+Traceback (most recent call last):
+  File "test.py", line 5, in &lt;module&gt;
+    print ("tinydict['Alice']: ", tinydict['Alice'])
+KeyError: 'Alice'
+</pre>
+<br><hr>
+<h2>修改字典</h2>
+<p>向字典添加新内容的方法是增加新的键/值对，修改或删除已有键/值对如下实例:</p>
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+<div class="hl-main"><span class="hl-comment">#!/usr/bin/python3</span><span class="hl-code">
+ 
+</span><span class="hl-identifier">tinydict</span><span class="hl-code"> = {</span><span class="hl-quotes">&#039;</span><span class="hl-string">Name</span><span class="hl-quotes">&#039;</span><span class="hl-code">: </span><span class="hl-quotes">&#039;</span><span class="hl-string">Runoob</span><span class="hl-quotes">&#039;</span><span class="hl-code">, </span><span class="hl-quotes">&#039;</span><span class="hl-string">Age</span><span class="hl-quotes">&#039;</span><span class="hl-code">: </span><span class="hl-number">7</span><span class="hl-code">, </span><span class="hl-quotes">&#039;</span><span class="hl-string">Class</span><span class="hl-quotes">&#039;</span><span class="hl-code">: </span><span class="hl-quotes">&#039;</span><span class="hl-string">First</span><span class="hl-quotes">&#039;</span><span class="hl-code">}
+ 
+</span><span class="hl-identifier">tinydict</span><span class="hl-brackets">[</span><span class="hl-quotes">&#039;</span><span class="hl-string">Age</span><span class="hl-quotes">&#039;</span><span class="hl-brackets">]</span><span class="hl-code"> = </span><span class="hl-number">8</span><span class="hl-code">               </span><span class="hl-comment"># 更新 Age</span><span class="hl-code">
+</span><span class="hl-identifier">tinydict</span><span class="hl-brackets">[</span><span class="hl-quotes">&#039;</span><span class="hl-string">School</span><span class="hl-quotes">&#039;</span><span class="hl-brackets">]</span><span class="hl-code"> = </span><span class="hl-quotes">&quot;</span><span class="hl-string">菜鸟教程</span><span class="hl-quotes">&quot;</span><span class="hl-code">  </span><span class="hl-comment"># 添加信息</span><span class="hl-code">
+ 
+ 
+</span><span class="hl-identifier">print</span><span class="hl-code"> </span><span class="hl-brackets">(</span><span class="hl-quotes">&quot;</span><span class="hl-string">tinydict[&#039;Age&#039;]: </span><span class="hl-quotes">&quot;</span><span class="hl-code">, </span><span class="hl-identifier">tinydict</span><span class="hl-brackets">[</span><span class="hl-quotes">&#039;</span><span class="hl-string">Age</span><span class="hl-quotes">&#039;</span><span class="hl-brackets">]</span><span class="hl-brackets">)</span><span class="hl-code">
+</span><span class="hl-identifier">print</span><span class="hl-code"> </span><span class="hl-brackets">(</span><span class="hl-quotes">&quot;</span><span class="hl-string">tinydict[&#039;School&#039;]: </span><span class="hl-quotes">&quot;</span><span class="hl-code">, </span><span class="hl-identifier">tinydict</span><span class="hl-brackets">[</span><span class="hl-quotes">&#039;</span><span class="hl-string">School</span><span class="hl-quotes">&#039;</span><span class="hl-brackets">]</span><span class="hl-brackets">)</span></div>
+</div>
+</div>
+以上实例输出结果：
+<pre>
+tinydict['Age']:  8
+tinydict['School']:  菜鸟教程
+</pre>
+
+<br><hr>
+<h2>删除字典元素</h2>
+
+<p>能删单一的元素也能清空字典，清空只需一项操作。</p>
+
+<p>显式删除一个字典用del命令，如下实例：</p>
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+<div class="hl-main"><span class="hl-comment">#!/usr/bin/python3</span><span class="hl-code">
+ 
+</span><span class="hl-identifier">tinydict</span><span class="hl-code"> = {</span><span class="hl-quotes">&#039;</span><span class="hl-string">Name</span><span class="hl-quotes">&#039;</span><span class="hl-code">: </span><span class="hl-quotes">&#039;</span><span class="hl-string">Runoob</span><span class="hl-quotes">&#039;</span><span class="hl-code">, </span><span class="hl-quotes">&#039;</span><span class="hl-string">Age</span><span class="hl-quotes">&#039;</span><span class="hl-code">: </span><span class="hl-number">7</span><span class="hl-code">, </span><span class="hl-quotes">&#039;</span><span class="hl-string">Class</span><span class="hl-quotes">&#039;</span><span class="hl-code">: </span><span class="hl-quotes">&#039;</span><span class="hl-string">First</span><span class="hl-quotes">&#039;</span><span class="hl-code">}
+ 
+</span><span class="hl-reserved">del</span><span class="hl-code"> </span><span class="hl-identifier">tinydict</span><span class="hl-brackets">[</span><span class="hl-quotes">&#039;</span><span class="hl-string">Name</span><span class="hl-quotes">&#039;</span><span class="hl-brackets">]</span><span class="hl-code"> </span><span class="hl-comment"># 删除键 &#039;Name&#039;</span><span class="hl-code">
+</span><span class="hl-identifier">tinydict</span><span class="hl-code">.</span><span class="hl-identifier">clear</span><span class="hl-brackets">(</span><span class="hl-brackets">)</span><span class="hl-code">     </span><span class="hl-comment"># 清空字典</span><span class="hl-code">
+</span><span class="hl-reserved">del</span><span class="hl-code"> </span><span class="hl-identifier">tinydict</span><span class="hl-code">         </span><span class="hl-comment"># 删除字典</span><span class="hl-code">
+ 
+</span><span class="hl-identifier">print</span><span class="hl-code"> </span><span class="hl-brackets">(</span><span class="hl-quotes">&quot;</span><span class="hl-string">tinydict[&#039;Age&#039;]: </span><span class="hl-quotes">&quot;</span><span class="hl-code">, </span><span class="hl-identifier">tinydict</span><span class="hl-brackets">[</span><span class="hl-quotes">&#039;</span><span class="hl-string">Age</span><span class="hl-quotes">&#039;</span><span class="hl-brackets">]</span><span class="hl-brackets">)</span><span class="hl-code">
+</span><span class="hl-identifier">print</span><span class="hl-code"> </span><span class="hl-brackets">(</span><span class="hl-quotes">&quot;</span><span class="hl-string">tinydict[&#039;School&#039;]: </span><span class="hl-quotes">&quot;</span><span class="hl-code">, </span><span class="hl-identifier">tinydict</span><span class="hl-brackets">[</span><span class="hl-quotes">&#039;</span><span class="hl-string">School</span><span class="hl-quotes">&#039;</span><span class="hl-brackets">]</span><span class="hl-brackets">)</span></div>
+</div>
+</div>
+<p>但这会引发一个异常，因为用执行 del 操作后字典不再存在：</p>
+<pre>
+Traceback (most recent call last):
+  File "/runoob-test/test.py", line 9, in &lt;module&gt;
+    print ("tinydict['Age']: ", tinydict['Age'])
+NameError: name 'tinydict' is not defined
+</pre>
+<p><strong>注：</strong>del() 方法后面也会讨论。</p>
+
+<br>
+
+<h3>字典键的特性</h3>
+
+<p>字典值可以是任何的 python 对象，既可以是标准的对象，也可以是用户定义的，但键不行。</p>
+
+<p>两个重要的点需要记住：<p>
+
+<p>1）不允许同一个键出现两次。创建时如果同一个键被赋值两次，后一个值会被记住，如下实例：<p>
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+<div class="hl-main"><span class="hl-comment">#!/usr/bin/python3</span><span class="hl-code">
+ 
+</span><span class="hl-identifier">tinydict</span><span class="hl-code"> = {</span><span class="hl-quotes">&#039;</span><span class="hl-string">Name</span><span class="hl-quotes">&#039;</span><span class="hl-code">: </span><span class="hl-quotes">&#039;</span><span class="hl-string">Runoob</span><span class="hl-quotes">&#039;</span><span class="hl-code">, </span><span class="hl-quotes">&#039;</span><span class="hl-string">Age</span><span class="hl-quotes">&#039;</span><span class="hl-code">: </span><span class="hl-number">7</span><span class="hl-code">, </span><span class="hl-quotes">&#039;</span><span class="hl-string">Name</span><span class="hl-quotes">&#039;</span><span class="hl-code">: </span><span class="hl-quotes">&#039;</span><span class="hl-string">小菜鸟</span><span class="hl-quotes">&#039;</span><span class="hl-code">}
+ 
+</span><span class="hl-identifier">print</span><span class="hl-code"> </span><span class="hl-brackets">(</span><span class="hl-quotes">&quot;</span><span class="hl-string">tinydict[&#039;Name&#039;]: </span><span class="hl-quotes">&quot;</span><span class="hl-code">, </span><span class="hl-identifier">tinydict</span><span class="hl-brackets">[</span><span class="hl-quotes">&#039;</span><span class="hl-string">Name</span><span class="hl-quotes">&#039;</span><span class="hl-brackets">]</span><span class="hl-brackets">)</span></div>
+</div>
+</div>
+<p>以上实例输出结果：</p>
+<pre>
+tinydict['Name']:  小菜鸟
+</pre>
+
+<p>2）键必须不可变，所以可以用数字，字符串或元组充当，而用列表就不行，如下实例：</p>
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+<div class="hl-main"><span class="hl-comment">#!/usr/bin/python3</span><span class="hl-code">
+ 
+</span><span class="hl-identifier">tinydict</span><span class="hl-code"> = {</span><span class="hl-brackets">[</span><span class="hl-quotes">&#039;</span><span class="hl-string">Name</span><span class="hl-quotes">&#039;</span><span class="hl-brackets">]</span><span class="hl-code">: </span><span class="hl-quotes">&#039;</span><span class="hl-string">Runoob</span><span class="hl-quotes">&#039;</span><span class="hl-code">, </span><span class="hl-quotes">&#039;</span><span class="hl-string">Age</span><span class="hl-quotes">&#039;</span><span class="hl-code">: </span><span class="hl-number">7</span><span class="hl-code">}
+ 
+</span><span class="hl-identifier">print</span><span class="hl-code"> </span><span class="hl-brackets">(</span><span class="hl-quotes">&quot;</span><span class="hl-string">tinydict[&#039;Name&#039;]: </span><span class="hl-quotes">&quot;</span><span class="hl-code">, </span><span class="hl-identifier">tinydict</span><span class="hl-brackets">[</span><span class="hl-quotes">&#039;</span><span class="hl-string">Name</span><span class="hl-quotes">&#039;</span><span class="hl-brackets">]</span><span class="hl-brackets">)</span></div>
+</div>
+</div>
+<p>以上实例输出结果：</p>
+<pre>
+Traceback (most recent call last):
+  File "test.py", line 3, in &lt;module&gt;
+    tinydict = {['Name']: 'Runoob', 'Age': 7}
+TypeError: unhashable type: 'list'
+</pre>
+
+<br><hr>
+<h2>字典内置函数&方法</h2>
+<p>Python字典包含了以下内置函数：</p>
+<table class="reference">
+<tbody><tr>
+<th width="5%">序号</th><th width="25%">函数及描述</th><th>实例</th></tr>
+
+<tr><td>1</td><td>len(dict)<br>计算字典元素个数，即键的总数。</td>
+<td>
+<pre>
+&gt;&gt;&gt; tinydict = {'Name': 'Runoob', 'Age': 7, 'Class': 'First'}
+&gt;&gt;&gt; len(tinydict)
+3
+</pre>
+</td>
+</tr>
+<tr><td>2</td><td>str(dict)<br>输出字典，可以打印的字符串表示。</td>
+<td>
+<pre>
+&gt;&gt;&gt; tinydict = {'Name': 'Runoob', 'Age': 7, 'Class': 'First'}
+&gt;&gt;&gt; str(tinydict)
+"{'Name': 'Runoob', 'Class': 'First', 'Age': 7}"
+</pre>
+</td>
+</tr>
+<tr><td>3</td><td>type(variable)<br>返回输入的变量类型，如果变量是字典就返回字典类型。</td>
+<td>
+<pre>
+&gt;&gt;&gt; tinydict = {'Name': 'Runoob', 'Age': 7, 'Class': 'First'}
+&gt;&gt;&gt; type(tinydict)
+&lt;class 'dict'&gt;
+</pre>
+</td>
+</tr>
+</tbody></table>
+<p>Python字典包含了以下内置方法：</p>
+<table class="reference">
+<tbody><tr>
+<th style="width:5%">序号</th><th style="width:95%">函数及描述</th></tr>
+<tr><td>1</td><td><a href="https://www.runoob.com/python3/python3-att-dictionary-clear.html">dict.clear()</a><br>删除字典内所有元素 </td></tr>
+<tr><td>2</td><td><a href="https://www.runoob.com/python3/python3-att-dictionary-copy.html">dict.copy()</a><br>返回一个字典的浅复制</td></tr>
+<tr><td>3</td><td><a href="https://www.runoob.com/python3/python3-att-dictionary-fromkeys.html">dict.fromkeys()</a><br> 创建一个新字典，以序列seq中元素做字典的键，val为字典所有键对应的初始值</td></tr>
+<tr><td>4</td><td><a href="https://www.runoob.com/python3/python3-att-dictionary-get.html">dict.get(key, default=None)</a><br>返回指定键的值，如果键不在字典中返回 default 设置的默认值</td></tr>
+<tr><td>5</td><td><a href="https://www.runoob.com/python3/python3-att-dictionary-in.html">key in dict</a><br>如果键在字典dict里返回true，否则返回false</td></tr>
+<tr><td>6</td><td><a href="https://www.runoob.com/python3/python3-att-dictionary-items.html">dict.items()</a><br>以列表返回一个视图对象</td></tr>
+<tr><td>7</td><td><a href="https://www.runoob.com/python3/python3-att-dictionary-keys.html">dict.keys()</a><br>返回一个视图对象</td></tr>
+<tr><td>8</td><td><a href="https://www.runoob.com/python3/python3-att-dictionary-setdefault.html">dict.setdefault(key, default=None)</a><br>   
+和get()类似, 但如果键不存在于字典中，将会添加键并将值设为default</td></tr>
+<tr><td>9</td><td><a href="https://www.runoob.com/python3/python3-att-dictionary-update.html">dict.update(dict2)</a><br>把字典dict2的键/值对更新到dict里</td></tr>
+<tr><td>10</td><td><a href="https://www.runoob.com/python3/python3-att-dictionary-values.html">dict.values()</a><br>返回一个视图对象</td></tr>
+<tr><td>11</td><td><a href="https://www.runoob.com/python3/python3-att-dictionary-pop.html">dict.pop(key[,default])</a><br>删除字典 key（键）所对应的值，返回被删除的值。</td></tr>
+<tr><td>12</td><td><a href="https://www.runoob.com/python3/python3-att-dictionary-popitem.html"> dict.popitem()</a><br>返回并删除字典中的最后一对键和值。</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>
