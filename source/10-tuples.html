@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src https: data:; base-uri 'none'">
+<title>Python3 元组 - 教程原文</title>
+<style>
+body { font-family: system-ui, sans-serif; line-height: 1.7; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+table { border-collapse: collapse; width: 100%; }
+td, th { border: 1px solid #ccc; padding: .5rem; text-align: left; vertical-align: top; }
+th { background: #edf2e8; }
+pre, .hl-main { overflow: auto; padding: 1rem; background: #f2f3f4; }
+pre { white-space: pre-wrap; }
+code, pre, .example_code { font-family: Consolas, "Microsoft YaHei", monospace; }
+.example { background: #f2f5ec; padding: 1rem; margin: 1rem 0; }
+h2.example { padding: 0; margin: 0 0 .5rem; }
+.hl-main { white-space: pre; }
+.hl-comment { color: #75530b; }
+.hl-reserved { color: #006a2e; font-weight: bold; }
+.hl-string, .hl-quotes { color: #9d2020; }
+.hl-number { color: #164da0; }
+.marked { background: #f5edc9; }
+img { max-width: 100%; }
+td pre { margin: 0; }
+td { overflow-wrap: anywhere; }
+.example_code { overflow-x: auto; }
+.reference { margin: 1rem 0; }
+</style>
+</head>
+<body>
+<div class="article-intro" id="content">
+			
+			<h1>Python3 <span class="color_h1">元组</span></h1>
+
+<p>Python 的元组（Tuple）是一种有序的、不可变的序列类型，与列表（List）类似，可以存储多个元素。</p>
+
+<p>元组与列表最大的区别在于：<strong>元组创建后，不能直接添加、删除或替换其中的元素，而列表可以修改。</strong></p>
+
+<p>元组通常使用小括号 <span class="marked">( )</span>，列表使用方括号 <span class="marked">[ ]</span>。</p>
+
+<p>元组具有以下特点：</p>
+
+<ul>
+<li><strong>有序：</strong>元素按照存放顺序排列，可以通过索引访问。</li>
+<li><strong>不可变：</strong>创建后不能直接修改元组中的元素引用。</li>
+<li><strong>允许重复：</strong>元组中可以包含多个相同的元素。</li>
+<li><strong>支持不同数据类型：</strong>可以同时存储整数、字符串、浮点数、列表等对象。</li>
+<li><strong>支持嵌套：</strong>元组中可以包含其他元组。</li>
+</ul>
+
+<p><img decoding="async" src="https://www.runoob.com/wp-content/uploads/2016/04/tup-2020-10-27-10-26-2.png" alt="Python 元组结构示意图"></p>
+
+<hr>
+<h2>创建元组</h2>
+
+<p>创建元组非常简单，只需要将多个元素使用逗号隔开，通常使用小括号将它们括起来。</p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+
+tup1 <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: #a11;">'Google'</span><span style="color: Gray;">,</span> <span style="color: #a11;">'Runoob'</span><span style="color: Gray;">,</span> <span style="color: Maroon;">1997</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2000</span><span style="color: Olive;">&#41;</span><br />
+tup2 <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">1</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2</span><span style="color: Gray;">,</span> <span style="color: Maroon;">3</span><span style="color: Gray;">,</span> <span style="color: Maroon;">4</span><span style="color: Gray;">,</span> <span style="color: Maroon;">5</span><span style="color: Olive;">&#41;</span><br />
+tup3 <span style="color: Gray;">=</span> <span style="color: #a11;">&quot;a&quot;</span><span style="color: Gray;">,</span> <span style="color: #a11;">&quot;b&quot;</span><span style="color: Gray;">,</span> <span style="color: #a11;">&quot;c&quot;</span><span style="color: Gray;">,</span> <span style="color: #a11;">&quot;d&quot;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup1<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup2<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup3<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">type</span><span style="color: Olive;">&#40;</span>tup3<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>('Google', 'Runoob', 1997, 2000)
+(1, 2, 3, 4, 5)
+('a', 'b', 'c', 'd')
+&lt;class 'tuple'&gt;</pre>
+
+<p>可以看到，创建非空元组时，在没有语法歧义的情况下，可以省略小括号。</p>
+
+<p>实际上，对于非空元组，<strong>逗号才是构成元组的关键，小括号主要用于分组，使代码更加清晰，并避免语法歧义。</strong></p>
+
+<h3>创建空元组</h3>
+
+<p>可以使用一对空的小括号创建空元组：</p>
+
+<pre>tup = ()</pre>
+
+<p>也可以使用 Python 内置的 tuple() 函数：</p>
+
+<pre>tup = tuple()</pre>
+
+<h3>创建只有一个元素的元组</h3>
+
+<p>元组中只包含一个元素时，需要在元素后面添加逗号 <span class="marked">,</span>，否则小括号只会被用于表达式分组。</p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+
+tup1 <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">50</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">type</span><span style="color: Olive;">&#40;</span>tup1<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+tup2 <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">50</span><span style="color: Gray;">,</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">type</span><span style="color: Olive;">&#40;</span>tup2<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+tup3 <span style="color: Gray;">=</span> <span style="color: Maroon;">50</span><span style="color: Gray;">,</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">type</span><span style="color: Olive;">&#40;</span>tup3<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>&lt;class 'int'&gt;
+&lt;class 'tuple'&gt;
+&lt;class 'tuple'&gt;</pre>
+
+<p>注意，<code>(50)</code> 是整数，而 <code>(50,)</code> 才是包含一个元素的元组。</p>
+
+<h3>使用 tuple() 创建元组</h3>
+
+<p>tuple() 是 Python 的内置类型构造函数，可以将列表、字符串、range 对象等可迭代对象转换为元组。</p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">tuple</span><span style="color: Olive;">&#40;</span><span style="color: Olive;">&#91;</span><span style="color: Maroon;">1</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2</span><span style="color: Gray;">,</span> <span style="color: Maroon;">3</span><span style="color: Olive;">&#93;</span><span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">tuple</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;Runoob&quot;</span><span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">tuple</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">range</span><span style="color: Olive;">&#40;</span><span style="color: Maroon;">5</span><span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>(1, 2, 3)
+('R', 'u', 'n', 'o', 'o', 'b')
+(0, 1, 2, 3, 4)</pre>
+
+<hr>
+<h2>访问元组</h2>
+
+<p>元组与列表、字符串一样，都属于序列类型，可以通过下标索引访问元素。</p>
+
+<p>元组的正向索引从 0 开始，负向索引从 -1 开始。</p>
+
+<p><img decoding="async" src="https://www.runoob.com/wp-content/uploads/2016/04/py-tup-10-26.png" alt="Python 元组正向和负向索引示意图"></p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+
+tup1 <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: #a11;">'Google'</span><span style="color: Gray;">,</span> <span style="color: #a11;">'Runoob'</span><span style="color: Gray;">,</span> <span style="color: Maroon;">1997</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2000</span><span style="color: Olive;">&#41;</span><br />
+tup2 <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">1</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2</span><span style="color: Gray;">,</span> <span style="color: Maroon;">3</span><span style="color: Gray;">,</span> <span style="color: Maroon;">4</span><span style="color: Gray;">,</span> <span style="color: Maroon;">5</span><span style="color: Gray;">,</span> <span style="color: Maroon;">6</span><span style="color: Gray;">,</span> <span style="color: Maroon;">7</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;tup1[0]:&quot;</span><span style="color: Gray;">,</span> tup1<span style="color: Olive;">&#91;</span><span style="color: Maroon;">0</span><span style="color: Olive;">&#93;</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;tup1[-1]:&quot;</span><span style="color: Gray;">,</span> tup1<span style="color: Olive;">&#91;</span>-<span style="color: Maroon;">1</span><span style="color: Olive;">&#93;</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;tup2[1:5]:&quot;</span><span style="color: Gray;">,</span> tup2<span style="color: Olive;">&#91;</span><span style="color: Maroon;">1</span>:<span style="color: Maroon;">5</span><span style="color: Olive;">&#93;</span><span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>tup1[0]: Google
+tup1[-1]: 2000
+tup2[1:5]: (2, 3, 4, 5)</pre>
+
+<p>如果访问的索引超出了元组的范围，Python 会抛出 IndexError 异常。</p>
+
+<pre>&gt;&gt;&gt; tup = (10, 20, 30)
+&gt;&gt;&gt; tup[5]
+IndexError: tuple index out of range</pre>
+
+<hr>
+<h2>元组索引与切片</h2>
+
+<p>元组支持切片（Slice）操作，可以从元组中获取指定范围的元素。</p>
+
+<p>切片的语法格式如下：</p>
+
+<pre>tuple[start:stop:step]</pre>
+
+<ul>
+<li><strong>start：</strong>起始索引，包含该位置的元素。</li>
+<li><strong>stop：</strong>结束索引，不包含该位置的元素。</li>
+<li><strong>step：</strong>步长，默认为 1，不能为 0。</li>
+</ul>
+
+<p>以上三个参数都可以省略。步长为正数时，默认从前向后截取；步长为负数时，可以从后向前截取。</p>
+
+<p>例如，定义以下元组：</p>
+
+<pre>tup = ('Google', 'Runoob', 'Taobao', 'Wiki', 'Weibo', 'Weixin')</pre>
+
+<p><img decoding="async" src="https://www.runoob.com/wp-content/uploads/2016/04/py-tup-7.png" alt="Python 元组索引与切片示意图"></p>
+
+<table class="reference">
+<thead>
+<tr>
+<th>Python 表达式</th>
+<th>结果</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tup[1]</td>
+<td>'Runoob'</td>
+<td>读取第二个元素</td>
+</tr>
+<tr>
+<td>tup[-2]</td>
+<td>'Weibo'</td>
+<td>读取倒数第二个元素</td>
+</tr>
+<tr>
+<td>tup[1:]</td>
+<td>('Runoob', 'Taobao', 'Wiki', 'Weibo', 'Weixin')</td>
+<td>从第二个元素开始截取到末尾</td>
+</tr>
+<tr>
+<td>tup[1:4]</td>
+<td>('Runoob', 'Taobao', 'Wiki')</td>
+<td>截取索引 1 到索引 3 的元素</td>
+</tr>
+<tr>
+<td>tup[:3]</td>
+<td>('Google', 'Runoob', 'Taobao')</td>
+<td>截取前三个元素</td>
+</tr>
+<tr>
+<td>tup[::2]</td>
+<td>('Google', 'Taobao', 'Weibo')</td>
+<td>每隔一个元素取一个值</td>
+</tr>
+<tr>
+<td>tup[::-1]</td>
+<td>('Weixin', 'Weibo', 'Wiki', 'Taobao', 'Runoob', 'Google')</td>
+<td>反转元组中的元素顺序</td>
+</tr>
+</tbody>
+</table>
+
+<p>运行实例如下：</p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+
+tup <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: #a11;">'Google'</span><span style="color: Gray;">,</span> <span style="color: #a11;">'Runoob'</span><span style="color: Gray;">,</span> <span style="color: #a11;">'Taobao'</span><span style="color: Gray;">,</span> <span style="color: #a11;">'Wiki'</span><span style="color: Gray;">,</span> <span style="color: #a11;">'Weibo'</span><span style="color: Gray;">,</span> <span style="color: #a11;">'Weixin'</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup<span style="color: Olive;">&#91;</span><span style="color: Maroon;">1</span><span style="color: Olive;">&#93;</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup<span style="color: Olive;">&#91;</span>-<span style="color: Maroon;">2</span><span style="color: Olive;">&#93;</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup<span style="color: Olive;">&#91;</span><span style="color: Maroon;">1</span>:<span style="color: Olive;">&#93;</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup<span style="color: Olive;">&#91;</span><span style="color: Maroon;">1</span>:<span style="color: Maroon;">4</span><span style="color: Olive;">&#93;</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup<span style="color: Olive;">&#91;</span>:<span style="color: Maroon;">3</span><span style="color: Olive;">&#93;</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup<span style="color: Olive;">&#91;</span>::<span style="color: Maroon;">2</span><span style="color: Olive;">&#93;</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup<span style="color: Olive;">&#91;</span>::-<span style="color: Maroon;">1</span><span style="color: Olive;">&#93;</span><span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>Runoob
+Weibo
+('Runoob', 'Taobao', 'Wiki', 'Weibo', 'Weixin')
+('Runoob', 'Taobao', 'Wiki')
+('Google', 'Runoob', 'Taobao')
+('Google', 'Taobao', 'Weibo')
+('Weixin', 'Weibo', 'Wiki', 'Taobao', 'Runoob', 'Google')</pre>
+
+<p><strong>注意：</strong>元组切片不会修改原来的元组。单个索引返回对应的元素，而切片操作返回元组。</p>
+
+<p>与直接访问索引不同，切片的起始或结束位置超出元组范围时，通常不会抛出 IndexError 异常，而是按照实际范围进行截取。</p>
+
+<hr>
+<h2>修改元组</h2>
+
+<p>元组是不可变对象，因此不能通过索引直接替换其中的元素。</p>
+
+<p>例如，下面的操作是不允许的：</p>
+
+<pre>&gt;&gt;&gt; tup = (12, 34.56)
+&gt;&gt;&gt; tup[0] = 100
+TypeError: 'tuple' object does not support item assignment</pre>
+
+<p>虽然不能直接修改元组中的元素，但我们可以通过连接操作获得一个新的元组。</p>
+
+<div class="example">
+<h2 class="example">实例：连接元组</h2>
+<div class="example_code">
+
+tup1 <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">12</span><span style="color: Gray;">,</span> <span style="color: Maroon;">34.56</span><span style="color: Olive;">&#41;</span><br />
+tup2 <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: #a11;">'abc'</span><span style="color: Gray;">,</span> <span style="color: #a11;">'xyz'</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: #a50"># 连接两个元组</span><br />
+tup3 <span style="color: Gray;">=</span> tup1 + tup2<br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup1<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup2<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup3<span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>(12, 34.56)
+('abc', 'xyz')
+(12, 34.56, 'abc', 'xyz')</pre>
+
+<p>可以看到，连接操作没有修改原来的两个元组。</p>
+
+<h3>通过列表间接修改元组</h3>
+
+<p>如果确实需要调整元组中的元素，可以先将元组转换为列表，修改列表后，再转换回元组。</p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+
+tup <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: #a11;">'Google'</span><span style="color: Gray;">,</span> <span style="color: #a11;">'Runoob'</span><span style="color: Gray;">,</span> <span style="color: #a11;">'Taobao'</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: #a50"># 将元组转换为列表</span><br />
+items <span style="color: Gray;">=</span> <span style="color: Teal;">list</span><span style="color: Olive;">&#40;</span>tup<span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: #a50"># 修改列表</span><br />
+items<span style="color: Olive;">&#91;</span><span style="color: Maroon;">0</span><span style="color: Olive;">&#93;</span> <span style="color: Gray;">=</span> <span style="color: #a11;">'Baidu'</span><br />
+items.<span style="color: #05a;">append</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">'Python'</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: #a50"># 将列表转换为元组</span><br />
+tup <span style="color: Gray;">=</span> <span style="color: Teal;">tuple</span><span style="color: Olive;">&#40;</span>items<span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup<span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>('Baidu', 'Runoob', 'Taobao', 'Python')</pre>
+
+<p>这里并不是直接修改了原来的元组，而是创建了新的元组，并将变量 tup 重新绑定到新的元组对象。</p>
+
+<p>如果数据经常需要添加、删除或修改，通常直接使用列表会更加方便。</p>
+
+<hr>
+<h2>删除元组</h2>
+
+<p>元组中的元素不能通过 del 语句直接删除。</p>
+
+<p>但是，我们可以使用 <span class="marked">del</span> 语句删除元组变量。</p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+
+tup <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: #a11;">'Google'</span><span style="color: Gray;">,</span> <span style="color: #a11;">'Runoob'</span><span style="color: Gray;">,</span> <span style="color: Maroon;">1997</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2000</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup<span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">del</span> tup<br />
+<br />
+<span style="color: #a50"># 再次访问已删除的变量会产生异常</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup<span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例首先输出元组，然后抛出 NameError 异常：</p>
+
+<pre>('Google', 'Runoob', 1997, 2000)
+Traceback (most recent call last):
+    ...
+NameError: name 'tup' is not defined</pre>
+
+<p>需要注意，<code>del tup</code> 删除的是变量名称 tup 与元组对象之间的绑定，并不一定立即销毁元组对象。</p>
+
+<p>如果还有其他变量引用该元组，对象仍然可以使用。</p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+
+tup1 <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">1</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2</span><span style="color: Gray;">,</span> <span style="color: Maroon;">3</span><span style="color: Olive;">&#41;</span><br />
+tup2 <span style="color: Gray;">=</span> tup1<br />
+<br />
+<span style="color: Green;font-weight:bold;">del</span> tup1<br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup2<span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>(1, 2, 3)</pre>
+
+<p>因为 tup2 仍然引用原来的元组，所以删除 tup1 并不会影响 tup2。</p>
+
+<hr>
+<h2>元组运算符</h2>
+
+<p>与字符串和列表类似，元组支持连接、重复、成员判断等操作。</p>
+
+<table class="reference">
+<thead>
+<tr>
+<th>Python 表达式</th>
+<th>结果</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>len((1, 2, 3))</td>
+<td>3</td>
+<td>计算元素个数</td>
+</tr>
+<tr>
+<td>(1, 2, 3) + (4, 5, 6)</td>
+<td>(1, 2, 3, 4, 5, 6)</td>
+<td>连接两个元组</td>
+</tr>
+<tr>
+<td>('Hi!',) * 4</td>
+<td>('Hi!', 'Hi!', 'Hi!', 'Hi!')</td>
+<td>重复元组中的元素</td>
+</tr>
+<tr>
+<td>3 in (1, 2, 3)</td>
+<td>True</td>
+<td>判断元素是否存在</td>
+</tr>
+<tr>
+<td>4 not in (1, 2, 3)</td>
+<td>True</td>
+<td>判断元素是否不存在</td>
+</tr>
+<tr>
+<td>(1, 2) == (1, 2)</td>
+<td>True</td>
+<td>判断两个元组的值是否相等</td>
+</tr>
+<tr>
+<td>(1, 2) < (1, 3)</td>
+<td>True</td>
+<td>按照元素顺序进行比较</td>
+</tr>
+</tbody>
+</table>
+
+<p>元组支持使用 + 运算符连接，也可以使用 += 运算符进行连接赋值。</p>
+
+<div class="example">
+<h2 class="example">实例：使用 += 连接元组</h2>
+<div class="example_code">
+
+a <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">1</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2</span><span style="color: Gray;">,</span> <span style="color: Maroon;">3</span><span style="color: Olive;">&#41;</span><br />
+b <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">4</span><span style="color: Gray;">,</span> <span style="color: Maroon;">5</span><span style="color: Gray;">,</span> <span style="color: Maroon;">6</span><span style="color: Olive;">&#41;</span><br />
+<br />
+original <span style="color: Gray;">=</span> a<br />
+<br />
+a +<span style="color: Gray;">=</span> b<br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>a<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>original<span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>(1, 2, 3, 4, 5, 6)
+(1, 2, 3)</pre>
+
+<p>对于元组，<code>a += b</code> 不会原地修改 a 引用的元组，而是将变量 a 重新绑定到连接后的结果。</p>
+
+<p><strong>注意：</strong>使用 + 连接元组时，两侧都必须是元组，不能直接将元组与列表连接。</p>
+
+<pre>&gt;&gt;&gt; (1, 2) + [3, 4]
+TypeError: can only concatenate tuple (not "list") to tuple</pre>
+
+<p>可以先使用 tuple() 将列表转换为元组：</p>
+
+<pre>&gt;&gt;&gt; (1, 2) + tuple([3, 4])
+(1, 2, 3, 4)</pre>
+
+<hr>
+<h2>遍历元组</h2>
+
+<p>元组是可迭代对象，可以使用 for 循环依次访问其中的元素。</p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+
+tup <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: #a11;">'Google'</span><span style="color: Gray;">,</span> <span style="color: #a11;">'Runoob'</span><span style="color: Gray;">,</span> <span style="color: #a11;">'Python'</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">for</span> item <span style="color: Green;font-weight:bold;">in</span> tup:<br />
+&nbsp; &nbsp; <span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>item<span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>Google
+Runoob
+Python</pre>
+
+<p>如果需要同时获取元素的索引和值，可以使用 enumerate() 函数。</p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+
+tup <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: #a11;">'Google'</span><span style="color: Gray;">,</span> <span style="color: #a11;">'Runoob'</span><span style="color: Gray;">,</span> <span style="color: #a11;">'Python'</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">for</span> index<span style="color: Gray;">,</span> item <span style="color: Green;font-weight:bold;">in</span> <span style="color: Teal;">enumerate</span><span style="color: Olive;">&#40;</span>tup<span style="color: Olive;">&#41;</span>:<br />
+&nbsp; &nbsp; <span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>index<span style="color: Gray;">,</span> item<span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>0 Google
+1 Runoob
+2 Python</pre>
+
+<hr>
+<h2>元组打包与解包</h2>
+
+<p>元组打包（Packing）是指将多个值组合成一个元组，元组解包（Unpacking）则是将元组中的元素分别赋值给多个变量。</p>
+
+<p>这也是 Python 元组非常常见的一种使用方式。</p>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" role="img" aria-label="Python 元组打包与解包示意图" style="display:block;width:100%;max-width:640px;height:auto;margin:20px auto;">
+<rect x="1" y="1" width="638" height="258" rx="10" fill="#f7f9fb" stroke="#dce3eb"/>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<text x="320" y="27" font-size="16" font-weight="bold" fill="#374151">Packing / 打包</text>
+<g fill="#e4edf7" stroke="#9eb5ce">
+<rect x="100" y="42" width="130" height="36" rx="5"/>
+<rect x="255" y="42" width="130" height="36" rx="5"/>
+<rect x="410" y="42" width="130" height="36" rx="5"/>
+</g>
+<g font-size="14" fill="#334155">
+<text x="165" y="65">'Runoob'</text>
+<text x="320" y="65">18</text>
+<text x="475" y="65">'Python'</text>
+</g>
+<g fill="none" stroke="#8495a8" stroke-width="1.5">
+<path d="M165 78 V92 H320 V106"/>
+<path d="M320 78 V106"/>
+<path d="M475 78 V92 H320"/>
+<path d="M315 100 L320 107 L325 100"/>
+</g>
+<rect x="130" y="110" width="380" height="40" rx="6" fill="#e3f0e9" stroke="#8ab59c"/>
+<text x="320" y="135" font-size="15" fill="#35644a">('Runoob', 18, 'Python')</text>
+<g fill="none" stroke="#8495a8" stroke-width="1.5">
+<path d="M320 150 V165 H165 V178"/>
+<path d="M320 165 V178"/>
+<path d="M320 165 H475 V178"/>
+<path d="M160 172 L165 179 L170 172"/>
+<path d="M315 172 L320 179 L325 172"/>
+<path d="M470 172 L475 179 L480 172"/>
+</g>
+<g fill="#f2e9da" stroke="#cfb58b">
+<rect x="100" y="182" width="130" height="36" rx="5"/>
+<rect x="255" y="182" width="130" height="36" rx="5"/>
+<rect x="410" y="182" width="130" height="36" rx="5"/>
+</g>
+<g fill="#84683e" font-size="14">
+<text x="165" y="205">name</text>
+<text x="320" y="205">age</text>
+<text x="475" y="205">language</text>
+</g>
+<text x="320" y="243" font-size="16" font-weight="bold" fill="#374151">Unpacking / 解包</text>
+</g>
+</svg>
+
+<h3>基本解包</h3>
+
+<div class="example">
+<h2 class="example">实例：元组打包与解包</h2>
+<div class="example_code">
+
+<span style="color: #a50"># 打包</span><br />
+person <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: #a11;">'Runoob'</span><span style="color: Gray;">,</span> <span style="color: Maroon;">18</span><span style="color: Gray;">,</span> <span style="color: #a11;">'Python'</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: #a50"># 解包</span><br />
+name<span style="color: Gray;">,</span> age<span style="color: Gray;">,</span> language <span style="color: Gray;">=</span> person<br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>name<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>age<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>language<span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>Runoob
+18
+Python</pre>
+
+<p>普通解包时，左侧变量的数量必须与右侧可迭代对象中的元素数量一致，否则会抛出 ValueError 异常。</p>
+
+<h3>使用 * 进行扩展解包</h3>
+
+<p>当元组中的元素数量较多时，可以使用 <span class="marked">*</span> 收集剩余的元素。</p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+
+numbers <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">1</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2</span><span style="color: Gray;">,</span> <span style="color: Maroon;">3</span><span style="color: Gray;">,</span> <span style="color: Maroon;">4</span><span style="color: Gray;">,</span> <span style="color: Maroon;">5</span><span style="color: Olive;">&#41;</span><br />
+<br />
+first<span style="color: Gray;">,</span> *middle<span style="color: Gray;">,</span> last <span style="color: Gray;">=</span> numbers<br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>first<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>middle<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>last<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">type</span><span style="color: Olive;">&#40;</span>middle<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>1
+[2, 3, 4]
+5
+&lt;class 'list'&gt;</pre>
+
+<p><strong>注意：</strong>扩展解包中，使用 * 收集的元素会存放在列表中，而不是元组中。</p>
+
+<h3>交换变量</h3>
+
+<p>Python 可以利用打包与解包机制，快速交换两个变量的值。</p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+
+a <span style="color: Gray;">=</span> <span style="color: Maroon;">10</span><br />
+b <span style="color: Gray;">=</span> <span style="color: Maroon;">20</span><br />
+<br />
+a<span style="color: Gray;">,</span> b <span style="color: Gray;">=</span> b<span style="color: Gray;">,</span> a<br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>a<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>b<span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>20
+10</pre>
+
+<h3>扩展解包的不同位置</h3>
+
+<p>使用 <span class="marked">*</span> 进行扩展解包时，带星号的变量可以出现在赋值语句的开头、中间或末尾，用于收集剩余的元素。</p>
+
+<div class="example">
+<h2 class="example">实例：扩展解包的不同方式</h2>
+<div class="example_code">
+
+numbers <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">1</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2</span><span style="color: Gray;">,</span> <span style="color: Maroon;">3</span><span style="color: Gray;">,</span> <span style="color: Maroon;">4</span><span style="color: Gray;">,</span> <span style="color: Maroon;">5</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: #a50"># 收集末尾的元素</span><br />
+first<span style="color: Gray;">,</span> *rest <span style="color: Gray;">=</span> numbers<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>first<span style="color: Gray;">,</span> rest<span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: #a50"># 收集开头的元素</span><br />
+*rest<span style="color: Gray;">,</span> last <span style="color: Gray;">=</span> numbers<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>rest<span style="color: Gray;">,</span> last<span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: #a50"># 收集中间的元素</span><br />
+first<span style="color: Gray;">,</span> *middle<span style="color: Gray;">,</span> last <span style="color: Gray;">=</span> numbers<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>first<span style="color: Gray;">,</span> middle<span style="color: Gray;">,</span> last<span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>1 [2, 3, 4, 5]
+[1, 2, 3, 4] 5
+1 [2, 3, 4] 5</pre>
+
+<p>扩展解包需要注意以下几点：</p>
+
+<ul>
+<li>同一级解包赋值中只能有一个带星号的目标。</li>
+<li>带星号的变量收集到的元素始终存放在列表中，而不是元组中。</li>
+<li>如果没有剩余元素，带星号的变量将得到一个空列表。</li>
+<li>如果元素数量不足以满足其他变量的赋值要求，则会抛出 ValueError 异常。</li>
+</ul>
+
+<div class="example">
+<h2 class="example">实例：没有剩余元素的扩展解包</h2>
+<div class="example_code">
+
+first<span style="color: Gray;">,</span> *middle<span style="color: Gray;">,</span> last <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">1</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>first<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>middle<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>last<span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>1
+[]
+2</pre>
+
+<h3>忽略不需要的元素</h3>
+
+<p>在实际开发中，有时只需要元组中的部分元素，可以使用下划线 <span class="marked">_</span> 作为变量名称，表示该变量的值不需要在后续代码中使用。</p>
+
+<div class="example">
+<h2 class="example">实例：忽略指定元素</h2>
+<div class="example_code">
+
+person <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;Runoob&quot;</span><span style="color: Gray;">,</span> <span style="color: Maroon;">18</span><span style="color: Gray;">,</span> <span style="color: #a11;">&quot;Python&quot;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+name<span style="color: Gray;">,</span> _<span style="color: Gray;">,</span> language <span style="color: Gray;">=</span> person<br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>name<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>language<span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>Runoob
+Python</pre>
+
+<p>也可以结合扩展解包，忽略多个不需要的元素：</p>
+
+<div class="example">
+<h2 class="example">实例：忽略多个元素</h2>
+<div class="example_code">
+
+numbers <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">10</span><span style="color: Gray;">,</span> <span style="color: Maroon;">20</span><span style="color: Gray;">,</span> <span style="color: Maroon;">30</span><span style="color: Gray;">,</span> <span style="color: Maroon;">40</span><span style="color: Gray;">,</span> <span style="color: Maroon;">50</span><span style="color: Olive;">&#41;</span><br />
+<br />
+first<span style="color: Gray;">,</span> *_<span style="color: Gray;">,</span> last <span style="color: Gray;">=</span> numbers<br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>first<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>last<span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>10
+50</pre>
+
+<p><strong>注意：</strong>在普通赋值语句中，下划线 _ 只是一个普通的变量名称，并不具有自动丢弃数据的特殊功能。使用它表示忽略某个值，是 Python 中常见的编程约定。</p>
+
+<h3>嵌套元组解包</h3>
+
+<p>如果元组中还包含其他元组，可以使用与数据结构相匹配的嵌套赋值方式，一次性获取多个层级的数据。</p>
+
+<div class="example">
+<h2 class="example">实例：嵌套元组解包</h2>
+<div class="example_code">
+
+person <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;Runoob&quot;</span><span style="color: Gray;">,</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">18</span><span style="color: Gray;">,</span> <span style="color: #a11;">&quot;Python&quot;</span><span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+name<span style="color: Gray;">,</span> <span style="color: Olive;">&#40;</span>age<span style="color: Gray;">,</span> language<span style="color: Olive;">&#41;</span> <span style="color: Gray;">=</span> person<br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;名称:&quot;</span><span style="color: Gray;">,</span> name<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;年龄:&quot;</span><span style="color: Gray;">,</span> age<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;编程语言:&quot;</span><span style="color: Gray;">,</span> language<span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>名称: Runoob
+年龄: 18
+编程语言: Python</pre>
+
+<p>嵌套解包时，左侧的赋值结构需要与右侧的数据结构相匹配。</p>
+
+<h3>使用 * 解包并合并元组</h3>
+
+<p>从 Python 3.5 开始，可以在元组字面量中使用 <span class="marked">*</span> 展开可迭代对象中的元素，并将这些元素组合成一个新的元组。</p>
+
+<div class="example">
+<h2 class="example">实例：使用 * 合并元组</h2>
+<div class="example_code">
+
+tup1 <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">1</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2</span><span style="color: Gray;">,</span> <span style="color: Maroon;">3</span><span style="color: Olive;">&#41;</span><br />
+tup2 <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">4</span><span style="color: Gray;">,</span> <span style="color: Maroon;">5</span><span style="color: Gray;">,</span> <span style="color: Maroon;">6</span><span style="color: Olive;">&#41;</span><br />
+<br />
+result <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span>*tup1<span style="color: Gray;">,</span> *tup2<span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>result<span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>(1, 2, 3, 4, 5, 6)</pre>
+
+<p>这种方式不仅可以合并多个元组，还可以在组合过程中插入其他元素：</p>
+
+<div class="example">
+<h2 class="example">实例：解包并添加元素</h2>
+<div class="example_code">
+
+numbers <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">2</span><span style="color: Gray;">,</span> <span style="color: Maroon;">3</span><span style="color: Gray;">,</span> <span style="color: Maroon;">4</span><span style="color: Olive;">&#41;</span><br />
+<br />
+result <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">1</span><span style="color: Gray;">,</span> *numbers<span style="color: Gray;">,</span> <span style="color: Maroon;">5</span><span style="color: Gray;">,</span> <span style="color: Maroon;">6</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>result<span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>(1, 2, 3, 4, 5, 6)</pre>
+
+<p>与 + 运算符不同，使用 * 展开元素时，还可以直接处理列表、字符串、range 对象等其他可迭代对象。</p>
+
+<div class="example">
+<h2 class="example">实例：合并不同的可迭代对象</h2>
+<div class="example_code">
+
+tup <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">1</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2</span><span style="color: Olive;">&#41;</span><br />
+items <span style="color: Gray;">=</span> <span style="color: Olive;">&#91;</span><span style="color: Maroon;">3</span><span style="color: Gray;">,</span> <span style="color: Maroon;">4</span><span style="color: Olive;">&#93;</span><br />
+<br />
+result <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span>*tup<span style="color: Gray;">,</span> *items<span style="color: Gray;">,</span> *<span style="color: Teal;">range</span><span style="color: Olive;">&#40;</span><span style="color: Maroon;">5</span><span style="color: Gray;">,</span> <span style="color: Maroon;">8</span><span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>result<span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>(1, 2, 3, 4, 5, 6, 7)</pre>
+
+<p><strong>注意：</strong>上述操作不会修改原来的元组，而是将各个可迭代对象中的元素组合成一个元组。</p>
+
+<h3>函数参数打包（*args）</h3>
+
+<p>在定义 Python 函数时，可以使用 <span class="marked">*args</span> 接收任意数量的位置参数，这些参数会被打包成一个元组。</p>
+
+<div class="example">
+<h2 class="example">实例：函数参数打包</h2>
+<div class="example_code">
+
+<span style="color: Green;font-weight:bold;">def</span> show_args<span style="color: Olive;">&#40;</span>*args<span style="color: Olive;">&#41;</span>:<br />
+&nbsp; &nbsp; <span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>args<span style="color: Olive;">&#41;</span><br />
+&nbsp; &nbsp; <span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">type</span><span style="color: Olive;">&#40;</span>args<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<br />
+show_args<span style="color: Olive;">&#40;</span><span style="color: Maroon;">10</span><span style="color: Gray;">,</span> <span style="color: Maroon;">20</span><span style="color: Gray;">,</span> <span style="color: Maroon;">30</span><span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>(10, 20, 30)
+&amp;lt;class 'tuple'&amp;gt;</pre>
+
+<p>由于 args 是一个元组，因此可以使用元组的索引、遍历等操作处理传入的参数。</p>
+
+<div class="example">
+<h2 class="example">实例：计算任意数量参数的总和</h2>
+<div class="example_code">
+
+<span style="color: Green;font-weight:bold;">def</span> calculate_sum<span style="color: Olive;">&#40;</span>*args<span style="color: Olive;">&#41;</span>:<br />
+&nbsp; &nbsp; <span style="color: Green;font-weight:bold;">return</span> <span style="color: Teal;">sum</span><span style="color: Olive;">&#40;</span>args<span style="color: Olive;">&#41;</span><br />
+<br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>calculate_sum<span style="color: Olive;">&#40;</span><span style="color: Maroon;">1</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2</span><span style="color: Gray;">,</span> <span style="color: Maroon;">3</span><span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>calculate_sum<span style="color: Olive;">&#40;</span><span style="color: Maroon;">10</span><span style="color: Gray;">,</span> <span style="color: Maroon;">20</span><span style="color: Gray;">,</span> <span style="color: Maroon;">30</span><span style="color: Gray;">,</span> <span style="color: Maroon;">40</span><span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>calculate_sum<span style="color: Olive;">&#40;</span><span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>6
+100
+0</pre>
+
+<p>其中，args 只是一个约定俗成的参数名称，也可以使用其他合法的变量名称，真正起作用的是前面的星号 *。</p>
+
+<h3>函数参数解包（*tuple）</h3>
+
+<p>与参数打包相反，在调用函数时，可以使用 * 将元组中的元素展开，作为独立的位置参数传递给函数。</p>
+
+<div class="example">
+<h2 class="example">实例：函数参数解包</h2>
+<div class="example_code">
+
+<span style="color: Green;font-weight:bold;">def</span> introduce<span style="color: Olive;">&#40;</span>name<span style="color: Gray;">,</span> age<span style="color: Gray;">,</span> language<span style="color: Olive;">&#41;</span>:<br />
+&nbsp; &nbsp; <span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;名称:&quot;</span><span style="color: Gray;">,</span> name<span style="color: Olive;">&#41;</span><br />
+&nbsp; &nbsp; <span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;年龄:&quot;</span><span style="color: Gray;">,</span> age<span style="color: Olive;">&#41;</span><br />
+&nbsp; &nbsp; <span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;编程语言:&quot;</span><span style="color: Gray;">,</span> language<span style="color: Olive;">&#41;</span><br />
+<br />
+<br />
+person <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;Runoob&quot;</span><span style="color: Gray;">,</span> <span style="color: Maroon;">18</span><span style="color: Gray;">,</span> <span style="color: #a11;">&quot;Python&quot;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+introduce<span style="color: Olive;">&#40;</span>*person<span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>名称: Runoob
+年龄: 18
+编程语言: Python</pre>
+
+<p>其中：</p>
+
+<pre>introduce(*person)</pre>
+
+<p>等价于：</p>
+
+<pre>introduce("Runoob", 18, "Python")</pre>
+
+<p>如果展开后的参数不符合函数的参数要求，例如参数过多或缺少必需参数，Python 会抛出 TypeError 异常。</p>
+
+<p>函数参数解包不仅适用于元组，也适用于列表等其他可迭代对象。</p>
+
+<h3>打包与解包的区别</h3>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="Python 函数参数打包与解包示意图" style="display:block;width:100%;max-width:640px;height:auto;margin:20px auto;">
+<rect x="1" y="1" width="638" height="298" rx="10" fill="#f7f9fb" stroke="#dce3eb"/>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+
+<text x="320" y="28" font-size="16" font-weight="bold" fill="#374151">参数打包 Packing</text>
+
+<rect x="30" y="43" width="85" height="38" rx="5" fill="#e4edf7" stroke="#9eb5ce"/>
+<rect x="125" y="43" width="85" height="38" rx="5" fill="#e4edf7" stroke="#9eb5ce"/>
+<rect x="220" y="43" width="85" height="38" rx="5" fill="#e4edf7" stroke="#9eb5ce"/>
+
+<g font-size="16" fill="#334155">
+<text x="72" y="67">10</text>
+<text x="167" y="67">20</text>
+<text x="262" y="67">30</text>
+</g>
+
+<path d="M315 62 H392 M384 56 L392 62 L384 68" fill="none" stroke="#8495a8" stroke-width="2"/>
+
+<rect x="400" y="43" width="210" height="38" rx="5" fill="#e3f0e9" stroke="#8ab59c"/>
+<text x="505" y="67" font-size="16" fill="#35644a">(10, 20, 30)</text>
+
+<text x="167" y="105" font-size="13" fill="#64748b">func(10, 20, 30)</text>
+<text x="505" y="105" font-size="13" fill="#397657">def func(*args)</text>
+
+<path d="M25 130 H615" stroke="#dce3eb"/>
+
+<text x="320" y="158" font-size="16" font-weight="bold" fill="#374151">参数解包 Unpacking</text>
+
+<rect x="30" y="175" width="210" height="38" rx="5" fill="#e3f0e9" stroke="#8ab59c"/>
+<text x="135" y="199" font-size="16" fill="#35644a">(10, 20, 30)</text>
+
+<path d="M250 194 H327 M319 188 L327 194 L319 200" fill="none" stroke="#8495a8" stroke-width="2"/>
+
+<rect x="335" y="175" width="85" height="38" rx="5" fill="#e4edf7" stroke="#9eb5ce"/>
+<rect x="430" y="175" width="85" height="38" rx="5" fill="#e4edf7" stroke="#9eb5ce"/>
+<rect x="525" y="175" width="85" height="38" rx="5" fill="#e4edf7" stroke="#9eb5ce"/>
+
+<g font-size="16" fill="#334155">
+<text x="377" y="199">10</text>
+<text x="472" y="199">20</text>
+<text x="567" y="199">30</text>
+</g>
+
+<text x="135" y="237" font-size="13" fill="#397657">func(*tup)</text>
+<text x="472" y="237" font-size="13" fill="#64748b">func(10, 20, 30)</text>
+
+<rect x="30" y="257" width="580" height="27" rx="5" fill="#edf0f4"/>
+<text x="320" y="275" font-size="13" fill="#475569">打包：多个参数变成元组；解包：元组展开为多个参数</text>
+
+</g>
+</svg>
+
+<table class="reference">
+<thead>
+<tr>
+<th>语法</th>
+<th>操作</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tup = 1, 2, 3</code></td>
+<td>元组打包</td>
+<td>将多个值组合为元组。</td>
+</tr>
+<tr>
+<td><code>a, b, c = tup</code></td>
+<td>基本解包</td>
+<td>将元素分别赋值给多个变量。</td>
+</tr>
+<tr>
+<td><code>a, *b = tup</code></td>
+<td>扩展解包</td>
+<td>剩余元素收集到列表 b 中。</td>
+</tr>
+<tr>
+<td><code>(*tup1, *tup2)</code></td>
+<td>可迭代对象展开</td>
+<td>将元素展开并组合成元组。</td>
+</tr>
+<tr>
+<td><code>def func(*args)</code></td>
+<td>函数参数打包</td>
+<td>将额外的位置参数收集到元组中。</td>
+</tr>
+<tr>
+<td><code>func(*tup)</code></td>
+<td>函数参数解包</td>
+<td>将元组中的元素展开为位置参数。</td>
+</tr>
+</tbody>
+</table>
+
+<p>可以看到，星号 * 在不同位置具有不同的作用：在函数定义中可以收集参数，在函数调用中可以展开参数，在赋值语句中可以收集剩余元素，在元组字面量中则可以展开可迭代对象。</p>
+
+<p>掌握这些用法，可以让 Python 代码更加简洁、灵活。</p>
+
+<hr>
+<h2>嵌套元组</h2>
+
+<p>元组中的元素也可以是另一个元组，这种结构称为嵌套元组。</p>
+
+<p>嵌套元组适合表示坐标、二维数据以及结构相对固定的数据记录。</p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+
+tup <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: Olive;">&#40;</span><span style="color: Maroon;">1</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2</span><span style="color: Olive;">&#41;</span><span style="color: Gray;">,</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">3</span><span style="color: Gray;">,</span> <span style="color: Maroon;">4</span><span style="color: Olive;">&#41;</span><span style="color: Gray;">,</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">5</span><span style="color: Gray;">,</span> <span style="color: Maroon;">6</span><span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup<span style="color: Olive;">&#91;</span><span style="color: Maroon;">0</span><span style="color: Olive;">&#93;</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup<span style="color: Olive;">&#91;</span><span style="color: Maroon;">1</span><span style="color: Olive;">&#93;</span><span style="color: Olive;">&#91;</span><span style="color: Maroon;">0</span><span style="color: Olive;">&#93;</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup<span style="color: Olive;">&#91;</span><span style="color: Maroon;">2</span><span style="color: Olive;">&#93;</span><span style="color: Olive;">&#91;</span><span style="color: Maroon;">1</span><span style="color: Olive;">&#93;</span><span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>(1, 2)
+3
+6</pre>
+
+<p>也可以通过循环和解包遍历嵌套元组：</p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+
+students <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><br />
+&nbsp; &nbsp; <span style="color: Olive;">&#40;</span><span style="color: #a11;">'Tom'</span><span style="color: Gray;">,</span> <span style="color: Maroon;">90</span><span style="color: Olive;">&#41;</span><span style="color: Gray;">,</span><br />
+&nbsp; &nbsp; <span style="color: Olive;">&#40;</span><span style="color: #a11;">'Jack'</span><span style="color: Gray;">,</span> <span style="color: Maroon;">85</span><span style="color: Olive;">&#41;</span><span style="color: Gray;">,</span><br />
+&nbsp; &nbsp; <span style="color: Olive;">&#40;</span><span style="color: #a11;">'Lucy'</span><span style="color: Gray;">,</span> <span style="color: Maroon;">95</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">for</span> name<span style="color: Gray;">,</span> score <span style="color: Green;font-weight:bold;">in</span> students:<br />
+&nbsp; &nbsp; <span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>f<span style="color: #a11;">&quot;{name}: {score}&quot;</span><span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>Tom: 90
+Jack: 85
+Lucy: 95</pre>
+
+<hr>
+<h2>元组内置函数</h2>
+
+<p>Python 提供了多个可以用于元组的内置函数，例如 len()、max()、min()、sum() 等。</p>
+
+<table class="reference">
+<thead>
+<tr>
+<th>函数</th>
+<th>描述</th>
+<th>实例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>len()</td>
+<td>计算元组元素个数。</td>
+<td><pre>len((1, 2, 3))
+# 3</pre></td>
+</tr>
+<tr>
+<td>max()</td>
+<td>返回元组中的最大元素。</td>
+<td><pre>max((5, 4, 8))
+# 8</pre></td>
+</tr>
+<tr>
+<td>min()</td>
+<td>返回元组中的最小元素。</td>
+<td><pre>min((5, 4, 8))
+# 4</pre></td>
+</tr>
+<tr>
+<td>sum()</td>
+<td>对元组中的数值元素求和。</td>
+<td><pre>sum((1, 2, 3))
+# 6</pre></td>
+</tr>
+<tr>
+<td>tuple()</td>
+<td>将可迭代对象转换为元组。</td>
+<td><pre>tuple([1, 2, 3])
+# (1, 2, 3)</pre></td>
+</tr>
+<tr>
+<td>sorted()</td>
+<td>对元素进行排序，返回一个新的列表。</td>
+<td><pre>sorted((3, 1, 2))
+# [1, 2, 3]</pre></td>
+</tr>
+<tr>
+<td>any()</td>
+<td>存在至少一个真值元素时返回 True。</td>
+<td><pre>any((0, 1, 0))
+# True</pre></td>
+</tr>
+<tr>
+<td>all()</td>
+<td>所有元素均为真值时返回 True。</td>
+<td><pre>all((1, 2, 3))
+# True</pre></td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>注意：</strong>max() 和 min() 要求参与比较的元素能够进行大小比较。如果元组中的元素都是字符串，则按照字符串的比较规则处理，而不是按照字符串表示的数值大小处理。</p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+
+numbers <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">2</span><span style="color: Gray;">,</span> <span style="color: Maroon;">10</span><span style="color: Gray;">,</span> <span style="color: Maroon;">8</span><span style="color: Olive;">&#41;</span><br />
+strings <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: #a11;">'2'</span><span style="color: Gray;">,</span> <span style="color: #a11;">'10'</span><span style="color: Gray;">,</span> <span style="color: #a11;">'8'</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">max</span><span style="color: Olive;">&#40;</span>numbers<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">max</span><span style="color: Olive;">&#40;</span>strings<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">min</span><span style="color: Olive;">&#40;</span>numbers<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">min</span><span style="color: Olive;">&#40;</span>strings<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>10
+8
+2
+10</pre>
+
+<p>字符串按照字符顺序进行比较，因此字符串 '8' 大于字符串 '10'。</p>
+
+<p>另外，sorted() 返回的是列表。如果需要排序后的元组，可以使用 tuple() 进行转换。</p>
+
+<pre>&gt;&gt;&gt; tuple(sorted((3, 1, 2)))
+(1, 2, 3)</pre>
+
+<hr>
+<h2>元组方法</h2>
+
+<p>由于元组是不可变对象，因此不像列表那样提供 append()、remove()、sort() 等用于原地修改元素的方法。</p>
+
+<p>元组提供两个常用的公开方法：</p>
+
+<table class="reference">
+<thead>
+<tr>
+<th>方法</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>count(value)</td>
+<td>统计指定元素在元组中出现的次数。</td>
+</tr>
+<tr>
+<td>index(value[, start[, stop]])</td>
+<td>返回指定元素第一次出现的索引，可以指定搜索范围。</td>
+</tr>
+</tbody>
+</table>
+
+<h3>count() 方法</h3>
+
+<p>count() 方法用于统计某个元素在元组中出现的次数。</p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+
+tup <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">1</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2</span><span style="color: Gray;">,</span> <span style="color: Maroon;">3</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2</span><span style="color: Gray;">,</span> <span style="color: Maroon;">4</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup.<span style="color: #05a;">count</span><span style="color: Olive;">&#40;</span><span style="color: Maroon;">2</span><span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup.<span style="color: #05a;">count</span><span style="color: Olive;">&#40;</span><span style="color: Maroon;">5</span><span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>3
+0</pre>
+
+<p>如果指定元素不存在，count() 返回 0。</p>
+
+<h3>index() 方法</h3>
+
+<p>index() 方法返回指定元素第一次出现的索引。</p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+
+tup <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: #a11;">'Google'</span><span style="color: Gray;">,</span> <span style="color: #a11;">'Runoob'</span><span style="color: Gray;">,</span> <span style="color: #a11;">'Python'</span><span style="color: Gray;">,</span> <span style="color: #a11;">'Runoob'</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup.<span style="color: #05a;">index</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">'Runoob'</span><span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup.<span style="color: #05a;">index</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">'Runoob'</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2</span><span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>1
+3</pre>
+
+<p>第二个实例从索引 2 开始查找，因此返回第二次出现的 'Runoob' 的索引。</p>
+
+<p>如果指定的元素不存在，index() 会抛出 ValueError 异常。</p>
+
+<pre>&gt;&gt;&gt; tup = (1, 2, 3)
+&gt;&gt;&gt; tup.index(5)
+ValueError: tuple.index(x): x not in tuple</pre>
+
+<p>为了避免异常，可以先使用 in 运算符判断元素是否存在。</p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+
+tup <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">10</span><span style="color: Gray;">,</span> <span style="color: Maroon;">20</span><span style="color: Gray;">,</span> <span style="color: Maroon;">30</span><span style="color: Olive;">&#41;</span><br />
+value <span style="color: Gray;">=</span> <span style="color: Maroon;">20</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">if</span> value <span style="color: Green;font-weight:bold;">in</span> tup:<br />
+&nbsp; &nbsp; <span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup.<span style="color: #05a;">index</span><span style="color: Olive;">&#40;</span>value<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">else</span>:<br />
+&nbsp; &nbsp; <span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;元素不存在&quot;</span><span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>1</pre>
+
+<hr>
+<h2>关于元组的不可变性</h2>
+
+<p>元组的不可变性（Immutability）是指：<strong>元组创建后，其中保存的元素引用不能被替换，元素数量和排列顺序也不能被直接改变。</strong></p>
+
+<p>但是，如果元组中的某个元素引用了一个可变对象，例如列表或字典，那么该可变对象自身的内容仍然可以修改。</p>
+
+<h3>元组不能直接修改元素</h3>
+
+<pre>&gt;&gt;&gt; tup = ('r', 'u', 'n', 'o', 'o', 'b')
+&gt;&gt;&gt; tup[0] = 'g'
+Traceback (most recent call last):
+    ...
+TypeError: 'tuple' object does not support item assignment</pre>
+
+<p>元组不支持通过索引进行元素赋值。</p>
+
+<h3>变量重新赋值不等于修改元组</h3>
+
+<p>虽然元组对象本身不可变，但引用元组的变量可以重新赋值。</p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+
+tup <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: #a11;">'r'</span><span style="color: Gray;">,</span> <span style="color: #a11;">'u'</span><span style="color: Gray;">,</span> <span style="color: #a11;">'n'</span><span style="color: Gray;">,</span> <span style="color: #a11;">'o'</span><span style="color: Gray;">,</span> <span style="color: #a11;">'o'</span><span style="color: Gray;">,</span> <span style="color: #a11;">'b'</span><span style="color: Olive;">&#41;</span><br />
+<br />
+original <span style="color: Gray;">=</span> tup<br />
+<br />
+tup <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">1</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2</span><span style="color: Gray;">,</span> <span style="color: Maroon;">3</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>original<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>original <span style="color: Green;font-weight:bold;">is</span> tup<span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>('r', 'u', 'n', 'o', 'o', 'b')
+(1, 2, 3)
+False</pre>
+
+<p>从以上实例可以看出，重新赋值后的变量 tup 绑定到了另一个元组对象，而原来的元组没有发生变化。</p>
+
+<p>Python 提供了 id() 函数，可以查看对象的唯一标识。在一个对象的生命周期内，该标识保持不变。</p>
+
+<p>在 CPython 中，id() 的返回值通常对应对象的内存地址，但其他 Python 实现不一定采用相同的方式。</p>
+
+<h3>元组中的可变对象</h3>
+
+<p>元组可以包含列表、字典等可变对象。虽然不能替换这些元素，但可以修改可变对象自身的内容。</p>
+
+<div class="example">
+<h2 class="example">实例：修改元组中的列表</h2>
+<div class="example_code">
+
+tup <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">1</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2</span><span style="color: Gray;">,</span> <span style="color: Olive;">&#91;</span><span style="color: Maroon;">3</span><span style="color: Gray;">,</span> <span style="color: Maroon;">4</span><span style="color: Olive;">&#93;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: #a50"># 保存元组中的列表引用</span><br />
+items <span style="color: Gray;">=</span> tup<span style="color: Olive;">&#91;</span><span style="color: Maroon;">2</span><span style="color: Olive;">&#93;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup<span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: #a50"># 修改列表内容</span><br />
+tup<span style="color: Olive;">&#91;</span><span style="color: Maroon;">2</span><span style="color: Olive;">&#93;</span>.<span style="color: #05a;">append</span><span style="color: Olive;">&#40;</span><span style="color: Maroon;">5</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>tup<span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: #a50"># 判断是否仍然引用同一个列表</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>items <span style="color: Green;font-weight:bold;">is</span> tup<span style="color: Olive;">&#91;</span><span style="color: Maroon;">2</span><span style="color: Olive;">&#93;</span><span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>(1, 2, [3, 4])
+(1, 2, [3, 4, 5])
+True</pre>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 285" role="img" aria-label="Python 元组引用可变列表的原理" style="display:block;width:100%;max-width:640px;height:auto;margin:20px auto;">
+<rect x="1" y="1" width="638" height="283" rx="10" fill="#f7f9fb" stroke="#dce3eb"/>
+<g font-family="Arial,sans-serif">
+<text x="40" y="29" font-size="16" font-weight="bold" fill="#374151">tuple：元素引用不可替换</text>
+<rect x="40" y="45" width="560" height="83" rx="8" fill="#e7edf5" stroke="#a9bbd0"/>
+<g fill="#ffffff" stroke="#a9bbd0">
+<rect x="55" y="62" width="165" height="49" rx="5"/>
+<rect x="237" y="62" width="165" height="49" rx="5"/>
+<rect x="419" y="62" width="165" height="49" rx="5"/>
+</g>
+<g font-size="12" fill="#64748b" text-anchor="middle">
+<text x="137" y="78">索引 0</text>
+<text x="319" y="78">索引 1</text>
+<text x="501" y="78">索引 2</text>
+</g>
+<g font-size="18" fill="#334155" text-anchor="middle">
+<text x="137" y="100">1</text>
+<text x="319" y="100">2</text>
+<text x="501" y="100">list 引用</text>
+</g>
+<path d="M501 128 V150 H320 V173" stroke="#8295a9" stroke-width="2" fill="none"/>
+<path d="M315 167 L320 174 L325 167" stroke="#8295a9" stroke-width="2" fill="none"/>
+<text x="40" y="164" font-size="15" font-weight="bold" fill="#397657">list：内部元素可以修改</text>
+<rect x="140" y="180" width="360" height="73" rx="8" fill="#e4f1e9" stroke="#94bba3"/>
+<g fill="#fff" stroke="#94bba3">
+<rect x="155" y="194" width="100" height="43" rx="5"/>
+<rect x="270" y="194" width="100" height="43" rx="5"/>
+<rect x="385" y="194" width="100" height="43" rx="5" fill="#cce8d7" stroke-dasharray="4 3"/>
+</g>
+<g font-size="18" fill="#35644a" text-anchor="middle">
+<text x="205" y="221">3</text>
+<text x="320" y="221">4</text>
+<text x="435" y="221">5</text>
+</g>
+<text x="435" y="269" font-size="12" text-anchor="middle" fill="#397657">append(5) 新增元素</text>
+</g>
+</svg>
+
+<p>这里的元组仍然包含三个元素，第三个元素仍然引用原来的列表对象，只是列表的内容发生了变化。</p>
+
+<p>但是，如果尝试直接替换第三个元素，仍然会报错：</p>
+
+<pre>&gt;&gt;&gt; tup[2] = [6, 7]
+TypeError: 'tuple' object does not support item assignment</pre>
+
+<p>因此，元组的不可变性并不意味着其中所有嵌套对象都是不可变的。</p>
+
+<hr>
+<h2>元组可以作为字典的键吗？</h2>
+
+<p>Python 字典的键必须是可哈希（Hashable）的对象。</p>
+
+<p>当元组中的所有元素都是可哈希对象时，该元组也可以作为字典的键，或者作为集合中的元素。</p>
+
+<p>例如，可以使用包含两个整数的元组表示二维坐标。</p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+
+locations <span style="color: Gray;">=</span> <span style="color: Olive;">&#123;</span><br />
+&nbsp; &nbsp; <span style="color: Olive;">&#40;</span><span style="color: Maroon;">0</span><span style="color: Gray;">,</span> <span style="color: Maroon;">0</span><span style="color: Olive;">&#41;</span>: <span style="color: #a11;">'Origin'</span><span style="color: Gray;">,</span><br />
+&nbsp; &nbsp; <span style="color: Olive;">&#40;</span><span style="color: Maroon;">10</span><span style="color: Gray;">,</span> <span style="color: Maroon;">20</span><span style="color: Olive;">&#41;</span>: <span style="color: #a11;">'Point A'</span><span style="color: Gray;">,</span><br />
+&nbsp; &nbsp; <span style="color: Olive;">&#40;</span><span style="color: Maroon;">30</span><span style="color: Gray;">,</span> <span style="color: Maroon;">40</span><span style="color: Olive;">&#41;</span>: <span style="color: #a11;">'Point B'</span><br />
+<span style="color: Olive;">&#125;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>locations<span style="color: Olive;">&#91;</span><span style="color: Olive;">&#40;</span><span style="color: Maroon;">10</span><span style="color: Gray;">,</span> <span style="color: Maroon;">20</span><span style="color: Olive;">&#41;</span><span style="color: Olive;">&#93;</span><span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>Point A</pre>
+
+<p>但是，如果元组中包含列表等不可哈希对象，该元组就不能作为字典的键。</p>
+
+<pre>&gt;&gt;&gt; data = {(1, [2, 3]): 'test'}
+TypeError: unhashable type: 'list'</pre>
+
+<p><strong>注意：</strong>不可变与可哈希是相关但不同的概念，并不是所有元组都可以作为字典的键。</p>
+
+<hr>
+<h2>元组的实际应用</h2>
+
+<p>元组通常用于存储结构相对固定的数据，例如坐标、颜色值、日期、数据库记录，以及函数返回的多个结果。</p>
+
+<h3>存储固定结构的数据</h3>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+
+<span style="color: #a50"># 二维坐标</span><br />
+point <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">10</span><span style="color: Gray;">,</span> <span style="color: Maroon;">20</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: #a50"># RGB 颜色</span><br />
+color <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">255</span><span style="color: Gray;">,</span> <span style="color: Maroon;">128</span><span style="color: Gray;">,</span> <span style="color: Maroon;">0</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: #a50"># 日期</span><br />
+date <span style="color: Gray;">=</span> <span style="color: Olive;">&#40;</span><span style="color: Maroon;">2026</span><span style="color: Gray;">,</span> <span style="color: Maroon;">1</span><span style="color: Gray;">,</span> <span style="color: Maroon;">1</span><span style="color: Olive;">&#41;</span><br />
+<br />
+x<span style="color: Gray;">,</span> y <span style="color: Gray;">=</span> point<br />
+r<span style="color: Gray;">,</span> g<span style="color: Gray;">,</span> b <span style="color: Gray;">=</span> color<br />
+year<span style="color: Gray;">,</span> month<span style="color: Gray;">,</span> day <span style="color: Gray;">=</span> date<br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>x<span style="color: Gray;">,</span> y<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>r<span style="color: Gray;">,</span> g<span style="color: Gray;">,</span> b<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>year<span style="color: Gray;">,</span> month<span style="color: Gray;">,</span> day<span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>10 20
+255 128 0
+2026 1 1</pre>
+
+<h3>函数返回多个值</h3>
+
+<p>Python 函数可以使用逗号分隔多个返回值。实际上，这些返回值会被打包成一个元组。</p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+
+<span style="color: Green;font-weight:bold;">def</span> calculate<span style="color: Olive;">&#40;</span>a<span style="color: Gray;">,</span> b<span style="color: Olive;">&#41;</span>:<br />
+&nbsp; &nbsp; <span style="color: Green;font-weight:bold;">return</span> a + b<span style="color: Gray;">,</span> a - b<span style="color: Gray;">,</span> a * b<br />
+<br />
+<br />
+result <span style="color: Gray;">=</span> calculate<span style="color: Olive;">&#40;</span><span style="color: Maroon;">10</span><span style="color: Gray;">,</span> <span style="color: Maroon;">5</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>result<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">type</span><span style="color: Olive;">&#40;</span>result<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: #a50"># 对返回的元组进行解包</span><br />
+total<span style="color: Gray;">,</span> difference<span style="color: Gray;">,</span> product <span style="color: Gray;">=</span> result<br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;和:&quot;</span><span style="color: Gray;">,</span> total<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;差:&quot;</span><span style="color: Gray;">,</span> difference<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;积:&quot;</span><span style="color: Gray;">,</span> product<span style="color: Olive;">&#41;</span><br />
+
+</div>
+</div>
+
+<p>以上实例输出结果：</p>
+
+<pre>(15, 5, 50)
+&lt;class 'tuple'&gt;
+和: 15
+差: 5
+积: 50</pre>
+
+<p>也可以直接对函数返回的元组进行解包：</p>
+
+<pre>total, difference, product = calculate(10, 5)</pre>
+
+<hr>
+<h2>元组与列表的区别</h2>
+
+<p>元组和列表都是 Python 中常用的序列类型，但它们的设计用途有所不同。</p>
+
+<table class="reference">
+<thead>
+<tr>
+<th>特性</th>
+<th>元组（Tuple）</th>
+<th>列表（List）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定义语法</td>
+<td>(1, 2, 3)</td>
+<td>[1, 2, 3]</td>
+</tr>
+<tr>
+<td>空对象</td>
+<td>()</td>
+<td>[]</td>
+</tr>
+<tr>
+<td>单个元素</td>
+<td>(1,)</td>
+<td>[1]</td>
+</tr>
+<tr>
+<td>是否有序</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td>是否可变</td>
+<td>否</td>
+<td>是</td>
+</tr>
+<tr>
+<td>允许重复元素</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td>支持索引和切片</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td>添加或删除元素</td>
+<td>不支持原地操作</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>原地排序</td>
+<td>不支持</td>
+<td>支持 sort()</td>
+</tr>
+<tr>
+<td>作为字典的键</td>
+<td>所有元素均可哈希时可以</td>
+<td>不可以</td>
+</tr>
+<tr>
+<td>内存占用</td>
+<td>在 CPython 中通常较小</td>
+<td>在 CPython 中通常较大</td>
+</tr>
+<tr>
+<td>适用场景</td>
+<td>固定结构的数据、函数返回值</td>
+<td>需要动态增删和修改的数据</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>什么时候使用元组？</strong></p>
+
+<ul>
+<li>数据的结构和元素数量相对固定。</li>
+<li>不希望序列中的元素被意外替换。</li>
+<li>需要从函数中返回多个值。</li>
+<li>需要使用多个可哈希元素组成字典的键。</li>
+</ul>
+
+<p><strong>什么时候使用列表？</strong></p>
+
+<ul>
+<li>需要频繁添加或删除元素。</li>
+<li>需要修改指定位置的元素。</li>
+<li>需要使用 append()、remove()、sort() 等方法。</li>
+</ul>
+
+<p>在实际开发中，应根据数据的用途选择合适的类型，而不是仅仅根据内存占用或执行速度选择元组。</p>
+
+<hr>
+<h2>常见错误</h2>
+
+<table class="reference">
+<thead>
+<tr>
+<th>错误写法</th>
+<th>原因</th>
+<th>正确写法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tup = (1)</td>
+<td>得到的是整数，不是元组</td>
+<td>tup = (1,)</td>
+</tr>
+<tr>
+<td>tup[0] = 100</td>
+<td>元组不支持元素赋值</td>
+<td>通过连接或转换列表获得新的元组</td>
+</tr>
+<tr>
+<td>tup.append(4)</td>
+<td>元组没有 append() 方法</td>
+<td>tup = tup + (4,)</td>
+</tr>
+<tr>
+<td>tup + [4, 5]</td>
+<td>元组不能直接与列表连接</td>
+<td>tup + (4, 5)</td>
+</tr>
+<tr>
+<td>tup.sort()</td>
+<td>元组不支持原地排序</td>
+<td>tuple(sorted(tup))</td>
+</tr>
+<tr>
+<td>tup.index(value)</td>
+<td>元素不存在时会产生 ValueError</td>
+<td>先使用 in 判断元素是否存在</td>
+</tr>
+<tr>
+<td>a, b = (1, 2, 3)</td>
+<td>普通解包的变量数量不匹配</td>
+<td>a, b, c = (1, 2, 3)</td>
+</tr>
+</tbody>
+</table>
+
+<hr>
+<h2>总结</h2>
+
+<p>元组是 Python 中一种有序、不可变的序列类型，适合存储结构相对固定的数据。</p>
+
+<ul>
+<li>使用逗号创建元组，通常使用小括号进行分组。</li>
+<li>只有一个元素的元组必须在元素后面添加逗号。</li>
+<li>元组支持索引、切片、连接、重复和遍历等操作。</li>
+<li>元组不能直接添加、删除或替换元素。</li>
+<li>元组中的可变对象仍然可以修改自身的内容。</li>
+<li>元组提供 count() 和 index() 两个常用方法。</li>
+<li>可以通过元组打包与解包实现多变量赋值。</li>
+<li>当所有元素均可哈希时，元组可以作为字典的键。</li>
+</ul>
+
+<p>如果数据需要频繁修改，建议使用列表；如果数据的结构相对固定，则可以考虑使用元组。</p>
+</div>
+</body>
+</html>

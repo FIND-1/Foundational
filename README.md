@@ -19,8 +19,9 @@
 | 7 | [数字](source/07-numbers.html) | [数字教程](lessons/07-numbers/README.md) | Delta Learning | 能解释取整、随机区间和角度单位，完成增量练习 |
 | 8 | [字符串](source/08-strings.html) | [字符串教程](lessons/08-strings/README.md) | Delta Learning | 能格式化输出、查找和清洗文本，解释分隔符对结果的影响 |
 | 9 | [列表](source/09-lists.html) | [列表教程](lessons/09-lists/README.md) | Delta Learning | 能按值或位置编辑列表，判断原地操作与浅拷贝的影响 |
+| 10 | [元组](source/10-tuples.html) | [元组教程](lessons/10-tuples/README.md) | Delta Learning | 能解包固定和剩余字段，解释连接赋值与复合键的边界 |
 
-在本地浏览器中打开上表的 HTML 文件，即可按章节标题阅读正文和代码示例。后续第 10～15 章将在导入对应 `source/` 原文后再逐章编写，详见 [课程索引](lessons/README.md)。
+在本地浏览器中打开上表的 HTML 文件，即可按章节标题阅读正文和代码示例。后续第 11～15 章将在导入对应 `source/` 原文后再逐章编写，详见 [课程索引](lessons/README.md)。
 
 ## 环境准备与通用流程
 
