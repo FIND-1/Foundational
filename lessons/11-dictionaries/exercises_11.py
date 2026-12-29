@@ -41,7 +41,6 @@ for group in groups:
 response = {"avatar": None, "label": "nickname"}
 avatar_key = "avatar"
 nickname_key = "nickname"
-# 格式：键 in 字典 -> bool，值为 None 的键依然算存在。
 has_avatar = avatar_key in response
 has_nickname = nickname_key in response
 
