@@ -47,7 +47,7 @@ def test_math(capsys):
     lines = labelled_values(captured, [
         "abs", "math.ceil", "math.exp", "math.e 的幂", "abs 与 math.fabs", "math.floor",
         "math.log", "math.log10", "序列最值", "参数最值", "多个值参与比较", "空序列默认值",
-        "math.modf 负数", "math.modf 整数", "pow", "pow 模幂", "round 整数",
+        "math.modf 负数", "math.modf 整数", "pow", "浮点幂与整数幂", "pow 模幂", "round 整数",
         "round 小数", "round 浮点边界", "math.sqrt",
     ])
     assert lines[:2] == ["10 5.0", "5 -3"]
@@ -56,7 +56,7 @@ def test_math(capsys):
     assert lines[4:] == [
         "10 10.0", "4 -4", "1.0 2.0", "2.0",
         "2 -3", "2 -3", "2 -3", "None None",
-        "(-0.5, -3.0)", "(0.0, 3.0)", "8 0.125", "3",
+        "(-0.5, -3.0)", "(0.0, 3.0)", "8 0.125", "8.0 8", "3",
         "2 4", "113.06", "2.67", "3.0 0.0",
     ]
 

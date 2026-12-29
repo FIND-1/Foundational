@@ -9,8 +9,9 @@ numbers = (2, 10, 8)
 strings = ("2", "10", "8")
 print("数字最大最小：", max(numbers), min(numbers))  # 10 2
 print("字符串最大最小：", max(strings), min(strings))  # 8 10
-print("排序所得列表：", sorted(numbers))  # [2, 8, 10]
-print("把排序结果转回元组：", tuple(sorted(numbers)))  # (2, 8, 10)
+ordered = sorted(numbers)
+print("排序所得列表：", ordered)  # [2, 8, 10]
+print("把排序结果转回元组：", tuple(ordered))  # (2, 8, 10)
 
 # 格式：any(可迭代对象)、all(可迭代对象) -> bool，分别测试至少一项为真和每项为真。
 # 注意：JS 的 some(Boolean)、every(Boolean) 用 JS 真值规则，[[]].some(Boolean) 为 true。
@@ -36,7 +37,7 @@ except ValueError as error:
 # 注意：JS 的 Object.freeze([1, 2, [3, 4]]) 也可以继续修改内层数组。
 record = (1, 2, [3, 4])
 items = record[2]
-record[2].append(5)
+items.append(5)
 print("内层列表与原引用：", record, record[2] is items)  # (1, 2, [3, 4, 5]) True
 
 

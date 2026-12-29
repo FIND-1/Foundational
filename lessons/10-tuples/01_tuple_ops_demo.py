@@ -45,9 +45,8 @@ values += [30]
 print("列表连接后：", values, previous)  # [10, 20, 30] [10, 20, 30]
 
 # 注意：Python 元组按对应值比较，JS 的 [1, 2] === [1, 2] 比引用，结果为 false。
-# 原理：用两个整数列表构造元组，首项相同，再比较第二项 2 和 3。
-left = tuple([1, 2])
-right = tuple([1, 3])
+# 原理：首项相同，再比较第二项 2 和 3。已知各项时直接写元组，无需先建列表。
+left, right = (1, 2), (1, 3)
 print("元组等值和大小比较：", left == (1, 2), left < right)  # True True
 
 
@@ -57,3 +56,8 @@ print("元组等值和大小比较：", left == (1, 2), left < right)  # True Tr
 # 注意：类似 JS 的 for (const [i, site] of sites.entries())，JS 每轮给数组。
 for index, site in enumerate(alias):
     print("编号和站点：", index, site)  # 0 Google / 1 Runoob / 2 Taobao
+
+# 格式：enumerate(可迭代对象, start=1) 从 1 开始编号，仍从第一项读取。
+# 注意：JS 的 entries() 从 0 开始，展示时通常写 i + 1。
+for number, site in enumerate(alias, start=1):
+    print("展示序号：", number, site)  # 1 Google / 2 Runoob / 3 Taobao

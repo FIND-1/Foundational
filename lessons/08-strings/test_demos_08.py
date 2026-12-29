@@ -48,6 +48,9 @@ def test_methods(capsys):
     assert demo.fields == ["time", "09:30=local"]
     assert demo.slug == "web-api"
     output = capsys.readouterr().out.splitlines()
+    assert "查找点号下标： 0 -1" in output
+    assert "下标判断： True False" in output
+    assert "包含点号： True False" in output
     assert "未命中： -1" in output
     assert "按空格： ['', '', 'web', '', 'api', '']" in output
     assert "按行： ['web', 'api']" in output

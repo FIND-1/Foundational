@@ -30,6 +30,9 @@ def test_nested_values():
     assert demo.draft["mode"] == "dev"
     assert demo.config["tags"] is demo.draft["tags"]
     assert demo.shared["web"] is demo.shared["app"]
+    assert demo.manual == demo.queues
+    assert demo.manual["web"] is not demo.manual["app"]
+    assert demo.queues["web"] is not demo.queues["app"]
     assert demo.queues == {"web": ["bug"], "app": []}
 
 
@@ -37,6 +40,7 @@ def test_views_and_removals(capsys):
     demo = load_demo("02_dict_methods_demo")
     output = capsys.readouterr().out
     assert "只读结果： None None" in output
+    assert "临时语言： zh" in output
     assert "键是否存在： True False" in output
     assert "保留空值： None" in output
     assert "最后插入的项： ('size', 14)" in output

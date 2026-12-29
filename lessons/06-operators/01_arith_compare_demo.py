@@ -45,8 +45,13 @@ print("大小比较：", right < left, left <= left, left > right, right >= righ
 # 注意：JS 的 3 == "3" 为 true，3 === "3" 为 false。Python 的 == 对这两个值返回 False。
 print("跨类型相等比较：", 3 == "3", 3 != "3")  # False True
 
+# 格式：条件一 and 条件二要求两者都成立，类似 JS 的 &&，详见 Demo 03。
+upper = left + right
+print("分别判断上下界：", right <= left and left < upper)  # True
+
 # 格式：下界 <= 值 < 上界 -> 左闭右开的区间判断
 # 注意：链式比较中的中间表达式只求值一次（JS 写 3 <= 7 < 10 会先得 true 再算 1 < 10）
 # 注意：JS 判断同一区间可写 right <= left && left < upper。
-upper = left + right
 print("链式比较：", right <= left < upper)  # True
+boundary = upper
+print("上界不包含在内：", right <= boundary < upper)  # False

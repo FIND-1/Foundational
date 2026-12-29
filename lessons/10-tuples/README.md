@@ -99,6 +99,8 @@
 
 `for site in ('Google', 'Runoob', 'Python'):` 依次读取三个站点名。需要编号时，`enumerate(sites)` 逐项给出 `(0, 'Google')`、`(1, 'Runoob')`、`(2, 'Python')`。循环目标 `for index, site in enumerate(sites):` 把每对值分配到两个变量。下一节解释这条规则。
 
+【补充】要在页面上从 1 开始显示站点序号，可把循环头写成 `for number, site in enumerate(sites, start=1):`。第一轮得到 `1` 和 `"Google"`，站点在元组中的下标仍是 `0`。
+
 ### 元组打包与解包
 
 把多个值组成元组叫打包，从可迭代对象依次取项并赋给多个目标叫解包。比如 `person = ('Runoob', 18, 'Python')` 后，`name, age, language = person` 分别得到这三个值。普通解包的目标和元素数量必须相等，否则报 `ValueError`。交换变量可写 `a, b = b, a`，先求右边的值，再完成左边赋值。原来是 `10, 20` 时，交换后是 `20, 10`。

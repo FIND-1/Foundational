@@ -65,6 +65,10 @@ scores = [10, 1, 2]
 scores.reverse()
 print("原地倒序：", scores)  # [2, 1, 10]
 
+# 场景：需要保留当前顺序时，sorted 直接返回新列表，类似 JS 的 scores.toSorted((a, b) => a - b)。
+ordered = sorted(scores)
+print("排序副本和原列表：", ordered, scores)  # [1, 2, 10] [2, 1, 10]
+
 # 格式：列表.sort() -> None，原地升序；reverse=True 改为降序。
 # 注意：JS 的数字数组用 scores.sort((a, b) => a - b) 才按数值升序，并返回原数组。
 sort_result = scores.sort()
@@ -107,3 +111,10 @@ print("循环筛选后平方：", squares)  # [9, 16]
 # 注意：JS 可写 values.filter(value => value > 2).map(value => value * value)。
 comprehension = [value * value for value in values if value > 2]
 print("推导式筛选后平方：", comprehension)  # [9, 16]
+
+# 注意：Demo 01 的 [[0]] * 2 重复引用同一行。这里每轮都创建新列表。
+# 注意：JS 同样可用 Array.from({length: 2}, () => [0]) 逐行创建。
+# 格式：用 _ 表示不需要本轮的编号，只需要重复创建两次。
+grid = [[0] for _ in range(2)]
+grid[0][0] = 9
+print("独立创建每行：", grid)  # [[9], [0]]

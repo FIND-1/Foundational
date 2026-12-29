@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src https: data:; base-uri 'none'">
+<title>Python3 集合 - 教程原文</title>
+<style>
+body { font-family: system-ui, sans-serif; line-height: 1.7; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+table { border-collapse: collapse; width: 100%; }
+td, th { border: 1px solid #ccc; padding: .5rem; text-align: left; vertical-align: top; }
+th { background: #edf2e8; }
+pre, .hl-main { overflow: auto; padding: 1rem; background: #f2f3f4; }
+pre { white-space: pre-wrap; }
+code, pre, .example_code { font-family: Consolas, "Microsoft YaHei", monospace; }
+.example { background: #f2f5ec; padding: 1rem; margin: 1rem 0; }
+h2.example { padding: 0; margin: 0 0 .5rem; }
+.hl-main { white-space: pre; }
+.hl-comment { color: #75530b; }
+.hl-reserved { color: #006a2e; font-weight: bold; }
+.hl-string, .hl-quotes { color: #9d2020; }
+.hl-number { color: #164da0; }
+.marked { background: #f5edc9; }
+img { max-width: 100%; }
+td pre { margin: 0; }
+td { overflow-wrap: anywhere; }
+.example_code { overflow-x: auto; }
+.reference { margin: 1rem 0; }
+</style>
+</head>
+<body>
+<div class="article-intro" id="content">
+			
+			
+<h1>Python3 集合</h1>
+
+<p>集合（Set）是 Python 中的一种内置容器类型，用于存储多个不重复的元素。</p>
+
+<p>集合具有以下特点：</p>
+
+<ul>
+<li><strong>元素不重复：</strong>相同的元素只会保留一份。</li>
+<li><strong>无序：</strong>元素没有固定的排列顺序，不支持通过索引访问。</li>
+<li><strong>元素必须可哈希：</strong>可以包含整数、字符串、元组等符合条件的对象，但不能直接包含列表、字典等不可哈希对象。</li>
+<li><strong>支持集合运算：</strong>可以进行并集、交集、差集、对称差集等操作。</li>
+<li><strong>可以修改：</strong>普通 <code>set</code> 支持添加和删除元素。</li>
+</ul>
+
+<p>集合常用于数据去重、成员判断以及多个数据集合之间的比较。</p>
+
+<h2>创建集合</h2>
+
+<p>可以使用大括号 <code>{}</code> 创建非空集合，元素之间使用逗号分隔，也可以使用 <code>set()</code> 从可迭代对象创建集合。</p>
+
+<p><strong>语法格式：</strong></p>
+
+<pre>set_name = {value1, value2, value3}
+
+set_name = set(iterable)</pre>
+
+<p>例如：</p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+<span style="color: #a50"># 使用大括号创建集合</span><br />
+set1 <span style="color: Gray;">=</span> <span style="color: Olive;">&#123;</span><span style="color: Maroon;">1</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2</span><span style="color: Gray;">,</span> <span style="color: Maroon;">3</span><span style="color: Gray;">,</span> <span style="color: Maroon;">4</span><span style="color: Olive;">&#125;</span><br />
+<br />
+<span style="color: #a50"># 使用 set() 从列表创建集合</span><br />
+set2 <span style="color: Gray;">=</span> <span style="color: Teal;">set</span><span style="color: Olive;">&#40;</span><span style="color: Olive;">&#91;</span><span style="color: Maroon;">4</span><span style="color: Gray;">,</span> <span style="color: Maroon;">5</span><span style="color: Gray;">,</span> <span style="color: Maroon;">6</span><span style="color: Gray;">,</span> <span style="color: Maroon;">7</span><span style="color: Olive;">&#93;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: #a50"># 从字符串创建集合</span><br />
+set3 <span style="color: Gray;">=</span> <span style="color: Teal;">set</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;hello&quot;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">sorted</span><span style="color: Olive;">&#40;</span>set1<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">sorted</span><span style="color: Olive;">&#40;</span>set2<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">sorted</span><span style="color: Olive;">&#40;</span>set3<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+</div>
+</div>
+
+<p>执行结果：</p>
+
+<pre>[1, 2, 3, 4]
+[4, 5, 6, 7]
+['e', 'h', 'l', 'o']</pre>
+
+<p>可以看到，<code>set("hello")</code> 自动去除了重复的字母 <code>l</code>。</p>
+
+<p><strong>注意：</strong>创建空集合必须使用 <code>set()</code>，不能使用 <code>{}</code>，因为 <code>{}</code> 表示空字典。</p>
+
+<pre>empty_set = set()  # 空集合
+empty_dict = {}     # 空字典
+
+print(type(empty_set))
+print(type(empty_dict))</pre>
+
+<p>执行结果：</p>
+
+<pre>&lt;class 'set'&gt;
+&lt;class 'dict'&gt;</pre>
+
+<h3>集合自动去重</h3>
+
+<p>集合中的元素不会重复，因此可以利用 <code>set()</code> 对列表等可迭代对象进行去重。</p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+numbers <span style="color: Gray;">=</span> <span style="color: Olive;">&#91;</span><span style="color: Maroon;">1</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2</span><span style="color: Gray;">,</span> <span style="color: Maroon;">3</span><span style="color: Gray;">,</span> <span style="color: Maroon;">4</span><span style="color: Gray;">,</span> <span style="color: Maroon;">4</span><span style="color: Gray;">,</span> <span style="color: Maroon;">5</span><span style="color: Olive;">&#93;</span><br />
+<br />
+unique_numbers <span style="color: Gray;">=</span> <span style="color: Teal;">set</span><span style="color: Olive;">&#40;</span>numbers<span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">sorted</span><span style="color: Olive;">&#40;</span>unique_numbers<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+</div>
+</div>
+
+<p>执行结果：</p>
+
+<pre>[1, 2, 3, 4, 5]</pre>
+
+<p>需要注意，转换为集合后，原有元素的排列顺序不会得到保证。</p>
+
+<p>如果需要对列表去重并保留原有顺序，可以使用：</p>
+
+<pre>numbers = [3, 1, 2, 3, 2, 4]
+
+result = list(dict.fromkeys(numbers))
+
+print(result)</pre>
+
+<p>执行结果：</p>
+
+<pre>[3, 1, 2, 4]</pre>
+
+<p>上述保序去重方法要求元素可以作为字典键使用，适用于 Python 3.7 及以上版本。</p>
+
+<h3>集合元素的类型限制</h3>
+
+<p>集合中的元素必须是可哈希（Hashable）的对象。</p>
+
+<p>常见的可哈希对象包括整数、浮点数、字符串，以及所有成员都可哈希的元组。</p>
+
+<pre>my_set = {1, 3.14, "Python", (1, 2)}
+
+print(len(my_set))</pre>
+
+<p>执行结果：</p>
+
+<pre>4</pre>
+
+<p>列表、字典和普通集合通常不可哈希，不能直接作为集合元素。</p>
+
+<pre>my_set = {[1, 2], [3, 4]}
+
+# TypeError: unhashable type: 'list'</pre>
+
+<p>如果需要将一个集合作为另一个集合的元素，可以使用不可变集合 <code>frozenset</code>。</p>
+
+
+<hr>
+
+<h2>集合运算</h2>
+
+<p>Python 集合支持数学中常见的集合运算，例如并集、交集、差集和对称差集。</p>
+
+<p>假设有两个集合：</p>
+
+<pre>a = {1, 2, 3, 4}
+b = {3, 4, 5, 6}</pre>
+
+<p>常见运算符如下：</p>
+
+<table class="reference">
+<thead>
+<tr>
+<th>运算</th>
+<th>运算符</th>
+<th>方法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>并集</td>
+<td><code>|</code></td>
+<td><code>union()</code></td>
+<td>两个集合中的所有元素，去除重复项</td>
+</tr>
+<tr>
+<td>交集</td>
+<td><code>&amp;</code></td>
+<td><code>intersection()</code></td>
+<td>同时属于两个集合的元素</td>
+</tr>
+<tr>
+<td>差集</td>
+<td><code>-</code></td>
+<td><code>difference()</code></td>
+<td>属于第一个集合，但不属于第二个集合的元素</td>
+</tr>
+<tr>
+<td>对称差集</td>
+<td><code>^</code></td>
+<td><code>symmetric_difference()</code></td>
+<td>只属于其中一个集合的元素</td>
+</tr>
+</tbody>
+</table>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+a <span style="color: Gray;">=</span> <span style="color: Olive;">&#123;</span><span style="color: Maroon;">1</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2</span><span style="color: Gray;">,</span> <span style="color: Maroon;">3</span><span style="color: Gray;">,</span> <span style="color: Maroon;">4</span><span style="color: Olive;">&#125;</span><br />
+b <span style="color: Gray;">=</span> <span style="color: Olive;">&#123;</span><span style="color: Maroon;">3</span><span style="color: Gray;">,</span> <span style="color: Maroon;">4</span><span style="color: Gray;">,</span> <span style="color: Maroon;">5</span><span style="color: Gray;">,</span> <span style="color: Maroon;">6</span><span style="color: Olive;">&#125;</span><br />
+<br />
+<span style="color: #a50"># 并集</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;并集：&quot;</span><span style="color: Gray;">,</span> <span style="color: Teal;">sorted</span><span style="color: Olive;">&#40;</span>a | b<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: #a50"># 交集</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;交集：&quot;</span><span style="color: Gray;">,</span> <span style="color: Teal;">sorted</span><span style="color: Olive;">&#40;</span>a &amp; b<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: #a50"># 差集</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;差集：&quot;</span><span style="color: Gray;">,</span> <span style="color: Teal;">sorted</span><span style="color: Olive;">&#40;</span>a - b<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: #a50"># 对称差集</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;对称差集：&quot;</span><span style="color: Gray;">,</span> <span style="color: Teal;">sorted</span><span style="color: Olive;">&#40;</span>a ^ b<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+</div>
+</div>
+
+<p>执行结果：</p>
+
+<pre>并集： [1, 2, 3, 4, 5, 6]
+交集： [3, 4]
+差集： [1, 2]
+对称差集： [1, 2, 5, 6]</pre>
+
+<p><strong>说明：</strong>差集具有方向性，<code>a - b</code> 与 <code>b - a</code> 的结果通常不同。</p>
+
+<p>除了运算符，还可以使用集合方法：</p>
+
+<pre>a.union(b)
+a.intersection(b)
+a.difference(b)
+a.symmetric_difference(b)</pre>
+
+<p>这些方法返回新的集合，不会直接修改原集合。</p>
+
+<p>集合运算符通常要求两个操作数是集合类型；对应的方法则可以根据具体方法接受列表、元组等可迭代对象。</p>
+
+
+<h2>集合推导式</h2>
+
+<p>与列表推导式类似，Python 也支持集合推导式（Set Comprehension），可以使用简洁的语法创建集合。</p>
+
+<p><strong>基本语法：</strong></p>
+
+<pre>{expression for item in iterable if condition}</pre>
+
+<p>其中，<code>if condition</code> 是可选条件。</p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+<span style="color: #a50"># 生成 1 到 5 的平方集合</span><br />
+squares <span style="color: Gray;">=</span> <span style="color: Olive;">&#123;</span>x * x <span style="color: Green;font-weight:bold;">for</span> x <span style="color: Green;font-weight:bold;">in</span> <span style="color: Teal;">range</span><span style="color: Olive;">&#40;</span><span style="color: Maroon;">1</span><span style="color: Gray;">,</span> <span style="color: Maroon;">6</span><span style="color: Olive;">&#41;</span><span style="color: Olive;">&#125;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">sorted</span><span style="color: Olive;">&#40;</span>squares<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: #a50"># 过滤字符串中的指定字符</span><br />
+letters <span style="color: Gray;">=</span> <span style="color: Olive;">&#123;</span><br />
+&nbsp; &nbsp; x <span style="color: Green;font-weight:bold;">for</span> x <span style="color: Green;font-weight:bold;">in</span> <span style="color: #a11;">&quot;abracadabra&quot;</span><br />
+&nbsp; &nbsp; <span style="color: Green;font-weight:bold;">if</span> x <span style="color: Green;font-weight:bold;">not</span> <span style="color: Green;font-weight:bold;">in</span> <span style="color: #a11;">&quot;abc&quot;</span><br />
+<span style="color: Olive;">&#125;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">sorted</span><span style="color: Olive;">&#40;</span>letters<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+</div>
+</div>
+
+<p>执行结果：</p>
+
+<pre>[1, 4, 9, 16, 25]
+['d', 'r']</pre>
+
+<p>集合推导式也会自动去除重复元素。</p>
+
+
+<hr>
+
+<h2>集合的基本操作</h2>
+
+<h3>1、添加元素</h3>
+
+<p>可以使用 <code>add()</code> 方法向集合添加一个元素。</p>
+
+<p><strong>语法格式：</strong></p>
+
+<pre>s.add(x)</pre>
+
+<p>如果元素已经存在，集合不会发生变化，也不会报错。</p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+thisset <span style="color: Gray;">=</span> <span style="color: Olive;">&#123;</span><span style="color: #a11;">&quot;Google&quot;</span><span style="color: Gray;">,</span> <span style="color: #a11;">&quot;Runoob&quot;</span><span style="color: Gray;">,</span> <span style="color: #a11;">&quot;Taobao&quot;</span><span style="color: Olive;">&#125;</span><br />
+<br />
+thisset.<span style="color: #05a;">add</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;Facebook&quot;</span><span style="color: Olive;">&#41;</span><br />
+thisset.<span style="color: #05a;">add</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;Google&quot;</span><span style="color: Olive;">&#41;</span> &nbsp;<span style="color: #a50"># 已存在，不会重复添加</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">sorted</span><span style="color: Olive;">&#40;</span>thisset<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+</div>
+</div>
+
+<p>执行结果：</p>
+
+<pre>['Facebook', 'Google', 'Runoob', 'Taobao']</pre>
+
+<p>如果需要一次添加多个元素，可以使用 <code>update()</code>。</p>
+
+<p><strong>语法格式：</strong></p>
+
+<pre>s.update(iterable1, iterable2, ...)</pre>
+
+<p><code>update()</code> 可以接收一个或多个可迭代对象，将其中的元素加入当前集合。</p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+thisset <span style="color: Gray;">=</span> <span style="color: Olive;">&#123;</span><span style="color: Maroon;">1</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2</span><span style="color: Gray;">,</span> <span style="color: Maroon;">3</span><span style="color: Olive;">&#125;</span><br />
+<br />
+<span style="color: #a50"># 添加列表中的元素</span><br />
+thisset.<span style="color: #05a;">update</span><span style="color: Olive;">&#40;</span><span style="color: Olive;">&#91;</span><span style="color: Maroon;">4</span><span style="color: Gray;">,</span> <span style="color: Maroon;">5</span><span style="color: Olive;">&#93;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: #a50"># 同时添加多个可迭代对象中的元素</span><br />
+thisset.<span style="color: #05a;">update</span><span style="color: Olive;">&#40;</span><span style="color: Olive;">&#40;</span><span style="color: Maroon;">6</span><span style="color: Gray;">,</span> <span style="color: Maroon;">7</span><span style="color: Olive;">&#41;</span><span style="color: Gray;">,</span> <span style="color: Olive;">&#123;</span><span style="color: Maroon;">8</span><span style="color: Gray;">,</span> <span style="color: Maroon;">9</span><span style="color: Olive;">&#125;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">sorted</span><span style="color: Olive;">&#40;</span>thisset<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+</div>
+</div>
+
+<p>执行结果：</p>
+
+<pre>[1, 2, 3, 4, 5, 6, 7, 8, 9]</pre>
+
+<p><strong>注意：</strong>如果向 <code>update()</code> 传入字典，添加的是字典的键，而不是值。</p>
+
+<pre>s = {1, 2}
+s.update({"a": 10, "b": 20})
+
+print(sorted(s, key=str))</pre>
+
+<p>输出结果：</p>
+
+<pre>[1, 2, 'a', 'b']</pre>
+
+<p>如果想添加字典的值，可以使用 <code>dict.values()</code>，前提是这些值可以作为集合元素。</p>
+
+<h3>2、移除元素</h3>
+
+<p>集合提供了 <code>remove()</code>、<code>discard()</code> 和 <code>pop()</code> 等删除方法。</p>
+
+<h4>remove() 方法</h4>
+
+<p><code>remove()</code> 用于删除指定元素。如果元素不存在，会抛出 <code>KeyError</code> 异常。</p>
+
+<p><strong>语法格式：</strong></p>
+
+<pre>s.remove(x)</pre>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+thisset <span style="color: Gray;">=</span> <span style="color: Olive;">&#123;</span><span style="color: #a11;">&quot;Google&quot;</span><span style="color: Gray;">,</span> <span style="color: #a11;">&quot;Runoob&quot;</span><span style="color: Gray;">,</span> <span style="color: #a11;">&quot;Taobao&quot;</span><span style="color: Olive;">&#125;</span><br />
+<br />
+thisset.<span style="color: #05a;">remove</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;Taobao&quot;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">sorted</span><span style="color: Olive;">&#40;</span>thisset<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: #a50"># 以下操作会引发 KeyError</span><br />
+thisset.<span style="color: #05a;">remove</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;Facebook&quot;</span><span style="color: Olive;">&#41;</span><br />
+</div>
+</div>
+
+<p>执行结果：</p>
+
+<pre>['Google', 'Runoob']
+Traceback (most recent call last):
+...
+KeyError: 'Facebook'</pre>
+
+<h4>discard() 方法</h4>
+
+<p><code>discard()</code> 同样用于删除指定元素，但如果元素不存在，不会抛出异常。</p>
+
+<p><strong>语法格式：</strong></p>
+
+<pre>s.discard(x)</pre>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+thisset <span style="color: Gray;">=</span> <span style="color: Olive;">&#123;</span><span style="color: #a11;">&quot;Google&quot;</span><span style="color: Gray;">,</span> <span style="color: #a11;">&quot;Runoob&quot;</span><span style="color: Gray;">,</span> <span style="color: #a11;">&quot;Taobao&quot;</span><span style="color: Olive;">&#125;</span><br />
+<br />
+thisset.<span style="color: #05a;">discard</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;Facebook&quot;</span><span style="color: Olive;">&#41;</span> &nbsp;<span style="color: #a50"># 不存在，不报错</span><br />
+thisset.<span style="color: #05a;">discard</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;Taobao&quot;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">sorted</span><span style="color: Olive;">&#40;</span>thisset<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+</div>
+</div>
+
+<p>执行结果：</p>
+
+<pre>['Google', 'Runoob']</pre>
+
+<h4>pop() 方法</h4>
+
+<p><code>pop()</code> 用于从集合中移除并返回一个任意元素。</p>
+
+<p><strong>语法格式：</strong></p>
+
+<pre>s.pop()</pre>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+thisset <span style="color: Gray;">=</span> <span style="color: Olive;">&#123;</span><span style="color: #a11;">&quot;Google&quot;</span><span style="color: Gray;">,</span> <span style="color: #a11;">&quot;Runoob&quot;</span><span style="color: Gray;">,</span> <span style="color: #a11;">&quot;Taobao&quot;</span><span style="color: Gray;">,</span> <span style="color: #a11;">&quot;Facebook&quot;</span><span style="color: Olive;">&#125;</span><br />
+<br />
+<span style="color: #a50"># 移除一个元素</span><br />
+removed <span style="color: Gray;">=</span> thisset.<span style="color: #05a;">pop</span><span style="color: Olive;">&#40;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;移除的元素属于原集合：&quot;</span><span style="color: Gray;">,</span><br />
+&nbsp; &nbsp; &nbsp; removed <span style="color: Green;font-weight:bold;">in</span> <span style="color: Olive;">&#123;</span><span style="color: #a11;">&quot;Google&quot;</span><span style="color: Gray;">,</span> <span style="color: #a11;">&quot;Runoob&quot;</span><span style="color: Gray;">,</span> <span style="color: #a11;">&quot;Taobao&quot;</span><span style="color: Gray;">,</span> <span style="color: #a11;">&quot;Facebook&quot;</span><span style="color: Olive;">&#125;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;剩余元素个数：&quot;</span><span style="color: Gray;">,</span> <span style="color: Teal;">len</span><span style="color: Olive;">&#40;</span>thisset<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+</div>
+</div>
+
+<p>执行结果：</p>
+
+<pre>移除的元素属于原集合： True
+剩余元素个数： 3</pre>
+
+<p><strong>注意：</strong><code>pop()</code> 并不是随机抽样函数，也不是删除集合中的第一个元素。集合没有固定顺序，因此不能预测它会返回哪个元素。</p>
+
+<p>如果集合为空，调用 <code>pop()</code> 会抛出 <code>KeyError</code> 异常。</p>
+
+<h4>删除方法对比</h4>
+
+<table class="reference">
+<thead>
+<tr>
+<th>方法</th>
+<th>作用</th>
+<th>元素不存在时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>remove(x)</code></td>
+<td>删除指定元素</td>
+<td>抛出 KeyError</td>
+</tr>
+<tr>
+<td><code>discard(x)</code></td>
+<td>删除指定元素</td>
+<td>不报错</td>
+</tr>
+<tr>
+<td><code>pop()</code></td>
+<td>移除并返回任意元素</td>
+<td>空集合会抛出 KeyError</td>
+</tr>
+</tbody>
+</table>
+
+
+<h3>3、计算集合元素个数</h3>
+
+<p>可以使用 <code>len()</code> 函数获取集合中的元素数量。</p>
+
+<p><strong>语法格式：</strong></p>
+
+<pre>len(s)</pre>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+thisset <span style="color: Gray;">=</span> <span style="color: Olive;">&#123;</span><span style="color: #a11;">&quot;Google&quot;</span><span style="color: Gray;">,</span> <span style="color: #a11;">&quot;Runoob&quot;</span><span style="color: Gray;">,</span> <span style="color: #a11;">&quot;Taobao&quot;</span><span style="color: Olive;">&#125;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">len</span><span style="color: Olive;">&#40;</span>thisset<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+thisset.<span style="color: #05a;">add</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;Google&quot;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">len</span><span style="color: Olive;">&#40;</span>thisset<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+</div>
+</div>
+
+<p>执行结果：</p>
+
+<pre>3
+3</pre>
+
+<p>因为集合不会保存重复元素，所以再次添加 <code>"Google"</code> 后，元素个数不变。</p>
+
+
+<h3>4、清空集合</h3>
+
+<p>可以使用 <code>clear()</code> 方法删除集合中的所有元素。</p>
+
+<p><strong>语法格式：</strong></p>
+
+<pre>s.clear()</pre>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+thisset <span style="color: Gray;">=</span> <span style="color: Olive;">&#123;</span><span style="color: #a11;">&quot;Google&quot;</span><span style="color: Gray;">,</span> <span style="color: #a11;">&quot;Runoob&quot;</span><span style="color: Gray;">,</span> <span style="color: #a11;">&quot;Taobao&quot;</span><span style="color: Olive;">&#125;</span><br />
+<br />
+thisset.<span style="color: #05a;">clear</span><span style="color: Olive;">&#40;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>thisset<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">len</span><span style="color: Olive;">&#40;</span>thisset<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+</div>
+</div>
+
+<p>执行结果：</p>
+
+<pre>set()
+0</pre>
+
+<p>这里输出的 <code>set()</code> 表示一个空集合。</p>
+
+
+<h3>5、判断元素是否在集合中</h3>
+
+<p>可以使用 <code>in</code> 和 <code>not in</code> 运算符判断元素是否属于集合。</p>
+
+<p><strong>语法格式：</strong></p>
+
+<pre>x in s
+x not in s</pre>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+thisset <span style="color: Gray;">=</span> <span style="color: Olive;">&#123;</span><span style="color: #a11;">&quot;Google&quot;</span><span style="color: Gray;">,</span> <span style="color: #a11;">&quot;Runoob&quot;</span><span style="color: Gray;">,</span> <span style="color: #a11;">&quot;Taobao&quot;</span><span style="color: Olive;">&#125;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;Runoob&quot;</span> <span style="color: Green;font-weight:bold;">in</span> thisset<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;Facebook&quot;</span> <span style="color: Green;font-weight:bold;">in</span> thisset<span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: #a11;">&quot;Facebook&quot;</span> <span style="color: Green;font-weight:bold;">not</span> <span style="color: Green;font-weight:bold;">in</span> thisset<span style="color: Olive;">&#41;</span><br />
+</div>
+</div>
+
+<p>执行结果：</p>
+
+<pre>True
+False
+True</pre>
+
+<p>集合通常基于哈希表实现，因此成员判断在一般情况下具有较高效率，平均时间复杂度通常为 O(1)，但最坏情况下可能退化。</p>
+
+
+<h3>6、判断子集、超集和不相交集合</h3>
+
+<p>除了并集、交集等运算，Python 还支持判断两个集合之间的包含关系。</p>
+
+<p>常见方法如下：</p>
+
+<table class="reference">
+<thead>
+<tr>
+<th>方法</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>issubset()</code></td>
+<td>判断当前集合是否为指定集合的子集</td>
+</tr>
+<tr>
+<td><code>issuperset()</code></td>
+<td>判断当前集合是否包含指定集合的全部元素</td>
+</tr>
+<tr>
+<td><code>isdisjoint()</code></td>
+<td>判断两个集合是否没有公共元素</td>
+</tr>
+</tbody>
+</table>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+a <span style="color: Gray;">=</span> <span style="color: Olive;">&#123;</span><span style="color: Maroon;">1</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2</span><span style="color: Olive;">&#125;</span><br />
+b <span style="color: Gray;">=</span> <span style="color: Olive;">&#123;</span><span style="color: Maroon;">1</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2</span><span style="color: Gray;">,</span> <span style="color: Maroon;">3</span><span style="color: Gray;">,</span> <span style="color: Maroon;">4</span><span style="color: Olive;">&#125;</span><br />
+c <span style="color: Gray;">=</span> <span style="color: Olive;">&#123;</span><span style="color: Maroon;">5</span><span style="color: Gray;">,</span> <span style="color: Maroon;">6</span><span style="color: Olive;">&#125;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>a.<span style="color: #05a;">issubset</span><span style="color: Olive;">&#40;</span>b<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>b.<span style="color: #05a;">issuperset</span><span style="color: Olive;">&#40;</span>a<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>a.<span style="color: #05a;">isdisjoint</span><span style="color: Olive;">&#40;</span>c<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: #a50"># 也可以使用比较运算符</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>a <span style="color: Gray;">&lt;=</span> b<span style="color: Olive;">&#41;</span> &nbsp; <span style="color: #a50"># 子集</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>a <span style="color: Gray;">&lt;</span> b<span style="color: Olive;">&#41;</span> &nbsp; &nbsp;<span style="color: #a50"># 真子集</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span>b <span style="color: Gray;">&gt;=</span> a<span style="color: Olive;">&#41;</span> &nbsp; <span style="color: #a50"># 超集</span><br />
+</div>
+</div>
+
+<p>执行结果：</p>
+
+<pre>True
+True
+True
+True
+True
+True</pre>
+
+<p><code>&lt;=</code> 和 <code>&gt;=</code> 允许两个集合相等；<code>&lt;</code> 和 <code>&gt;</code> 则分别表示真子集和真超集，要求两者不相等。</p>
+
+
+<h2>不可变集合 frozenset</h2>
+
+<p>除了普通集合 <code>set</code>，Python 还提供不可变集合 <code>frozenset</code>。</p>
+
+<p>两者都具有元素不重复、无固定顺序等特点，但 <code>frozenset</code> 创建后不能添加或删除元素。</p>
+
+<p>可以使用 <code>frozenset()</code> 创建不可变集合。</p>
+
+<div class="example">
+<h2 class="example">实例</h2>
+<div class="example_code">
+a <span style="color: Gray;">=</span> <span style="color: Teal;">frozenset</span><span style="color: Olive;">&#40;</span><span style="color: Olive;">&#91;</span><span style="color: Maroon;">1</span><span style="color: Gray;">,</span> <span style="color: Maroon;">2</span><span style="color: Gray;">,</span> <span style="color: Maroon;">3</span><span style="color: Gray;">,</span> <span style="color: Maroon;">3</span><span style="color: Olive;">&#93;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">sorted</span><span style="color: Olive;">&#40;</span>a<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">type</span><span style="color: Olive;">&#40;</span>a<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: #a50"># frozenset 支持集合运算</span><br />
+b <span style="color: Gray;">=</span> <span style="color: Teal;">frozenset</span><span style="color: Olive;">&#40;</span><span style="color: Olive;">&#91;</span><span style="color: Maroon;">3</span><span style="color: Gray;">,</span> <span style="color: Maroon;">4</span><span style="color: Gray;">,</span> <span style="color: Maroon;">5</span><span style="color: Olive;">&#93;</span><span style="color: Olive;">&#41;</span><br />
+<br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">sorted</span><span style="color: Olive;">&#40;</span>a | b<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+<span style="color: Green;font-weight:bold;">print</span><span style="color: Olive;">&#40;</span><span style="color: Teal;">sorted</span><span style="color: Olive;">&#40;</span>a &amp; b<span style="color: Olive;">&#41;</span><span style="color: Olive;">&#41;</span><br />
+</div>
+</div>
+
+<p>执行结果：</p>
+
+<pre>[1, 2, 3]
+&lt;class 'frozenset'&gt;
+[1, 2, 3, 4, 5]
+[3]</pre>
+
+<p><code>frozenset</code> 不支持 <code>add()</code>、<code>remove()</code>、<code>update()</code> 等修改方法。</p>
+
+<p>由于 <code>frozenset</code> 本身可以作为可哈希对象使用，因此也可以将它作为其他集合的元素。</p>
+
+<pre>nested_set = {
+    frozenset({1, 2}),
+    frozenset({3, 4})
+}
+
+print(len(nested_set))</pre>
+
+<p>执行结果：</p>
+
+<pre>2</pre>
+
+<p>普通的 <code>set</code> 不能直接作为另一个集合的元素，但 <code>frozenset</code> 可以。</p>
+
+
+<h2>集合使用注意事项</h2>
+
+<p>在使用 Python 集合时，需要注意以下几点：</p>
+
+<ul>
+<li><strong>集合没有固定顺序：</strong>不要依赖 <code>print(set)</code> 的元素排列结果，也不要通过下标访问集合。</li>
+<li><strong>元素不能重复：</strong>重复添加相同元素不会增加集合大小。</li>
+<li><strong>元素必须可哈希：</strong>列表、字典等不可哈希对象不能直接作为集合元素。</li>
+<li><strong>set() 可以接收可迭代对象：</strong>例如字符串、列表、元组；传入字典时使用的是字典的键。</li>
+<li><strong>集合可以遍历：</strong>可以通过 <code>for</code> 循环访问元素，但遍历顺序不应作为业务依据。</li>
+<li><strong>集合不支持索引和切片：</strong>不能使用 <code>s[0]</code> 或 <code>s[1:3]</code>。</li>
+<li><strong>注意相等性：</strong>例如 <code>True</code> 和 <code>1</code> 在集合中会被视为相等的元素，不能分别作为两个不同元素保存。</li>
+</ul>
+
+<p>如果需要将集合中的元素按固定顺序显示，可以使用 <code>sorted()</code>。但如果集合包含无法相互比较的混合类型，直接排序可能引发 <code>TypeError</code>。</p>
+
+
+<h2 id="setmethod">集合内置方法完整列表</h2>
+
+<p>以下整理了 Python 集合常用的内置方法。</p>
+
+<table class="reference">
+<thead>
+<tr>
+<th>方法</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.runoob.com/python3/ref-set-add.html" target="_blank" rel="noopener noreferrer">add()</a></td>
+<td>向集合添加一个元素，已存在则不做修改。</td>
+</tr>
+<tr>
+<td><a href="https://www.runoob.com/python3/ref-set-clear.html" target="_blank" rel="noopener noreferrer">clear()</a></td>
+<td>移除集合中的所有元素。</td>
+</tr>
+<tr>
+<td><a href="https://www.runoob.com/python3/ref-set-copy.html" target="_blank" rel="noopener noreferrer">copy()</a></td>
+<td>返回集合的浅拷贝。</td>
+</tr>
+<tr>
+<td><a href="https://www.runoob.com/python3/ref-set-difference.html" target="_blank" rel="noopener noreferrer">difference()</a></td>
+<td>返回差集，不修改原集合。</td>
+</tr>
+<tr>
+<td><a href="https://www.runoob.com/python3/ref-set-difference_update.html" target="_blank" rel="noopener noreferrer">difference_update()</a></td>
+<td>直接修改当前集合，移除同时存在于其他可迭代对象中的元素。</td>
+</tr>
+<tr>
+<td><a href="https://www.runoob.com/python3/ref-set-discard.html" target="_blank" rel="noopener noreferrer">discard()</a></td>
+<td>移除指定元素，元素不存在时不报错。</td>
+</tr>
+<tr>
+<td><a href="https://www.runoob.com/python3/ref-set-intersection.html" target="_blank" rel="noopener noreferrer">intersection()</a></td>
+<td>返回交集，不修改原集合。</td>
+</tr>
+<tr>
+<td><a href="https://www.runoob.com/python3/ref-set-intersection_update.html" target="_blank" rel="noopener noreferrer">intersection_update()</a></td>
+<td>直接修改当前集合，只保留与指定可迭代对象共有的元素。</td>
+</tr>
+<tr>
+<td><a href="https://www.runoob.com/python3/ref-set-isdisjoint.html" target="_blank" rel="noopener noreferrer">isdisjoint()</a></td>
+<td>判断两个集合是否没有公共元素。</td>
+</tr>
+<tr>
+<td><a href="https://www.runoob.com/python3/ref-set-issubset.html" target="_blank" rel="noopener noreferrer">issubset()</a></td>
+<td>判断当前集合是否为指定集合的子集。</td>
+</tr>
+<tr>
+<td><a href="https://www.runoob.com/python3/ref-set-issuperset.html" target="_blank" rel="noopener noreferrer">issuperset()</a></td>
+<td>判断当前集合是否为指定集合的超集。</td>
+</tr>
+<tr>
+<td><a href="https://www.runoob.com/python3/ref-set-pop.html" target="_blank" rel="noopener noreferrer">pop()</a></td>
+<td>移除并返回一个任意元素，空集合会抛出 KeyError。</td>
+</tr>
+<tr>
+<td><a href="https://www.runoob.com/python3/ref-set-remove.html" target="_blank" rel="noopener noreferrer">remove()</a></td>
+<td>移除指定元素，元素不存在时抛出 KeyError。</td>
+</tr>
+<tr>
+<td><a href="https://www.runoob.com/python3/ref-set-symmetric_difference.html" target="_blank" rel="noopener noreferrer">symmetric_difference()</a></td>
+<td>返回对称差集，即只存在于两个集合之一的元素。</td>
+</tr>
+<tr>
+<td><a href="https://www.runoob.com/python3/ref-set-symmetric_difference_update.html" target="_blank" rel="noopener noreferrer">symmetric_difference_update()</a></td>
+<td>直接修改当前集合，使其只保留原集合与指定集合中非共有的元素。</td>
+</tr>
+<tr>
+<td><a href="https://www.runoob.com/python3/ref-set-union.html" target="_blank" rel="noopener noreferrer">union()</a></td>
+<td>返回并集，不修改原集合。</td>
+</tr>
+<tr>
+<td><a href="https://www.runoob.com/python3/ref-set-update.html" target="_blank" rel="noopener noreferrer">update()</a></td>
+<td>将一个或多个可迭代对象中的元素加入当前集合。</td>
+</tr>
+<tr>
+<td><a href="https://www.runoob.com/python3/python3-string-len.html" target="_blank" rel="noopener noreferrer">len()</a></td>
+<td>内置函数，返回集合的元素个数。</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>注意：</strong><code>len()</code> 是 Python 的内置函数，并非 <code>set</code> 对象自身的方法。</p>
+
+<p>另外，以 <code>_update()</code> 结尾的集合方法通常直接修改原集合，并返回 <code>None</code>；而 <code>union()</code>、<code>intersection()</code> 等方法会返回新的集合。</p>
+<hr>
+<h2>总结</h2>
+
+<p>Python 集合主要用于存储不重复的数据，并支持高效的成员判断和常见集合运算。</p>
+
+<p>在实际开发中，集合最常见的用途包括：</p>
+
+<ul>
+<li>对列表中的重复数据进行去重。</li>
+<li>判断某个元素是否存在。</li>
+<li>求两个数据集合的交集、并集和差集。</li>
+<li>比较两个集合之间的包含关系。</li>
+<li>使用 <code>frozenset</code> 保存不需要修改的集合。</li>
+</ul>
+
+<p>如果需要按照索引访问数据，或者需要保留元素的插入顺序，通常应该优先考虑列表等其他数据结构；如果需要去重、集合运算或快速成员判断，则可以优先考虑集合。</p>
+</div>
+</body>
+</html>

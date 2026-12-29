@@ -124,7 +124,7 @@
 | 10 | `clear()` | 原地清空所有元素，例如 `[1, 2]` 变为 `[]`。 |
 | 11 | `copy()` | 返回新的外层列表。`[[1], [2]].copy()` 返回与原列表共享内层对象的浅拷贝。 |
 
-【补充】会改变列表的这些方法中，`pop` 返回删掉的项，其余返回 `None`。需要保留原列表顺序时用 `sorted()`。浅拷贝后可以独立增删外层元素，内层对象仍然共享。[Python 3.11 列表方法](https://docs.python.org/3.11/tutorial/datastructures.html#more-on-lists)
+【补充】会改变列表的这些方法中，`pop` 返回删掉的项，其余返回 `None`。设 `items = [3, 1]`，`items.sort()` 会让原列表变成 `[1, 3]`。要同时显示原顺序和升序，直接用 `ordered = sorted(items)`，此时 `items` 仍为 `[3, 1]`。嵌套列表的复制见[如何选择复制范围](../../README.md#如何选择复制范围)。[Python 3.11 列表方法](https://docs.python.org/3.11/tutorial/datastructures.html#more-on-lists)
 
 【补充】列表推导式把遍历、可选筛选和计算放在一个表达式中。`[n * n for n in [1, 2, 3, 4] if n > 2]` 先按顺序取 `n`，保留大于 2 的项，再计算平方，得到 `[9, 16]`。它创建新外层列表，直接收集内层对象时仍会保留其引用。
 

@@ -25,9 +25,15 @@ shared["web"].append("bug")
 print("共享列表：", shared)  # {'web': ['bug'], 'app': ['bug']}
 
 # 格式：每轮执行一次 []，就为当前键创建一个独立列表。
-queues = {}
+manual: dict[str, list[str]] = {}
 for team in teams:
-    queues[team] = []
+    manual[team] = []
+manual["web"].append("bug")
+print("逐组初始化：", manual)  # {'web': ['bug'], 'app': []}
+
+# 格式：{键: 初始值 for 键 in 可迭代对象} 每轮重新计算初始值，见第 2 章 Demo 04。
+# 注意：类似 JS 的 Object.fromEntries(teams.map(team => [team, []]))，每个团队都有自己的列表。
+queues: dict[str, list[str]] = {team: [] for team in teams}
 queues["web"].append("bug")
 print("独立列表：", queues)  # {'web': ['bug'], 'app': []}
 
@@ -40,6 +46,9 @@ print("显式空值：", prefs.get("theme", "light"))  # None
 # 注意：两个 get 都返回 None 时，用 in 检查键，类似 JS 的 map.has(key)。
 print("只读结果：", prefs.get("theme"), prefs.get("lang"))  # None None
 print("键是否存在：", "theme" in prefs, "lang" in prefs)  # True False
+
+# 场景：只想展示默认语言时用 get，后面需要保存这个默认值时再用 setdefault。
+print("临时语言：", prefs.get("lang", "zh"))  # zh
 
 # 注意：Object.entries(obj) 立即返回数组。这里保留视图，稍后再读取。
 view = prefs.items()

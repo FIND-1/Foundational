@@ -281,6 +281,8 @@ Python 3 的 `str` 统一表示 Unicode 文本，`u"雨"` 和 `"雨"` 相同。�
 | 39 | `s.zfill(width)` | 左侧补零，保留开头的正负号。`"-7".zfill(4)` → `'-007'` |
 | 40 | `s.isdecimal()` | 非空且全为 Unicode 十进制数字。`"２".isdecimal()` → `True`，`"²".isdecimal()` → `False` |
 
+【补充】检查文件名是否含点时，`name.find(".") != -1` 可直接写成 `"." in name`。需要第一个点的位置时才用 `find`。不要写 `if name.find("."):`，因为 `".env"` 返回的下标 `0` 为假，而 `"README"` 返回的 `-1` 为真。只允许以 `".py"` 结尾时用 `name.endswith(".py")`。
+
 ### 【补充】和 JS/TS 的差异
 
 | 场景 | Python 3.11 | JS/TS |

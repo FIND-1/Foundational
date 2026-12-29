@@ -127,6 +127,8 @@ print(type(empty_dict))           # <class 'dict'>
 | 11 | `d.pop(key[, default])` | 删除并返回对应值，`d.pop('a')` 返回 `1`。缺键且未给默认值时抛 `KeyError` |
 | 12 | `d.popitem()` | 删除并返回最后插入的一对 `('b', 2)`，空字典抛 `KeyError` |
 
+【补充】设 `prefs = {"theme": None}`。`prefs.get("lang", "zh")` 返回 `"zh"`，字典仍只有 theme。若要保存首次选择，用 `prefs.setdefault("lang", "zh")`。`prefs.setdefault("theme", "light")` 则保留已有的 `None`。更多场景见[如何选择缺键初始化方式](../../README.md#如何选择缺键初始化方式)。
+
 【补充】更新旧键不移动位置，删掉再插入才排到末尾。遍历视图时增删键可能报 `RuntimeError` 或漏项。要边遍历边删除，可先用 `list(d)` 保存键。合并时，`d | other` 创建新字典，`d |= other` 原地更新，两者遇到同名键都取右值，不递归合并嵌套字典。
 
 ## 【补充】和 JS/TS 的差异

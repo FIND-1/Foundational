@@ -17,6 +17,16 @@ last = filename.rfind(".")
 print("两处点号：", first, last)  # 3 8
 print("未命中：", filename.find("/"))  # -1
 
+# 场景：只检查是否包含点号时，用 in 直接得到布尔值，类似 JS 的 name.includes(".")。
+# 注意：首字符命中时下标 0 为假，未命中时 -1 反而为真，不能直接用 if name.find(".")。
+hidden = ".env"
+plain = "README"
+hidden_index = hidden.find(".")
+plain_index = plain.find(".")
+print("查找点号下标：", hidden_index, plain_index)  # 0 -1
+print("下标判断：", hidden_index != -1, plain_index != -1)  # True False
+print("包含点号：", "." in hidden, "." in plain)  # True False
+
 # 格式：文本.index(子串, 起点, 终点) -> int，返回原串下标，没找到会抛 ValueError。
 # 原理：从第一个点号之后查到最后一个点号之前，左闭右开。
 print("范围内的位置：", filename.index("test", first + 1, last))  # 4

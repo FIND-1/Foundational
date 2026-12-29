@@ -9,7 +9,8 @@ price = 7
 saved_price = price
 # 注意：加法算出新的数值，赋值让 price 指向这个结果。saved_price 仍指向原来的数。
 # 注意：JS 用 let price = 7 和 const savedPrice = price 也能观察到这一点，price 加一后 savedPrice 仍为 7。
-price = price + 1
+# 格式：整数的 price += 1 等价于 price = price + 1，见第 6 章 Demo 02。
+price += 1
 print('重新赋值后：', price, saved_price)  # 重新赋值后： 8 7
 
 # 格式：del 名字。删除 price 后，仍可以读取 saved_price。

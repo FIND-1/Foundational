@@ -71,11 +71,16 @@ print('math.modf 负数：', math.modf(value))  # math.modf 负数： (-0.5, -3.
 print('math.modf 整数：', math.modf(3))  # math.modf 整数： (0.0, 3.0)
 
 # 格式：pow(底数, 指数) -> 幂。底数非零时，负整数指数表示对应正整数次幂的倒数。
-print('pow：', pow(2, 3), pow(2, -3))  # pow： 8 0.125
+base, exponent = 2, 3
+print('pow：', pow(base, exponent), pow(base, -exponent))  # pow： 8 0.125
+
+# 格式：math.pow(底数, 指数) -> float。JS 的 Math.pow 同样按浮点数计算。
+# 场景：两个整数做非负整数次幂，直接用 ** 保留整数结果，无需转回 int。
+print('浮点幂与整数幂：', math.pow(base, exponent), base ** exponent)  # 8.0 8
 
 # 拓展：pow(整数底数, 非负整数指数, 非零整数模数) 直接计算模幂。这里求 8 除以 5 的余数。
 # 注意：JS 的 Math.pow 只用前两个参数。这个小整数示例可写 Math.pow(2, 3) % 5。
-print('pow 模幂：', pow(2, 3, 5))  # pow 模幂： 3
+print('pow 模幂：', pow(base, exponent, 5))  # pow 模幂： 3
 
 
 # ── 6. 舍入到指定位数与求平方根 ────────────────────────────

@@ -21,8 +21,9 @@
 | 9 | [列表](source/09-lists.html) | [列表教程](lessons/09-lists/README.md) | Delta Learning | 能按值或位置编辑列表，判断原地操作与浅拷贝的影响 |
 | 10 | [元组](source/10-tuples.html) | [元组教程](lessons/10-tuples/README.md) | Delta Learning | 能解包固定和剩余字段，解释连接赋值与复合键的边界 |
 | 11 | [Python3 字典](source/11-dictionaries.html) | [字典教程](lessons/11-dictionaries/README.md) | Delta Learning | 能区分缺键和空值，预测视图、更新与删除的结果 |
+| 12 | [Python3 集合](source/12-sets.html) | [集合教程](lessons/12-sets/README.md) | Delta Learning | 能按顺序需求去重，选择集合运算并判断原地修改的影响 |
 
-在本地浏览器中打开上表的 HTML 文件，即可按章节标题阅读正文和代码示例。后续第 12～15 章将在导入对应 `source/` 原文后再逐章编写，详见 [课程索引](lessons/README.md)。
+在本地浏览器中打开上表的 HTML 文件，即可按章节标题阅读正文和代码示例。后续第 13～15 章将在导入对应 `source/` 原文后再逐章编写，详见 [课程索引](lessons/README.md)。
 
 ## 环境准备与通用流程
 
@@ -37,6 +38,40 @@ py -3.11 -m venv .venv
 2. **按顺序学习**：读 `source/` 原文 → 读本章 `README.md` 与 `functions.md` → 运行本章 Demo（如有）→ 完成练习或理解检查 → 记录复盘。
 3. **运行示例**：例如 `.\.venv\Scripts\python.exe .\lessons\01-basic-syntax\01_syntax_demo.py`（激活 `.venv` 后可用 `python` 代替前缀）。各章具体命令见对应章节 `README.md`。
 4. **阶段复习与自由实验**：每完成 3～5 章进入 [阶段复习目录](lessons/reviews/README.md) 做跨章综合实践与错题复盘；自由实验放在 `lessons/playground/`；pytest 进阶用法见 [pytest 教程](lessons/tooling/pytest/README.md)。
+
+## Pythonic 写法与取舍
+
+**先看代码能否清楚表达意图，再考虑能否缩短。** 如果一行代码把校验、初始化和写入混在一起，拆成显式判断往往更容易维护。复盘练习时，可以从下面几个问题入手。下面的例子按需回看，遇到还没学过的写法可以先跳过。
+
+- **需要判断、定位还是取值？** 只问是否存在时用 `in`。需要位置时再查下标。遍历时直接取元素，同时需要编号和元素时用 `enumerate`。见[第 8 章字符串](lessons/08-strings/README.md#字符串内建函数与方法)和[第 10 章元组](lessons/10-tuples/README.md)。
+- **结果要保留什么？** 顺序、重复次数和返回类型都会影响写法。例如 `sorted(items)` 已经返回列表，无需再套 `list()`。如果还要保留重复次数，先转集合就会丢失信息。比较[第 7 章乘方结果的类型](lessons/07-numbers/README.md)和[第 12 章去重后的顺序](lessons/12-sets/README.md)。
+- **谁能看到修改？** 分清返回新对象和原地修改。两个变量指向同一列表时，`items.sort()` 会让另一个变量也看到排序结果。需要保留原顺序时用 `sorted(items)`。
+- **缺失和空值是否含义相同？** 要区分缺键和已有的 `None`，可显式判断 `key in data`。若 `0` 或 `False` 是有效值，用 `or` 兜底会误替换它们。见[第 6 章重试次数示例](lessons/06-operators/03_bitwise_logic_demo.py)。
+- **一次遍历要做几件事？** 简单的筛选和转换适合推导式。若还要校验、记录错误或更新多个统计量，显式循环更容易逐步检查。对照[第 9 章列表推导式](lessons/09-lists/README.md)和[第 12 章用量统计](lessons/12-sets/03_agent_sets_demo.py)。
+- **外部数据会不会覆盖固定字段？** 若接口允许新增动态键，把它们放进独立的子字典。这样即使状态名与总量字段同名，两者也能分别读写。
+
+### 如何选择复制范围
+
+先找出要修改的对象，再看哪些引用必须保持独立。可结合[第 9 章列表](lessons/09-lists/README.md)和[第 12 章会话配置](lessons/12-sets/README.md#1-会话能改哪些配置)对照。
+
+| 修改需求 | 建议写法 | 需要注意 |
+| --- | --- | --- |
+| 只增删外层列表、字典或集合的成员 | `obj.copy()` 浅拷贝 | 嵌套对象仍然共享 |
+| 大对象中只改一条已知路径 | 从外层到要修改的容器逐层复制 | 其他分支继续共享，新增写入路径时要重新检查 |
+| 多个嵌套分支都要独立，结构可能变化 | 对普通数据用 `deepcopy(obj)` | 递归复制可能耗费较多时间和内存 |
+| 对象包含连接或文件句柄 | 分离数据和运行时资源 | 单独决定资源由谁创建、复用和关闭 |
+
+### 如何选择缺键初始化方式
+
+[第 11 章字典](lessons/11-dictionaries/README.md)介绍了缺键处理。[第 12 章分组示例](lessons/12-sets/README.md#2-模型第一次出现时如何建组)可以用来观察以下写法何时创建默认值。
+
+| 写法 | 键已存在时 | 适用场景 |
+| --- | --- | --- |
+| `if key not in groups` 后再赋值 | 跳过初始化分支 | 首次创建需要校验、记录日志或执行多个步骤 |
+| `groups.setdefault(key, [])` | 调用前仍会创建空列表，随后返回已有值 | 普通字典偶尔补一组，默认值构造便宜 |
+| `groups = defaultdict(list)` 后用 `groups[key]` | 直接返回已有值 | 反复按同一规则分组，允许下标读取缺键时写入 |
+
+`deepcopy` 和 `defaultdict` 来自标准库，导入方式及调用限制见[第 12 章速查](lessons/12-sets/functions.md#补充agent-示例中的标准库)。学到相关章节后按需查阅。
 
 ## 练习通用做法与 pytest 结果说明
 
